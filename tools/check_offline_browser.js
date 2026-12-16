@@ -10,7 +10,7 @@ const prefix = "/word-snap-mvp/";
 const images = process.env.PWA_SCREENSHOTS;
 const mime = { js: "text/javascript", html: "text/html", webmanifest: "application/manifest+json",
   css: "text/css", mp3: "audio/mpeg", png: "image/png", svg: "image/svg+xml" };
-let blocked = false, corrupt = true, update = false;
+let blocked = false, corrupt = true, update = false, stalled = false, resumed = false;
 const requests = [], errors = [], rejected = [];
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
@@ -32,7 +32,7 @@ const server = http.createServer((req, res) => {
   const send = () => {
     res.setHeader("Content-Type", mime[file.split(".").pop()] || "application/octet-stream");
     res.setHeader("Cache-Control", "no-store");
-    if (corrupt && file === "offline-audio/5.bin") return res.end("incomplete");
+    if (corrupt && file === "offline-audio/f.bin") return res.end("incomplete");
     if (update && file === "offline-build.js") {
       return res.end(fs.readFileSync(full, "utf8").replace(/"version": "[^"]+"/, '"version": "new-version"'));
     }
@@ -40,6 +40,14 @@ const server = http.createServer((req, res) => {
   };
   if (file.startsWith("offline-audio/")) {
     requests.push(file);
+    // Hang the fourth package after its first bytes to reproduce the 18% stall.
+    if (!resumed && !/\/[012]\.bin$/.test(file)) return;
+    if (file === "offline-audio/3.bin" && !stalled && resumed) {
+      stalled = true;
+      res.writeHead(200, { "Content-Type": "application/octet-stream" });
+      res.write(Buffer.alloc(64));
+      return;
+    }
     setTimeout(send, 110);
   } else send();
 });
@@ -77,24 +85,41 @@ async function run() {
         return cached.redirected;
       }), false, "cached start page must support offline navigation without redirects");
       assert.equal(requests.length, 0);
+      assert.equal(await page.locator("#apkEntry").isVisible(), !ios);
+      if (!ios) {
+        assert.equal(await ev(() => apkEntry.href), url + "downloads/word-snap.apk");
+        assert.equal(await ev(async () => Boolean(await caches.match(apkEntry.href))), false);
+      }
       await shot("home");
       await click("#offlineEntry");
+      assert.equal(await page.locator("#apkDownload").isVisible(), !ios);
       await shot("dialog");
       await click("#offlineDownload");
-      await wait(() => railProgress.value > 0);
+      await wait(() => Number(railProgress.dataset.saved) > 6000000);
       await click("#offlineDownload");
       await wait(() => offlineBadge.textContent.includes("暂停"));
+      assert.equal(await ev(() => Math.floor(100 * railProgress.value / railProgress.max)), 18);
       assert(await ev(() => railProgress.value < railProgress.max));
+      resumed = true;
       await click("#offlineDownload");
-      await wait(() => offlineStatus.dataset.error === "true");
+      await wait(() => railProgress.value > 8500000);
+      assert(stalled);
+      // The last corrupt package must be reached even while the fourth is blocked.
+      await page.waitForFunction(() => offlineStatus.dataset.error === "true", null, { timeout: 40000 });
       assert.equal(requests.filter(f => f.endsWith("0.bin")).length, 1);
-      console.log("pause + corrupt package rejected");
+      assert.equal(requests.filter(f => f.endsWith("f.bin")).length, 3);
+      console.log("pause at 18% + stalled fourth package bypassed + corrupt package rejected");
       corrupt = false;
+      stalled = false;
+      const fourthRequests = requests.filter(f => f.endsWith("3.bin")).length;
       await page.reload();
       await loaded();
       await click("#offlineEntry");
       await click("#offlineDownload");
-      await wait(() => offlineBadge.textContent === "离线就绪");
+      await page.waitForFunction(() => offlineBadge.textContent === "离线就绪", null, { timeout: 45000 });
+      assert(stalled);
+      assert.equal(requests.filter(f => f.endsWith("3.bin")).length, fourthRequests + 2);
+      console.log("stalled package recovered automatically after timeout");
       assert.equal(requests.filter(f => f.endsWith("0.bin")).length, 1);
       await shot("ready");
       await click("#offlineClose");
@@ -167,6 +192,7 @@ async function run() {
       await click("#backupSave");
       const backupPath = await (await downloaded).path();
       const backup = fs.readFileSync(backupPath);
+      if (process.env.TEST_EXPORT_PATH) fs.copyFileSync(backupPath, process.env.TEST_EXPORT_PATH);
       const content = JSON.parse(backup).data;
       assert.equal(content.records.length, 2);
       assert.equal(content.quizWrongAnswers.length, 1);

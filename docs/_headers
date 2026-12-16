@@ -33,3 +33,8 @@
 
 /api/*
   Cache-Control: no-store
+
+/downloads/word-snap.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="word-snap.apk"
+  Cache-Control: public, max-age=0, must-revalidate

@@ -10,12 +10,9 @@ const packUrl = (id) => url("offline-audio/" + id + ".bin?h=" + packs[id].hash);
 const completeKey = url("offline-audio/installed");
 const ids = Object.keys(packs);
 const total = ids.reduce((sum, id) => sum + packs[id].bytes, 0);
-let job = null;
-let controller;
-let lastError = "";
 
-async function verified(url, hash, signal) {
-  const response = await fetch(url, { cache: "no-store", signal });
+async function verified(url, hash) {
+  const response = await fetch(url, { cache: "no-store" });
   if (!response.ok) throw new Error("HTTP " + response.status);
   const buffer = await response.clone().arrayBuffer();
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", buffer));
@@ -46,8 +43,9 @@ async function snapshot() {
   const shellKeys = new Set((await (await caches.open(shellName)).keys()).map(r => r.url));
   const audioKeys = new Set((await (await caches.open(audioName)).keys()).map(r => r.url));
   const loaded = ids.reduce((sum, id) => sum + (audioKeys.has(packUrl(id)) ? packs[id].bytes : 0), 0);
-  return { type: "offline:status", version, total, loaded, clips, stages, busy: Boolean(job),
-    shellReady: Object.keys(shell).every(file => shellKeys.has(url(file))), error: lastError };
+  return { type: "offline:status", version, total, loaded, clips, stages, audioName, completeKey,
+    files: ids.map(id => ({ url: packUrl(id), ...packs[id] })),
+    shellReady: Object.keys(shell).every(file => shellKeys.has(url(file))) };
 }
 
 async function broadcast() {
@@ -57,25 +55,13 @@ async function broadcast() {
   }
 }
 
-async function download(signal, notify, singleBatch = false) {
-  const cache = await caches.open(audioName);
+async function upgradeAudio(cache) {
   const saved = new Set((await cache.keys()).map(request => request.url));
-  const missing = ids.filter(id => !saved.has(packUrl(id)));
-  // Keep each foreground request short even when a complete download takes minutes.
-  const batch = singleBatch ? missing.slice(0, 3) : missing;
-  async function savePack(id) {
+  for (const id of ids) {
     const key = packUrl(id);
-    const response = await verified(key, packs[id].hash, signal);
-    if (signal.aborted) return;
-    await cache.put(key, response);
-    if (notify) await broadcast();
+    if (!saved.has(key)) await cache.put(key, await verified(key, packs[id].hash));
   }
-  for (let i = 0; i < batch.length && !signal.aborted; i += 3) {
-    const results = await Promise.allSettled(batch.slice(i, i + 3).map(savePack));
-    const failed = results.find(result => result.status === "rejected");
-    if (failed) throw failed.reason;
-  }
-  if (!signal.aborted && batch.length === missing.length) await cache.put(completeKey, new Response(version));
+  await cache.put(completeKey, new Response(version));
 }
 
 self.addEventListener("install", event => {
@@ -83,7 +69,7 @@ self.addEventListener("install", event => {
     await cacheShell();
     // A failed upgrade must leave the installed app and its pronunciation pack usable.
     const cache = await caches.open(audioName);
-    if (await cache.match(completeKey)) await download(new AbortController().signal, false);
+    if (await cache.match(completeKey)) await upgradeAudio(cache);
   })());
 });
 
@@ -108,29 +94,6 @@ self.addEventListener("message", event => {
       break;
     case "offline:status":
       event.waitUntil(snapshot().then(info => event.source.postMessage(info)));
-      break;
-    case "offline:pause":
-      controller?.abort();
-      if (!job) event.waitUntil(broadcast());
-      break;
-    case "offline:batch":
-    case "offline:download":
-      if (!job) {
-        controller = new AbortController();
-        lastError = "";
-        job = (async () => {
-          await broadcast();
-          await cacheShell();
-          await download(controller.signal, true, event.data.type === "offline:batch");
-        })().catch(error => {
-          if (controller.signal.aborted) return;
-          lastError = error.name === "QuotaExceededError" ? "space" : "network";
-        }).finally(() => {
-          job = null;
-          return broadcast();
-        });
-      }
-      event.waitUntil(job);
       break;
   }
 });

@@ -8,7 +8,19 @@
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const embedded = /MicroMessenger|QQ\/|; wv\)/i.test(navigator.userAgent);
-  const mobile = ios || /Android/i.test(navigator.userAgent);
+  const android = /Android/i.test(navigator.userAgent) || navigator.userAgentData?.platform === "Android";
+  const mobile = ios || android;
+  if (window.WordSnapAndroid) {
+    el("installEntry").hidden = el("installPart").hidden = el("downloadPart").hidden = true;
+    text("offlineBadge", "离线就绪");
+    el("offlineBadge").dataset.state = "ready";
+    label("offlineEntry", "学习数据备份");
+    icon("offlineEntry", "upload");
+    text("connectionState", "安卓离线版 · 已内置词库与发音");
+    el("offlineEntry").addEventListener("click", () => el("offlineDialog").showModal());
+    el("offlineClose").addEventListener("click", () => el("offlineDialog").close());
+    return;
+  }
   const supported = isSecureContext && "serviceWorker" in navigator && "caches" in window &&
     /^https?:$/.test(location.protocol);
   let installed = standalone.matches || Boolean(navigator.standalone);
@@ -16,17 +28,141 @@
   const send = type => (navigator.serviceWorker?.controller || registration?.active)?.postMessage({ type });
   const status = () => send("offline:status");
   const ready = () => info?.shellReady && info.loaded === info.total;
-  let downloading = false;
-  let heartbeat;
-  function setDownloading(active) {
-    downloading = active;
-    clearInterval(heartbeat);
-    // Mobile browsers may discard an idle worker between packages.
-    if (active) heartbeat = setInterval(status, 15000);
+  // Keep foreground transfers independent of the worker's lifetime. Only verified
+  // packages enter the same cache used by existing offline installations.
+  let job = null;
+  let transferred = 0;
+  let retrying = false;
+  const downloading = () => Boolean(job);
+
+  async function fetchPack(file, attempt, signal, progress) {
+    const request = new AbortController();
+    const abort = () => request.abort();
+    signal.addEventListener("abort", abort, { once: true });
+    let timer;
+    const resetTimeout = () => {
+      clearTimeout(timer);
+      timer = setTimeout(abort, 30000);
+    };
+    try {
+      resetTimeout();
+      const src = attempt ? file.url + "&retry=" + Date.now() : file.url;
+      const response = await fetch(src, { cache: "no-store", signal: request.signal });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const bytes = new Uint8Array(file.bytes);
+      let size = 0;
+      if (response.body?.getReader) {
+        const reader = response.body.getReader();
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          resetTimeout();
+          bytes.set(value, size);
+          size += value.length;
+          progress(size);
+        }
+      } else {
+        const buffer = await response.arrayBuffer();
+        bytes.set(new Uint8Array(buffer));
+        size = buffer.byteLength;
+      }
+      if (size !== file.bytes) throw new Error("incomplete");
+      const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+      if (Array.from(digest, b => b.toString(16).padStart(2, "0")).join("") !== file.hash) {
+        throw new Error("integrity");
+      }
+      return new Response(bytes, { headers: { "Content-Type": "application/octet-stream" } });
+    } finally {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", abort);
+    }
+  }
+
+  function pause() {
+    job?.abort();
+    job = null;
+    transferred = 0;
+    retrying = false;
+    render();
+    status();
+  }
+
+  async function download() {
+    if (!info?.files || !info.shellReady || !navigator.onLine || job) return;
+    const current = job = new AbortController();
+    const { signal } = current;
+    const { files, audioName, completeKey, version } = info;
+    failure = "";
+    render();
+    try {
+      const cache = await caches.open(audioName);
+      const keys = new Set((await cache.keys()).map(key => key.url));
+      if (signal.aborted) return;
+      const pending = files.filter(file => !keys.has(file.url));
+      info.loaded = info.total - pending.reduce((n, file) => n + file.bytes, 0);
+      const received = new Map();
+      let nextPaint = 0;
+      function update() {
+        transferred = [...received.values()].reduce((n, size) => n + size, 0);
+        if (performance.now() >= nextPaint) {
+          nextPaint = performance.now() + 200;
+          render();
+        }
+      }
+      async function next() {
+        while (pending.length && !signal.aborted) {
+          const file = pending.shift();
+          for (let attempt = 0; attempt < 3 && !signal.aborted; attempt++) {
+            try {
+              const response = await fetchPack(file, attempt, signal, size => {
+                if (signal.aborted) return;
+                received.set(file, size);
+                update();
+              });
+              if (signal.aborted) return;
+              await cache.put(file.url, response);
+              if (signal.aborted) return;
+              received.delete(file);
+              info.loaded += file.bytes;
+              retrying = false;
+              update();
+              render();
+              break;
+            } catch (error) {
+              if (signal.aborted) return;
+              if (attempt === 2 || error.name === "QuotaExceededError" || !navigator.onLine) throw error;
+              received.delete(file);
+              retrying = true;
+              update();
+              render();
+              await new Promise(resolve => setTimeout(resolve, 700 * (attempt + 1)));
+            }
+          }
+        }
+      }
+      await Promise.all([next(), next(), next()]);
+      if (!signal.aborted) await cache.put(completeKey, new Response(version));
+    } catch (error) {
+      if (signal.aborted) return;
+      current.abort();
+      failure = error.name === "QuotaExceededError" ? "设备空间不足，请释放空间后继续。"
+        : "下载中断，已保存通过校验的分包。请联网后继续下载。";
+    } finally {
+      if (job === current) {
+        job = null;
+        retrying = false;
+        transferred = 0;
+        render();
+        status();
+      }
+    }
   }
 
   function installUI() {
-    el("installEntry").hidden = installed;
+    el("installEntry").hidden = installed || android;
+    el("apkEntry").hidden = !android || installed;
+    el("apkDownload").hidden = ios || installed;
+    if (android) text("downloadHeading", "网页版 · 离线词库与发音");
     el("installPart").hidden = installed;
     label("installEntry", mobile ? "安装到手机" : "安装应用");
     icon("installEntry", mobile ? "smartphone" : "monitor-down");
@@ -37,41 +173,49 @@
     if (ios) hint = "在 Safari 点「分享」→「添加到主屏幕」。如有「作为网页 App 打开」，请保持开启。添加后，从桌面图标进入并下载离线包。";
     if (embedded) hint = "请从右上角菜单在" + (ios ? " Safari " : "系统浏览器") + "中打开此页面，再安装到主屏幕。";
     if (!supported) hint = "请使用 Safari 或 Chrome 打开 HTTPS 网址。直接打开本地文件无法安装。";
+    if (android) {
+      text("installHeading", "安卓应用");
+      text("installAction", "添加网页版");
+      hint = "已含全部词库和英式发音，无需再下载离线包。网页记录可通过下方备份迁移。";
+      if (embedded) hint += "如无法下载，请用系统浏览器打开。";
+    }
     text("installHint", hint);
   }
 
   function render() {
     const online = navigator.onLine;
-    const waiting = registration?.waiting && navigator.serviceWorker.controller;
+    const waiting = registration?.waiting && navigator.serviceWorker?.controller;
     text("connectionState", (online ? "已联网" : "当前离线") + (installed ? " · 桌面应用" : " · 浏览器"));
-    const done = ready();
-    const busy = info?.busy || downloading;
-    const percent = info ? Math.floor(100 * info.loaded / info.total) : 0;
+    const busy = downloading();
+    const done = ready() && !busy;
+    const loaded = (info?.loaded || 0) + transferred;
+    const percent = done ? 100 : info ? Math.min(99, Math.floor(100 * loaded / info.total)) : 0;
     const partial = info?.loaded > 0;
-    const error = failure || (info?.error === "space" ? "设备空间不足，请释放空间后重试。"
-      : info?.error ? "下载未完成，已保留通过校验的资源。" : "");
+    const error = failure;
     el("offlineBadge").dataset.state = error ? "error" : busy ? "busy" : done ? "ready" : "";
     text("offlineBadge", busy ? "下载中 " + percent + "%" : waiting ? "有新版本" : done ? "离线就绪"
       : error ? "未完成" : partial ? "已暂停 " + percent + "%" : info?.shellReady ? "词库已缓存" : "正在准备");
-    label("offlineEntry", busy ? "查看进度" : done || waiting ? "离线管理" : partial ? "继续下载" : "下载离线包");
+    label("offlineEntry", busy ? "查看进度" : done || waiting ? "离线管理" : partial ? "继续下载" : android ? "网页离线包" : "下载离线包");
     icon("offlineEntry", done ? "circle-check" : "cloud-download");
     for (const id of ["railProgress", "offlineProgress"]) {
       el(id).max = info?.total || 1;
-      el(id).value = info?.loaded || 0;
+      el(id).value = loaded;
+      el(id).dataset.saved = info?.loaded || 0;
     }
     el("railProgress").hidden = done || (!busy && !partial);
     text("offlineSize", info ? mb(info.total) : "");
     const stats = info ? info.stages + " 个学习阶段 · " + info.clips.toLocaleString("en-US") + " 段发音（含历史错词）" : "";
-    const progress = info ? mb(info.loaded) + " / " + mb(info.total) + " · " + percent + "%" : "";
+    const progress = info ? mb(loaded) + " / " + mb(info.total) + " · " + percent + "%" : "";
     const message = !info ? "正在准备离线词库…" : done ? stats
       : !online ? "请联网后继续下载。" + (partial ? " 已保存 " + progress : "")
-      : busy ? progress + "，下载时请保持应用打开。"
+      : busy ? progress + (retrying ? " · 正在重试" : " · 下载中")
       : partial ? "已保存 " + progress : stats + "。建议使用无线网络下载。";
     text("offlineStatus", error || message);
     el("offlineStatus").dataset.error = Boolean(error);
-    el("offlineDownload").disabled = !info || (!busy && (done || !online));
-    el("offlineDownload").dataset.ready = Boolean(done && !busy);
-    label("offlineDownload", busy ? "暂停下载" : done ? "已下载，可离线使用" : partial ? "继续下载" : "下载离线包");
+    el("retryPack").hidden = !busy || !online;
+    el("offlineDownload").disabled = !info?.files || !info.shellReady || (!busy && (done || !online));
+    el("offlineDownload").dataset.ready = Boolean(done);
+    label("offlineDownload", busy ? "暂停下载" : done ? "已下载，可离线使用" : partial || error ? "继续下载" : android ? "下载网页版离线包" : "下载离线包");
     icon("offlineDownload", busy ? "pause" : done ? "circle-check" : "download");
     label("updateAction", waiting ? "应用更新" : "检查更新");
     el("updateAction").disabled = !supported || busy || applying || (!online && !waiting);
@@ -121,14 +265,13 @@
   el("offlineEntry").addEventListener("click", open);
   el("offlineClose").addEventListener("click", () => el("offlineDialog").close());
   el("offlineDownload").addEventListener("click", () => {
-    if (downloading || info.busy) {
-      setDownloading(false);
-      return send("offline:pause");
-    }
+    if (downloading()) return pause();
     navigator.storage?.persist?.().catch(() => {});
-    setDownloading(true);
-    el("offlineDownload").disabled = true;
-    send("offline:batch");
+    download();
+  });
+  el("retryPack").addEventListener("click", () => {
+    pause();
+    download();
   });
 
   function watch(worker) {
@@ -189,12 +332,9 @@
   if (supported) {
     navigator.serviceWorker.addEventListener("message", event => {
       if (event.data?.type !== "offline:status" || event.source !== navigator.serviceWorker.controller) return;
+      if (downloading()) return;
       info = event.data;
-      failure = "";
-      if (downloading && !info.busy) {
-        if (info.error || ready() || !navigator.onLine) setDownloading(false);
-        else send("offline:batch");
-      }
+      if (!info.files) failure = "旧版离线服务尚在运行，请检查更新后重新打开。";
       if (el("versionStatus").textContent === "正在缓存词库…") text("versionStatus", "");
       render();
     });
@@ -203,7 +343,10 @@
       else status();
     });
     window.addEventListener("online", () => { render(); checkUpdate(); });
-    window.addEventListener("offline", render);
+    window.addEventListener("offline", () => {
+      if (downloading()) pause();
+      else render();
+    });
     window.addEventListener("pageshow", status);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) status(); });
     register();

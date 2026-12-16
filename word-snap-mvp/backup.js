@@ -43,7 +43,12 @@
     lock(true);
     try {
       const data = await snapshot();
-      const file = new Blob([JSON.stringify({ data, checksum: await checksum(data) })], { type: "application/json" });
+      const json = JSON.stringify({ data, checksum: await checksum(data) });
+      if (window.WordSnapAndroid) {
+        window.WordSnapAndroid.saveJson(json, true);
+        return;
+      }
+      const file = new Blob([json], { type: "application/json" });
       const anchor = document.createElement("a");
       anchor.download = "秒懂词-学习备份-" + getTodayStr() + ".json";
       anchor.href = URL.createObjectURL(file);

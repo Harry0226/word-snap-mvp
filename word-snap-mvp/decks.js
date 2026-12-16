@@ -109,6 +109,7 @@
 
   async function exportData(state, storage) {
     const payload = { version: 2, exportedAt: new Date().toISOString(), words: await storage.getAll(state.db, "words"), records: [...state.records.values()] };
+    if (window.WordSnapAndroid) return window.WordSnapAndroid.saveJson(JSON.stringify(payload), false);
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

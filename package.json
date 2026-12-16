@@ -4,6 +4,7 @@
   "scripts": {
     "build:audio": "python tools/build_pronunciation_audio.py --prune",
     "build:offline": "node tools/build_offline.js",
+    "build:android": "node tools/build_android.js",
     "sync": "node tools/build_offline.js && node tools/sync_web_bundle.js",
     "check:sync": "node tools/sync_web_bundle.js --check",
     "test": "node tools/run_web_checks.js"

@@ -14,11 +14,11 @@
   <meta name="description" content="代老师带你秒懂词 - 中小学英语词汇分层刷词训练">
   <title>代老师带你秒懂词 - 分层刷词训练</title>
   <link rel="stylesheet" href="./styles.css?v=20261216-release1">
-  <link rel="stylesheet" href="./offline.css?v=20261216-release1">
+  <link rel="stylesheet" href="./offline.css?v=20261216-android1">
   <link rel="preload" href="./audio/unlock.mp3" as="audio" type="audio/mpeg">
   <script defer src="./word-data/builtin-manifest.js?v=20261216-g10-books-v1"></script>
   <script defer src="./pronunciation-audio-config.js?v=20261216-g10-books-v1"></script>
-  <script defer src="./pronunciation-audio.js?v=20260731-clean-british-audio-v2"></script>
+  <script defer src="./pronunciation-audio.js?v=20261216-android1"></script>
   <script defer src="./asset-loader.js?v=20260715-session-choice-fix"></script>
   <script defer src="./rotation-queue.js?v=20261216-final-review-v1"></script>
   <script defer src="./choice-distractors.js?v=20260724-summer-merge"></script>
@@ -29,14 +29,14 @@
   <script defer src="./word-data/listening-bank.js?v=20261022-v1"></script>
   <script defer src="./utils.js?v=20261125-clean-v1"></script>
   <script defer src="./storage.js?v=20261216-release1"></script>
-  <script defer src="./decks.js?v=20261216-release1"></script>
+  <script defer src="./decks.js?v=20261216-android1"></script>
   <script defer src="./battle.js?v=20261216-release1"></script>
   <script defer src="./quiz.js?v=20261216-release1"></script>
   <script defer src="./learning-flow.js?v=20261216-release1"></script>
   <script defer src="./quiz-availability.js?v=20261216-pwa1"></script>
   <script defer src="./app.js?v=20261216-release1"></script>
-  <script defer src="./backup.js?v=20261216-pwa1"></script>
-  <script defer src="./offline.js?v=20261216-pwa2"></script>
+  <script defer src="./backup.js?v=20261216-android1"></script>
+  <script defer src="./offline.js?v=20261216-android1"></script>
 </head>
 <body data-active-view="train">
   <div class="launch-screen" aria-hidden="true">
@@ -85,6 +85,7 @@
           </div>
           <progress id="railProgress" hidden aria-label="离线下载进度"></progress>
           <div class="offline-actions">
+            <a class="file-button apk-link" id="apkEntry" href="./downloads/word-snap.apk" download hidden><img src="./assets/icons/download.svg" alt="">下载安卓版</a>
             <button id="installEntry" type="button" aria-haspopup="dialog" class="secondary"><img src="./assets/icons/smartphone.svg" alt=""><span>安装到手机</span></button>
             <button id="offlineEntry" type="button" aria-haspopup="dialog" class="secondary"><img src="./assets/icons/cloud-download.svg" alt=""><span>下载离线包</span></button>
           </div>
@@ -472,15 +473,19 @@
         <button id="installAction" type="button" class="secondary" hidden>安装</button>
       </div>
       <p id="installHint"></p>
+      <a class="file-button apk-link" id="apkDownload" href="./downloads/word-snap.apk" download hidden><img src="./assets/icons/download.svg" alt="">下载安卓安装包 APK</a>
     </section>
-    <section class="offline-part">
+    <section class="offline-part" id="downloadPart">
       <div class="offline-strip">
-        <strong>全部词库与英式发音</strong>
+        <strong id="downloadHeading">全部词库与英式发音</strong>
         <span id="offlineSize"></span>
       </div>
       <progress id="offlineProgress" aria-label="离线资源下载进度" value="0" max="1"></progress>
       <p id="offlineStatus" role="status"></p>
-      <button type="button" id="offlineDownload" disabled><img src="./assets/icons/download.svg" alt=""><span>下载离线包</span></button>
+      <div class="download-controls">
+        <button type="button" id="offlineDownload" disabled><img src="./assets/icons/download.svg" alt=""><span>下载离线包</span></button>
+        <button type="button" id="retryPack" class="secondary" hidden>重试</button>
+      </div>
       <div class="offline-strip update-strip">
         <span id="versionStatus" role="status"></span>
         <button id="updateAction" type="button" class="secondary"><img src="./assets/icons/refresh-cw.svg" alt=""><span>检查更新</span></button>

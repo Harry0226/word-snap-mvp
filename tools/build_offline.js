@@ -20,7 +20,9 @@ const ctx = { window: {} };
 vm.runInNewContext(read("word-data/builtin-manifest.js").toString(), ctx);
 const manifest = ctx.window.WORD_SNAP_BUILTIN_MANIFEST;
 const files = new Set(["index.html", "assets/teacher-approval.png"]);
-for (const [, file] of read("index.html").toString().matchAll(/(?:src|href)="\.\/([^"?]+)/g)) files.add(file);
+for (const [, file] of read("index.html").toString().matchAll(/(?:src|href)="\.\/([^"?]+)/g)) {
+  if (!file.startsWith("downloads/")) files.add(file);
+}
 for (const { src } of Object.values(manifest.stages)) files.add(src.slice(2));
 for (const { src } of JSON.parse(read("manifest.webmanifest")).icons) files.add(src.slice(2));
 for (const icon of fs.readdirSync(path.join(root, "assets/icons"))) {

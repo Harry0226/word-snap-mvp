@@ -42,6 +42,7 @@
     if (!word || word.sourceType !== "builtin") return "";
     const config = global.WORD_SNAP_AUDIO_CONFIG || {};
     const filename = audioFileNameForTerm(word.en);
+    if (filename && global.WordSnapAndroid) return "./audio/en-gb-v1/" + filename.replace(/\.mp3$/, ".ogg");
     return filename ? `${config.baseUrl || "./audio/en-gb-v1/"}${filename}` : "";
   }
 

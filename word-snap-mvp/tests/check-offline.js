@@ -19,7 +19,12 @@ const { shell, packs, clips } = ctx.self.OFFLINE_BUILD;
 for (const { src } of Object.values(ctx.window.WORD_SNAP_BUILTIN_MANIFEST.stages)) assert(shell[src.slice(2)]);
 for (const file of ["index.html", "app.js", "backup.js", "offline.js", "word-data/wordbook.js",
   "audio/unlock.mp3", "assets/teacher-approval.png", "manifest.webmanifest"]) assert(shell[file], file);
-assert(!Object.keys(shell).some(file => /^(tests|functions|tools|api)\//.test(file)));
+assert(!Object.keys(shell).some(file => /^(tests|functions|tools|api|downloads)\//.test(file)));
+const apk = fs.readFileSync("downloads/word-snap.apk");
+assert.equal(apk.readUInt32LE(0), 0x04034b50);
+assert(apk.includes(Buffer.from("APK Sig Block 42")));
+assert(apk.length < 25 * 1024 * 1024);
+assert.equal((fs.readFileSync("index.html", "utf8").match(/href="\.\/downloads\/word-snap\.apk" download/g) || []).length, 2);
 const files = new Set();
 for (const id of Object.keys(packs)) {
   const bytes = fs.readFileSync("offline-audio/" + id + ".bin");

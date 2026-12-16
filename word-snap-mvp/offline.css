@@ -41,6 +41,13 @@
 .offline-actions img, .update-strip img, #offlineDownload img { width: 17px; height: 17px; }
 .offline-actions img, .update-strip img { opacity: .68; }
 .offline-rail button { font-size: 12px; gap: 5px; }
+.apk-link { text-decoration: none; min-height: 44px; }
+.apk-link img { filter: invert(1); width: 17px; height: 17px; }
+#apkEntry { flex: 1; gap: 5px; padding: 7px 4px; }
+#apkDownload { width: 100%; margin-top: 12px; font-size: 14px; }
+.download-controls { display: flex; gap: 8px; margin-top: 14px; }
+#retryPack { min-width: 72px; }
+.offline-rail .offline-actions:has(#apkEntry:not([hidden])) button { min-height: 44px; }
 #offlineEntry { background: #ebf5f0; border-color: #dcece3; color: #146444; }
 #offlineEntry:hover { background: #dcece3; }
 #offlineEntry img { filter: invert(31%) sepia(22%) saturate(1387%) hue-rotate(105deg); opacity: 1; }
@@ -82,7 +89,7 @@ body:has(#offlineDialog[open]) { overflow: hidden; }
 .offline-part progress { margin: 15px 0 9px; }
 progress::-webkit-progress-bar { background: var(--soft); }
 progress::-webkit-progress-value { background: var(--green); transition: width .2s ease; }
-#offlineDownload { width: 100%; margin-top: 14px; font-size: 14px; transition: none; }
+#offlineDownload { flex: 1; min-width: 0; font-size: 14px; transition: none; }
 #offlineDownload img { filter: invert(1); }
 #offlineDownload[data-ready=true] { color: var(--green); background: #e8f4ed; opacity: 1; }
 #offlineDownload[data-ready=true] img { filter: invert(31%) sepia(22%) saturate(1387%) hue-rotate(105deg); }
