@@ -94,9 +94,12 @@
     const dueWords = sortedDueWords(words, records, now);
     const selectedDue = dueWords.slice(0, limit);
     const newWords = sortedNewWords(words, records, now);
+    if (options.ordered) newWords.sort((a, b) => a.order - b.order);
     const selectedNew = newWords.slice(0, Math.max(0, limit - selectedDue.length));
+    const selected = [...selectedDue, ...selectedNew];
+    if (options.ordered) selected.sort((a, b) => a.order - b.order);
     return {
-      wordIds: [...selectedDue, ...selectedNew].map((word) => word.id),
+      wordIds: selected.map((word) => word.id),
       dueWordIds: selectedDue.map((word) => word.id),
       newWordIds: selectedNew.map((word) => word.id),
       dueCount: selectedDue.length,

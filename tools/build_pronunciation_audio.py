@@ -15,7 +15,7 @@ from pathlib import Path
 from build_context_sentences import load_manifest_files, load_stage_rows
 
 
-AUDIO_VERSION = "20261022-edge-sonia-junior-1600-v1"
+AUDIO_VERSION = "20261216-edge-sonia-g10-books-v1"
 VOICE = "en-GB-SoniaNeural"
 VOICE_LABEL = "微软 Sonia 标准英式女声"
 RATE = "-8%"
@@ -23,6 +23,16 @@ MIN_AUDIO_BYTES = 900
 MAX_ATTEMPTS = 4
 
 SPEECH_OVERRIDES = {
+    "be on sb's back about sth": "be on somebody's back about something",
+    "devote oneself to": "devote oneself to",
+    "in store": "in store for somebody",
+    "caf": "café",
+    "in the short long term": "in the short term, or in the long term",
+    "come between and": "come between someone and someone else",
+    "based upon on": "based upon, or based on",
+    "bring sb sth to life": "bring somebody or something to life",
+    "put up with sb sth": "put up with somebody or something",
+    "pass sth on": "pass something on to somebody",
     "a m": "A. M.",
     "p m": "P. M.",
     "u k": "U. K.",
@@ -218,6 +228,10 @@ def main() -> None:
         partial.unlink()
     if args.prune:
         expected = {audio_filename(term) for term in terms}
+        text = args.manifest.read_text(encoding="utf-8")
+        manifest = json.loads(text[text.find("{"):].rstrip().removesuffix(";"))
+        # Legacy words can still be played from students' mistake histories.
+        expected.update(audio_filename(normalize_audio_term(term)) for term in manifest.get("reviewOnlyAudio", []))
         for path in args.output_root.glob("*.mp3"):
             if path.name not in expected:
                 path.unlink()

@@ -241,12 +241,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Don't threaten me with a good time."
     },
     {
-      "en": "homeless All Rights Reserved.",
+      "en": "homeless",
       "zh": "无家可归的",
       "pos": "adj.",
       "notes": "List 1 · /ˈhəʊmləs/",
       "frequency": 0,
-      "contextSentence": "Dan was homeless and lived in his van."
+      "contextSentence": "Dan was homeless and lived in his van.",
+      "idEn": "homeless All Rights Reserved."
     },
     {
       "en": "threat",
@@ -457,12 +458,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "It is rude to stare at someone."
     },
     {
-      "en": "stable All Rights Reserved.",
+      "en": "stable",
       "zh": "稳定的；稳固的；马厩",
       "pos": "adj./n.",
       "notes": "List 1 · /ˈsteɪbl/",
       "frequency": 0,
-      "contextSentence": "He is a man of strong, stable and trustworthy character."
+      "contextSentence": "He is a man of strong, stable and trustworthy character.",
+      "idEn": "stable All Rights Reserved."
     },
     {
       "en": "hug",
@@ -625,12 +627,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The first phase of construction has been completed."
     },
     {
-      "en": "foundation All Rights Reserved.",
+      "en": "foundation",
       "zh": "地基；基础；基金会",
       "pos": "n.",
       "notes": "List 1 · /faʊnˈdeɪʃn/",
       "frequency": 0,
-      "contextSentence": "Mathematics are the foundation of all sciences."
+      "contextSentence": "Mathematics are the foundation of all sciences.",
+      "idEn": "foundation All Rights Reserved."
     },
     {
       "en": "castle",
@@ -801,12 +804,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "To be honest, we came to capture you."
     },
     {
-      "en": "reasonable All Rights Reserved.",
+      "en": "reasonable",
       "zh": "合理的；公道的；通情达理的",
       "pos": "adj.",
       "notes": "List 2 · /ˈriːznəbl/",
       "frequency": 0,
-      "contextSentence": "He is reasonable in his demands."
+      "contextSentence": "He is reasonable in his demands.",
+      "idEn": "reasonable All Rights Reserved."
     },
     {
       "en": "generous",
@@ -1025,12 +1029,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Compared to yours, my car is small."
     },
     {
-      "en": "judge All Rights Reserved.",
+      "en": "judge",
       "zh": "法官；裁判；评判；判断",
       "pos": "n./v.",
       "notes": "List 2 · /dʒʌdʒ/",
       "frequency": 0,
-      "contextSentence": "We should judge him according to his actions."
+      "contextSentence": "We should judge him according to his actions.",
+      "idEn": "judge All Rights Reserved."
     },
     {
       "en": "official",
@@ -1201,12 +1206,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "He was a great educator so his children really listened to him."
     },
     {
-      "en": "lay All Rights Reserved.",
+      "en": "lay",
       "zh": "放置；铺设；下蛋；外行；的；世俗的",
       "pos": "v./adj.",
       "notes": "List 2 · /leɪ/",
       "frequency": 0,
-      "contextSentence": "We need to lay off about thirty employees."
+      "contextSentence": "We need to lay off about thirty employees.",
+      "idEn": "lay All Rights Reserved."
     },
     {
       "en": "librarian",
@@ -1369,12 +1375,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "He did a magic show at my party."
     },
     {
-      "en": "studio All Rights Reserved.Any",
+      "en": "studio",
       "zh": "工作室；演播室；录音棚",
       "pos": "n.",
       "notes": "List 3 · /ˈstjuːdiəʊ/",
       "frequency": 0,
-      "contextSentence": "Our studio is still located on Park Street."
+      "contextSentence": "Our studio is still located on Park Street.",
+      "idEn": "studio All Rights Reserved.Any"
     },
     {
       "en": "band",
@@ -1529,12 +1536,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The party ended up with a chorus."
     },
     {
-      "en": "research v.",
+      "en": "research",
       "zh": "研究；调研；探索",
       "pos": "n./v.",
       "notes": "List 3 · /rɪˈsɜːtʃ/ /ˈriːsɜːtʃ/",
       "frequency": 0,
-      "contextSentence": "He's proposing a suggestion for altering the research method."
+      "contextSentence": "He's proposing a suggestion for altering the research method.",
+      "idEn": "research v."
     },
     {
       "en": "discover",
@@ -1601,12 +1609,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "No one could predict the outcome of this cooperation."
     },
     {
-      "en": "discovery All Rights Reserved.Any",
+      "en": "discovery",
       "zh": "发现；被发现的事物",
       "pos": "n.",
       "notes": "List 3 · /dɪˈskʌvəri/",
       "frequency": 0,
-      "contextSentence": "That is not a discovery, everybody knows it!"
+      "contextSentence": "That is not a discovery, everybody knows it!",
+      "idEn": "discovery All Rights Reserved.Any"
     },
     {
       "en": "theory",
@@ -1617,12 +1626,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I have no intention in arguing about your theory."
     },
     {
-      "en": "survey n.",
+      "en": "survey",
       "zh": "调查；勘测；审视",
       "pos": "v./n.",
       "notes": "List 3 · /ˈsɜːveɪ/ /səˈveɪ/",
       "frequency": 0,
-      "contextSentence": "A recent survey shows that the number of smokers is decreasing."
+      "contextSentence": "A recent survey shows that the number of smokers is decreasing.",
+      "idEn": "survey n."
     },
     {
       "en": "generate",
@@ -1777,12 +1787,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I never saw so big a whale."
     },
     {
-      "en": "rabbit All Rights Reserved.Any",
+      "en": "rabbit",
       "zh": "兔子；野兔",
       "pos": "n.",
       "notes": "List 3 · /ˈræbɪt/",
       "frequency": 0,
-      "contextSentence": "A rabbit has long ears and a short tail."
+      "contextSentence": "A rabbit has long ears and a short tail.",
+      "idEn": "rabbit All Rights Reserved.Any"
     },
     {
       "en": "cattle",
@@ -1969,12 +1980,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The newborn giraffe stumbled around on rickety legs."
     },
     {
-      "en": "kangaroo All Rights Reserved.",
+      "en": "kangaroo",
       "zh": "袋鼠",
       "pos": "n.",
       "notes": "List 4 · /ˌkæŋɡəˈruː/",
       "frequency": 0,
-      "contextSentence": "Adriano liked the kangaroo exhibit at the zoo."
+      "contextSentence": "Adriano liked the kangaroo exhibit at the zoo.",
+      "idEn": "kangaroo All Rights Reserved."
     },
     {
       "en": "mosquito",
@@ -2209,12 +2221,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The two of you have ruined my life."
     },
     {
-      "en": "child All Rights Reserved.",
+      "en": "child",
       "zh": "小孩；儿童；孩子",
       "pos": "n.",
       "notes": "List 4 · /tʃaɪld/",
       "frequency": 0,
-      "contextSentence": "That child was told off by the teacher."
+      "contextSentence": "That child was told off by the teacher.",
+      "idEn": "child All Rights Reserved."
     },
     {
       "en": "live",
@@ -2353,12 +2366,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "His decision to retire surprised all of us."
     },
     {
-      "en": "birth All Rights Reserved.",
+      "en": "birth",
       "zh": "出生；诞生；分娩",
       "pos": "n.",
       "notes": "List 4 · /bɜːθ/",
       "frequency": 0,
-      "contextSentence": "Give your passport number and your date of birth."
+      "contextSentence": "Give your passport number and your date of birth.",
+      "idEn": "birth All Rights Reserved."
     },
     {
       "en": "encourage",
@@ -2545,12 +2559,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Without your encouragement, I would have given up."
     },
     {
-      "en": "disorder All Rights Reserved.Any",
+      "en": "disorder",
       "zh": "混乱；失调；扰乱",
       "pos": "n./v.",
       "notes": "List 5 · /dɪsˈɔːdə(r)/",
       "frequency": 0,
-      "contextSentence": "Every system tends to go from order to disorder."
+      "contextSentence": "Every system tends to go from order to disorder.",
+      "idEn": "disorder All Rights Reserved.Any"
     },
     {
       "en": "disturbing",
@@ -2697,12 +2712,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "At last, they experienced the joy of victory."
     },
     {
-      "en": "delight n.",
+      "en": "delight",
       "zh": "快乐；欣喜；使高兴",
       "pos": "n./v.",
       "notes": "List 5 · /dɪˈlaɪt/ /dɪˈlaɪt/",
       "frequency": 0,
-      "contextSentence": "I have received your letter and read it with delight."
+      "contextSentence": "I have received your letter and read it with delight.",
+      "idEn": "delight n."
     },
     {
       "en": "luck",
@@ -2785,12 +2801,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The rocks are weathered into fantastic forms."
     },
     {
-      "en": "enjoyable All Rights Reserved.Any",
+      "en": "enjoyable",
       "zh": "令人愉快的；好玩的",
       "pos": "adj.",
       "notes": "List 5 · /ɪnˈdʒɔɪəbl/",
       "frequency": 0,
-      "contextSentence": "Our trip has been very enjoyable so far."
+      "contextSentence": "Our trip has been very enjoyable so far.",
+      "idEn": "enjoyable All Rights Reserved.Any"
     },
     {
       "en": "amuse",
@@ -2929,12 +2946,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I think your basic theory is wrong."
     },
     {
-      "en": "scientific All Rights Reserved.Any",
+      "en": "scientific",
       "zh": "科学的；系统的",
       "pos": "adj.",
       "notes": "List 5 · /ˌsaɪənˈtɪfɪk/",
       "frequency": 0,
-      "contextSentence": "His articles have been published in scientific journals."
+      "contextSentence": "His articles have been published in scientific journals.",
+      "idEn": "scientific All Rights Reserved.Any"
     },
     {
       "en": "mature",
@@ -3129,12 +3147,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The tournament was delayed three hours by rain."
     },
     {
-      "en": "weep All Rights Reserved.",
+      "en": "weep",
       "zh": "哭泣，流泪；.哭声",
       "pos": "v./n.",
       "notes": "List 6 · /wiːp/",
       "frequency": 0,
-      "contextSentence": "My mother did nothing but weep."
+      "contextSentence": "My mother did nothing but weep.",
+      "idEn": "weep All Rights Reserved."
     },
     {
       "en": "volume",
@@ -3369,12 +3388,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I am sure that we will find a solution."
     },
     {
-      "en": "pants All Rights Reserved.",
+      "en": "pants",
       "zh": "裤子；短裤",
       "pos": "n.",
       "notes": "List 6 · /pænts/",
       "frequency": 0,
-      "contextSentence": "I want to buy a pair of pants."
+      "contextSentence": "I want to buy a pair of pants.",
+      "idEn": "pants All Rights Reserved."
     },
     {
       "en": "remove",
@@ -3521,12 +3541,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Meanwhile, Jiang Qin distracted Jiang Feng's older brother Yan Daxia."
     },
     {
-      "en": "purpose All Rights Reserved.",
+      "en": "purpose",
       "zh": "目的，意图；.打算",
       "pos": "n./v.",
       "notes": "List 6 · /ˈpɜːpəs/",
       "frequency": 0,
-      "contextSentence": "Many people drift through life without a purpose."
+      "contextSentence": "Many people drift through life without a purpose.",
+      "idEn": "purpose All Rights Reserved."
     },
     {
       "en": "encounter",
@@ -3713,12 +3734,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "No sign of the enemy in our surroundings."
     },
     {
-      "en": "landscape All Rights Reserved.",
+      "en": "landscape",
       "zh": "风景，地貌；.美化景观",
       "pos": "n./v.",
       "notes": "List 7 · /ˈlændskeɪp/",
       "frequency": 0,
-      "contextSentence": "He stood on the hill surveying the landscape."
+      "contextSentence": "He stood on the hill surveying the landscape.",
+      "idEn": "landscape All Rights Reserved."
     },
     {
       "en": "as",
@@ -3953,12 +3975,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I want a suit made of this material."
     },
     {
-      "en": "careless All Rights Reserved.",
+      "en": "careless",
       "zh": "粗心的，马虎的",
       "pos": "adj.",
       "notes": "List 7 · /ˈkeələs/",
       "frequency": 0,
-      "contextSentence": "It is careless of her to make such a mistake."
+      "contextSentence": "It is careless of her to make such a mistake.",
+      "idEn": "careless All Rights Reserved."
     },
     {
       "en": "cafeteria",
@@ -4113,12 +4136,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The workers didn't get their basic wage."
     },
     {
-      "en": "minister All Rights Reserved.",
+      "en": "minister",
       "zh": "部长；大臣；牧师",
       "pos": "n.",
       "notes": "List 7 · /ˈmɪnɪstə(r)/",
       "frequency": 0,
-      "contextSentence": "He made his way to the minister."
+      "contextSentence": "He made his way to the minister.",
+      "idEn": "minister All Rights Reserved."
     },
     {
       "en": "online",
@@ -4297,12 +4321,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Do you have something to say to me?"
     },
     {
-      "en": "universal All Rights Reserved.Any",
+      "en": "universal",
       "zh": "普遍的；通用的；全球的",
       "pos": "adj.",
       "notes": "List 8 · /ˌjuːnɪˈvɜːsl/",
       "frequency": 0,
-      "contextSentence": "The need for love is universal and timeless."
+      "contextSentence": "The need for love is universal and timeless.",
+      "idEn": "universal All Rights Reserved.Any"
     },
     {
       "en": "teammate",
@@ -4529,12 +4554,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The committee will announce its decision next Monday."
     },
     {
-      "en": "sometimes All Rights Reserved.Any",
+      "en": "sometimes",
       "zh": "有时；偶尔",
       "pos": "adv.",
       "notes": "List 8 · /ˈsʌmtaɪmz/",
       "frequency": 0,
-      "contextSentence": "He likes to go to the beach sometimes."
+      "contextSentence": "He likes to go to the beach sometimes.",
+      "idEn": "sometimes All Rights Reserved.Any"
     },
     {
       "en": "frontier",
@@ -4689,12 +4715,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "He took part in the Olympic Games."
     },
     {
-      "en": "lead v.",
+      "en": "lead",
       "zh": "领导；引领；通向；.铅；导线",
       "pos": "v./n.",
       "notes": "List 8 · /liːd/ /led/",
       "frequency": 0,
-      "contextSentence": "They just want to lead a quiet life."
+      "contextSentence": "They just want to lead a quiet life.",
+      "idEn": "lead v."
     },
     {
       "en": "chapter",
@@ -4705,12 +4732,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "You can omit the last chapter of the book."
     },
     {
-      "en": "effort All Rights Reserved.Any",
+      "en": "effort",
       "zh": "努力；尽力；精力",
       "pos": "n.",
       "notes": "List 8 · /ˈefət/",
       "frequency": 0,
-      "contextSentence": "No one succeeds in the world without effort."
+      "contextSentence": "No one succeeds in the world without effort.",
+      "idEn": "effort All Rights Reserved.Any"
     },
     {
       "en": "wood",
@@ -4825,12 +4853,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "He was heading home from an overnight shift."
     },
     {
-      "en": "repeat v.",
+      "en": "repeat",
       "zh": "重复；复述；.重复，重播",
       "pos": "v./n.",
       "notes": "List 9 · /rɪˈpiːt/ /ˈriːpiːt/",
       "frequency": 0,
-      "contextSentence": "What did you say? Please repeat it."
+      "contextSentence": "What did you say? Please repeat it.",
+      "idEn": "repeat v."
     },
     {
       "en": "charge",
@@ -4849,12 +4878,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The result is opposite to what we expected."
     },
     {
-      "en": "shoot All Rights Reserved.Any",
+      "en": "shoot",
       "zh": "射击；拍摄；疾驰；.嫩芽；拍摄",
       "pos": "v./n.",
       "notes": "List 9 · /ʃuːt/",
       "frequency": 0,
-      "contextSentence": "It took three months to shoot the movie."
+      "contextSentence": "It took three months to shoot the movie.",
+      "idEn": "shoot All Rights Reserved.Any"
     },
     {
       "en": "relation",
@@ -5041,12 +5071,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Ted doesn't have the competence to teach English."
     },
     {
-      "en": "faint All Rights Reserved.Any",
+      "en": "faint",
       "zh": "微弱的；模糊的；.晕倒；昏厥",
       "pos": "adj./v./n.",
       "notes": "List 9 · /feɪnt/",
       "frequency": 0,
-      "contextSentence": "I think I'm going to faint."
+      "contextSentence": "I think I'm going to faint.",
+      "idEn": "faint All Rights Reserved.Any"
     },
     {
       "en": "expansion",
@@ -5113,12 +5144,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Most important of all a clock has to be accurate."
     },
     {
-      "en": "report v.",
+      "en": "report",
       "zh": "报道；汇报；.报告，报道",
       "pos": "n./v.",
       "notes": "List 9 · /rɪˈpɔːt/ /ˈriːpɔːt/",
       "frequency": 0,
-      "contextSentence": "He felt compelled to report the incident."
+      "contextSentence": "He felt compelled to report the incident.",
+      "idEn": "report v."
     },
     {
       "en": "prospect",
@@ -5257,12 +5289,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The glass from a round table has been smashed."
     },
     {
-      "en": "umbrella All Rights Reserved.Any",
+      "en": "umbrella",
       "zh": "雨伞；遮阳伞",
       "pos": "n.",
       "notes": "List 9 · /ʌmˈbrelə/",
       "frequency": 0,
-      "contextSentence": "I left my umbrella on the train."
+      "contextSentence": "I left my umbrella on the train.",
+      "idEn": "umbrella All Rights Reserved.Any"
     },
     {
       "en": "rural",
@@ -5297,12 +5330,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "She is beautiful, and what is more, very graceful."
     },
     {
-      "en": "daughter All Rights Reserved.Any",
+      "en": "daughter",
       "zh": "女儿",
       "pos": "n.",
       "notes": "List 9 · /ˈdɔːtə(r)/",
       "frequency": 0,
-      "contextSentence": "My daughter sleeps eight hours a day."
+      "contextSentence": "My daughter sleeps eight hours a day.",
+      "idEn": "daughter All Rights Reserved.Any"
     },
     {
       "en": "rhyme",
@@ -5473,12 +5507,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "What kind of dessert would you like?"
     },
     {
-      "en": "able All Rights Reserved.Any",
+      "en": "able",
       "zh": "能够的；有能力的",
       "pos": "adj.",
       "notes": "List 10 · /ˈeɪbl/",
       "frequency": 0,
-      "contextSentence": "He was not able to open the box."
+      "contextSentence": "He was not able to open the box.",
+      "idEn": "able All Rights Reserved.Any"
     },
     {
       "en": "gramme",
@@ -5689,12 +5724,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Tatoeba: Better to make no sense than no sentence!"
     },
     {
-      "en": "bounce All Rights Reserved.Any",
+      "en": "bounce",
       "zh": "弹跳；反弹；.跳跃",
       "pos": "v./n.",
       "notes": "List 10 · /baʊns/",
       "frequency": 0,
-      "contextSentence": "Carlos's birthday party had a bounce house."
+      "contextSentence": "Carlos's birthday party had a bounce house.",
+      "idEn": "bounce All Rights Reserved.Any"
     },
     {
       "en": "professional",
@@ -5889,12 +5925,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Find the dimension of this subspace."
     },
     {
-      "en": "hatch All Rights Reserved.Any",
+      "en": "hatch",
       "zh": "孵化；策划；.舱口",
       "pos": "v./n.",
       "notes": "List 10 · /hætʃ/",
       "frequency": 0,
-      "contextSentence": "Can you help me get this hatch open?"
+      "contextSentence": "Can you help me get this hatch open?",
+      "idEn": "hatch All Rights Reserved.Any"
     },
     {
       "en": "decorate",
@@ -6049,12 +6086,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Fear is defined like the expectation of evil."
     },
     {
-      "en": "December All Rights Reserved.Any",
+      "en": "December",
       "zh": "十二月",
       "pos": "n.",
       "notes": "List 11 · /dɪˈsembə(r)/",
       "frequency": 0,
-      "contextSentence": "She died on a cold night in December."
+      "contextSentence": "She died on a cold night in December.",
+      "idEn": "December All Rights Reserved.Any"
     },
     {
       "en": "sort",
@@ -6257,12 +6295,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "My career choices puzzled my more traditional relatives."
     },
     {
-      "en": "surround All Rights Reserved.Any",
+      "en": "surround",
       "zh": "包围；环绕；围绕",
       "pos": "v.",
       "notes": "List 11 · /səˈraʊnd/",
       "frequency": 0,
-      "contextSentence": "Sami needs to surround himself with good people."
+      "contextSentence": "Sami needs to surround himself with good people.",
+      "idEn": "surround All Rights Reserved.Any"
     },
     {
       "en": "brave",
@@ -6481,12 +6520,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "It is better to dismiss than to request."
     },
     {
-      "en": "someday All Rights Reserved.Any",
+      "en": "someday",
       "zh": "将来某一天；有朝一日",
       "pos": "adv.",
       "notes": "List 11 · /ˈsʌmdeɪ/",
       "frequency": 0,
-      "contextSentence": "I'd like to visit your country someday."
+      "contextSentence": "I'd like to visit your country someday.",
+      "idEn": "someday All Rights Reserved.Any"
     },
     {
       "en": "September",
@@ -6505,12 +6545,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Jews had been in Algeria since the first century CE."
     },
     {
-      "en": "buffet n.",
+      "en": "buffet",
       "zh": "自助餐；快餐柜；.连续猛击",
       "pos": "v./n.",
       "notes": "List 12 · /ˈbʊfeɪ/ /ˈbʌfɪt/",
       "frequency": 0,
-      "contextSentence": "Is there a buffet car on the train?"
+      "contextSentence": "Is there a buffet car on the train?",
+      "idEn": "buffet n."
     },
     {
       "en": "heaven",
@@ -6673,12 +6714,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Are you afraid of nights with thunder and lightning?"
     },
     {
-      "en": "prefer All Rights Reserved.Any",
+      "en": "prefer",
       "zh": "更喜欢；偏好",
       "pos": "v.",
       "notes": "List 12 · /prɪˈfɜː(r)/",
       "frequency": 0,
-      "contextSentence": "Our children like dogs, but I prefer cats."
+      "contextSentence": "Our children like dogs, but I prefer cats.",
+      "idEn": "prefer All Rights Reserved.Any"
     },
     {
       "en": "thirteen",
@@ -6913,12 +6955,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "My nephew is allergic to eggs."
     },
     {
-      "en": "flu All Rights Reserved.Any",
+      "en": "flu",
       "zh": "流感",
       "pos": "n.",
       "notes": "List 12 · /fluː/",
       "frequency": 0,
-      "contextSentence": "I've got a touch of the flu."
+      "contextSentence": "I've got a touch of the flu.",
+      "idEn": "flu All Rights Reserved.Any"
     },
     {
       "en": "controversial",
@@ -7073,12 +7116,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I will badly miss you if you leave Japan."
     },
     {
-      "en": "poet All Rights Reserved.Any",
+      "en": "poet",
       "zh": "诗人",
       "pos": "n.",
       "notes": "List 12 · /ˈpəʊɪt/",
       "frequency": 0,
-      "contextSentence": "This is the village where the poet was born."
+      "contextSentence": "This is the village where the poet was born.",
+      "idEn": "poet All Rights Reserved.Any"
     },
     {
       "en": "indeed",
@@ -7257,12 +7301,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "When pressure is lower, the boiling point is lower."
     },
     {
-      "en": "forget All Rights Reserved.Any",
+      "en": "forget",
       "zh": "忘记；遗忘",
       "pos": "v.",
       "notes": "List 13 · /fəˈɡet/",
       "frequency": 0,
-      "contextSentence": "Don't forget smoking is bad for your health."
+      "contextSentence": "Don't forget smoking is bad for your health.",
+      "idEn": "forget All Rights Reserved.Any"
     },
     {
       "en": "core",
@@ -7297,12 +7342,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "He has plenty of money in the bank."
     },
     {
-      "en": "attempt v.",
+      "en": "attempt",
       "zh": "试图，尝试；.努力，尝试",
       "pos": "n./v.",
       "notes": "List 13 · /əˈtempt/ /əˈtempt/",
       "frequency": 0,
-      "contextSentence": "I made no attempt to make friends with her."
+      "contextSentence": "I made no attempt to make friends with her.",
+      "idEn": "attempt v."
     },
     {
       "en": "order",
@@ -7481,12 +7527,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "She set the bird free from the cage."
     },
     {
-      "en": "about All Rights Reserved.Any",
+      "en": "about",
       "zh": "关于；大约；.大约，四处",
       "pos": "prep./adv.",
       "notes": "List 13 · /əˈbaʊt/",
       "frequency": 0,
-      "contextSentence": "He wrote a book about a jungle adventure."
+      "contextSentence": "He wrote a book about a jungle adventure.",
+      "idEn": "about All Rights Reserved.Any"
     },
     {
       "en": "nerve",
@@ -7625,12 +7672,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Well, I'll tell you how to spell my name."
     },
     {
-      "en": "used adj.",
+      "en": "used",
       "zh": "用过的；习惯的；.使用（过去式）",
       "pos": "v./adj.",
       "notes": "List 13 · /juːzd/ /juːst/",
       "frequency": 0,
-      "contextSentence": "You'll soon get used to speaking in public."
+      "contextSentence": "You'll soon get used to speaking in public.",
+      "idEn": "used adj."
     },
     {
       "en": "humor",
@@ -7665,12 +7713,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "We went to a secondary school to invigilate today."
     },
     {
-      "en": "market All Rights Reserved.Any",
+      "en": "market",
       "zh": "市场；集市；.销售，营销",
       "pos": "n./v.",
       "notes": "List 13 · /ˈmɑːkɪt/",
       "frequency": 0,
-      "contextSentence": "We bought some vegetables and fish at the market."
+      "contextSentence": "We bought some vegetables and fish at the market.",
+      "idEn": "market All Rights Reserved.Any"
     },
     {
       "en": "resign",
@@ -7745,12 +7794,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "She refuses to abandon her career for marriage."
     },
     {
-      "en": "employ v.",
+      "en": "employ",
       "zh": "雇佣；使用；.雇佣，工作",
       "pos": "n./v.",
       "notes": "List 14 · /ɪmˈplɔɪ/ /ˈɪmplɔɪ/",
       "frequency": 0,
-      "contextSentence": "They said they would employ me at the office."
+      "contextSentence": "They said they would employ me at the office.",
+      "idEn": "employ v."
     },
     {
       "en": "phenomenon",
@@ -7857,12 +7907,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The starting point of all achievement is desire."
     },
     {
-      "en": "radium All Rights Reserved.Any",
+      "en": "radium",
       "zh": "镭（化学元素）",
       "pos": "n.",
       "notes": "List 14 · /ˈreɪdiəm/",
       "frequency": 0,
-      "contextSentence": "It was Marie Curie who discovered radium."
+      "contextSentence": "It was Marie Curie who discovered radium.",
+      "idEn": "radium All Rights Reserved.Any"
     },
     {
       "en": "musician",
@@ -7873,12 +7924,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "No one in my family is a musician."
     },
     {
-      "en": "impact n.",
+      "en": "impact",
       "zh": "影响；撞击；.冲击，影响",
       "pos": "v./n.",
       "notes": "List 14 · /ˈɪmpækt/ /ɪmˈpækt/",
       "frequency": 0,
-      "contextSentence": "They have no impact on the environment."
+      "contextSentence": "They have no impact on the environment.",
+      "idEn": "impact n."
     },
     {
       "en": "Indian",
@@ -7897,12 +7949,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "She patted her son on the shoulder."
     },
     {
-      "en": "desert n.",
+      "en": "desert",
       "zh": "沙漠；荒漠；.抛弃，遗弃",
       "pos": "n./v.",
       "notes": "List 14 · /ˈdezət/ /dɪˈzɜːt/",
       "frequency": 0,
-      "contextSentence": "There is an oasis in the desert."
+      "contextSentence": "There is an oasis in the desert.",
+      "idEn": "desert n."
     },
     {
       "en": "culture",
@@ -8081,12 +8134,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "You are the sunshine on a cloudy day."
     },
     {
-      "en": "foreigner All Rights Reserved.Any",
+      "en": "foreigner",
       "zh": "外国人",
       "pos": "n.",
       "notes": "List 14 · /ˈfɒrənə(r)/",
       "frequency": 0,
-      "contextSentence": "His accent suggests he is a foreigner."
+      "contextSentence": "His accent suggests he is a foreigner.",
+      "idEn": "foreigner All Rights Reserved.Any"
     },
     {
       "en": "plastic",
@@ -8257,12 +8311,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Positive actions can inspire others to follow suit."
     },
     {
-      "en": "whisper All Rights Reserved.Any",
+      "en": "whisper",
       "zh": "低声说；耳语；.低语",
       "pos": "v./n.",
       "notes": "List 14 · /ˈwɪspə(r)/",
       "frequency": 0,
-      "contextSentence": "Suddenly, there was a whisper to my ear."
+      "contextSentence": "Suddenly, there was a whisper to my ear.",
+      "idEn": "whisper All Rights Reserved.Any"
     },
     {
       "en": "capacity",
@@ -8297,12 +8352,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "He worries excessively on the eve of exams."
     },
     {
-      "en": "review v.",
+      "en": "review",
       "zh": "复习；评论；回顾；.复习，书评",
       "pos": "n./v.",
       "notes": "List 15 · /rɪˈvjuː/ /ˈriːvjuː/",
       "frequency": 0,
-      "contextSentence": "I will write a review of that book."
+      "contextSentence": "I will write a review of that book.",
+      "idEn": "review v."
     },
     {
       "en": "inventor",
@@ -8321,12 +8377,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Don't laugh at him for making a mistake."
     },
     {
-      "en": "reject v.",
+      "en": "reject",
       "zh": "拒绝；排斥；.次品，不合格品",
       "pos": "n./v.",
       "notes": "List 15 · /rɪˈdʒekt/ /ˈriːdʒekt/",
       "frequency": 0,
-      "contextSentence": "He had the presumption to reject my proposal."
+      "contextSentence": "He had the presumption to reject my proposal.",
+      "idEn": "reject v."
     },
     {
       "en": "punish",
@@ -8417,12 +8474,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "This politician is a typical champagne socialist."
     },
     {
-      "en": "border All Rights Reserved.Any",
+      "en": "border",
       "zh": "边界；边境；边框；.毗邻",
       "pos": "n./v.",
       "notes": "List 15 · /ˈbɔːdə(r)/",
       "frequency": 0,
-      "contextSentence": "My friend lives near the Swiss German border."
+      "contextSentence": "My friend lives near the Swiss German border.",
+      "idEn": "border All Rights Reserved.Any"
     },
     {
       "en": "balance",
@@ -8649,12 +8707,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Scientists use satellites to study the migration of whales."
     },
     {
-      "en": "reproduce All Rights Reserved.Any",
+      "en": "reproduce",
       "zh": "繁殖；复制；重现",
       "pos": "v.",
       "notes": "List 15 · /ˌriːprəˈdjuːs/",
       "frequency": 0,
-      "contextSentence": "Let us try to reproduce what happened yesterday."
+      "contextSentence": "Let us try to reproduce what happened yesterday.",
+      "idEn": "reproduce All Rights Reserved.Any"
     },
     {
       "en": "inch",
@@ -8849,12 +8908,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "It was a pleasure to collaborate with you."
     },
     {
-      "en": "share All Rights Reserved.Any",
+      "en": "share",
       "zh": "分享；分担；.份额；股份",
       "pos": "v./n.",
       "notes": "List 15 · /ʃeə(r)/",
       "frequency": 0,
-      "contextSentence": "They want to share their knowledge with others."
+      "contextSentence": "They want to share their knowledge with others.",
+      "idEn": "share All Rights Reserved.Any"
     },
     {
       "en": "lunch",
@@ -9025,12 +9085,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I want to contribute positively to my community."
     },
     {
-      "en": "lip All Rights Reserved.",
+      "en": "lip",
       "zh": "嘴唇；边缘",
       "pos": "n.",
       "notes": "List 16 · /lɪp/",
       "frequency": 0,
-      "contextSentence": "You've got something on your lip."
+      "contextSentence": "You've got something on your lip.",
+      "idEn": "lip All Rights Reserved."
     },
     {
       "en": "enhance",
@@ -9257,12 +9318,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "She took the book back to the library."
     },
     {
-      "en": "humorous All Rights Reserved.",
+      "en": "humorous",
       "zh": "幽默的；风趣的",
       "pos": "adj.",
       "notes": "List 16 · /ˈhjuːmərəs/",
       "frequency": 0,
-      "contextSentence": "\"She's not only beautiful but also humorous.\" \"Can she cook?\" \"Who cares?\"."
+      "contextSentence": "\"She's not only beautiful but also humorous.\" \"Can she cook?\" \"Who cares?\".",
+      "idEn": "humorous All Rights Reserved."
     },
     {
       "en": "myself",
@@ -9441,12 +9503,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Why do you want to become a nurse?"
     },
     {
-      "en": "package All Rights Reserved.",
+      "en": "package",
       "zh": "包裹；套装；打包；包装",
       "pos": "n./v.",
       "notes": "List 16 · /ˈpækɪdʒ/",
       "frequency": 0,
-      "contextSentence": "I'd like to send this package to Japan."
+      "contextSentence": "I'd like to send this package to Japan.",
+      "idEn": "package All Rights Reserved."
     },
     {
       "en": "genuine",
@@ -9625,12 +9688,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The detective novel begins with a mysterious murder."
     },
     {
-      "en": "dam All Rights Reserved.Any",
+      "en": "dam",
       "zh": "水坝；堰；.筑坝拦截",
       "pos": "n./v.",
       "notes": "List 17 · /dæm/",
       "frequency": 0,
-      "contextSentence": "The dam burst and water flooded the valley."
+      "contextSentence": "The dam burst and water flooded the valley.",
+      "idEn": "dam All Rights Reserved.Any"
     },
     {
       "en": "cycle",
@@ -9753,12 +9817,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "A typhoon has also started to rise."
     },
     {
-      "en": "invite v.",
+      "en": "invite",
       "zh": "邀请；招致；.邀请函",
       "pos": "n./v.",
       "notes": "List 17 · /ɪnˈvaɪt/ /ˈɪnvaɪt/",
       "frequency": 0,
-      "contextSentence": "I will invite the neighbors to the party."
+      "contextSentence": "I will invite the neighbors to the party.",
+      "idEn": "invite v."
     },
     {
       "en": "cloud",
@@ -9841,12 +9906,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The United States is abundant in natural resources."
     },
     {
-      "en": "nap All Rights Reserved.Any",
+      "en": "nap",
       "zh": "小睡；打盹；.小憩",
       "pos": "n./v.",
       "notes": "List 17 · /næp/",
       "frequency": 0,
-      "contextSentence": "I may give up soon and just nap instead."
+      "contextSentence": "I may give up soon and just nap instead.",
+      "idEn": "nap All Rights Reserved.Any"
     },
     {
       "en": "below",
@@ -10033,12 +10099,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Jerry is the bean counter for our company."
     },
     {
-      "en": "force All Rights Reserved.Any",
+      "en": "force",
       "zh": "力量；武力；.强迫，迫使",
       "pos": "n./v.",
       "notes": "List 17 · /fɔːs/",
       "frequency": 0,
-      "contextSentence": "We can't force people to do that."
+      "contextSentence": "We can't force people to do that.",
+      "idEn": "force All Rights Reserved.Any"
     },
     {
       "en": "smart",
@@ -10233,12 +10300,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "He thought of himself as being charming enough."
     },
     {
-      "en": "rely All Rights Reserved.",
+      "en": "rely",
       "zh": "依靠；依赖；信赖",
       "pos": "v.",
       "notes": "List 18 · /rɪˈlaɪ/",
       "frequency": 0,
-      "contextSentence": "He doesn't have a friend he can rely on."
+      "contextSentence": "He doesn't have a friend he can rely on.",
+      "idEn": "rely All Rights Reserved."
     },
     {
       "en": "strength",
@@ -10481,12 +10549,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I had to conclude he was right."
     },
     {
-      "en": "compose All Rights Reserved.",
+      "en": "compose",
       "zh": "创作；作曲；组成；使平静",
       "pos": "v.",
       "notes": "List 18 · /kəmˈpəʊz/",
       "frequency": 0,
-      "contextSentence": "She took a moment to compose herself."
+      "contextSentence": "She took a moment to compose herself.",
+      "idEn": "compose All Rights Reserved."
     },
     {
       "en": "runner",
@@ -10625,12 +10694,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "She devoted all her spare time to fishing."
     },
     {
-      "en": "chicken All Rights Reserved.",
+      "en": "chicken",
       "zh": "鸡肉；小鸡",
       "pos": "n.",
       "notes": "List 18 · /ˈtʃɪkɪn/",
       "frequency": 0,
-      "contextSentence": "Dad uses fire to roast a chicken."
+      "contextSentence": "Dad uses fire to roast a chicken.",
+      "idEn": "chicken All Rights Reserved."
     },
     {
       "en": "manuscript",
@@ -10697,12 +10767,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I have decided to carry on the work."
     },
     {
-      "en": "regard v.",
+      "en": "regard",
       "zh": "认为；看待；.尊重；问候",
       "pos": "n./v.",
       "notes": "List 19 · /rɪˈɡɑːd/ /ˈriːɡɑːd/",
       "frequency": 0,
-      "contextSentence": "I have nothing to say with regard to that problem."
+      "contextSentence": "I have nothing to say with regard to that problem.",
+      "idEn": "regard v."
     },
     {
       "en": "lunar",
@@ -10801,12 +10872,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "A revolution is not a dinner party."
     },
     {
-      "en": "superior All Rights Reserved.Any",
+      "en": "superior",
       "zh": "更好的；上级的；.上级；优胜者",
       "pos": "adj./n.",
       "notes": "List 19 · /suːˈpɪəriə(r)/",
       "frequency": 0,
-      "contextSentence": "Father has now got a superior position in his office."
+      "contextSentence": "Father has now got a superior position in his office.",
+      "idEn": "superior All Rights Reserved.Any"
     },
     {
       "en": "council",
@@ -11001,12 +11073,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Click the picture to go to the next page!"
     },
     {
-      "en": "dangerous All Rights Reserved.Any",
+      "en": "dangerous",
       "zh": "危险的；不安全的",
       "pos": "adj.",
       "notes": "List 19 · /ˈdeɪndʒərəs/",
       "frequency": 0,
-      "contextSentence": "Cornered prey is the most dangerous kind."
+      "contextSentence": "Cornered prey is the most dangerous kind.",
+      "idEn": "dangerous All Rights Reserved.Any"
     },
     {
       "en": "count",
@@ -11177,12 +11250,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Put the chair in front of the desk."
     },
     {
-      "en": "address v.",
+      "en": "address",
       "zh": "演说；处理；写地址；.地址；演讲",
       "pos": "n./v.",
       "notes": "List 19 · /əˈdres/ /ˈædres/",
       "frequency": 0,
-      "contextSentence": "Write your name and address on this envelope."
+      "contextSentence": "Write your name and address on this envelope.",
+      "idEn": "address v."
     },
     {
       "en": "organic",
@@ -11209,20 +11283,22 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Clive wants to be an electronic engineer."
     },
     {
-      "en": "afternoon All Rights Reserved.Any",
+      "en": "afternoon",
       "zh": "下午",
       "pos": "n.",
       "notes": "List 19 · /ˌɑːftəˈnuːn/",
       "frequency": 0,
-      "contextSentence": "I will send it by email this afternoon."
+      "contextSentence": "I will send it by email this afternoon.",
+      "idEn": "afternoon All Rights Reserved.Any"
     },
     {
-      "en": "compass All Rights Reserved.Any",
+      "en": "compass",
       "zh": "指南针；罗盘；圆规",
       "pos": "n.",
       "notes": "List 19 · /ˈkʌmpəs/",
       "frequency": 0,
-      "contextSentence": "The compass points to the north."
+      "contextSentence": "The compass points to the north.",
+      "idEn": "compass All Rights Reserved.Any"
     },
     {
       "en": "otherwise",
@@ -11393,12 +11469,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I often spend my leisure time listening to the radio."
     },
     {
-      "en": "manager All Rights Reserved.Any",
+      "en": "manager",
       "zh": "经理；管理者",
       "pos": "n.",
       "notes": "List 20 · /ˈmænɪdʒə(r)/",
       "frequency": 0,
-      "contextSentence": "The manager wants to improve the company's structuring."
+      "contextSentence": "The manager wants to improve the company's structuring.",
+      "idEn": "manager All Rights Reserved.Any"
     },
     {
       "en": "gold",
@@ -11617,12 +11694,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I lost my camera the other day."
     },
     {
-      "en": "via All Rights Reserved.Any",
+      "en": "via",
       "zh": "经由；通过",
       "pos": "prep.",
       "notes": "List 20 · /ˈvaɪə/",
       "frequency": 0,
-      "contextSentence": "He went to London via Paris."
+      "contextSentence": "He went to London via Paris.",
+      "idEn": "via All Rights Reserved.Any"
     },
     {
       "en": "authority",
@@ -11809,12 +11887,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "They got married at the age of sixteen."
     },
     {
-      "en": "mall All Rights Reserved.Any",
+      "en": "mall",
       "zh": "购物中心；商场",
       "pos": "n.",
       "notes": "List 20 · /mɔːl/",
       "frequency": 0,
-      "contextSentence": "I'd like to go to the mall."
+      "contextSentence": "I'd like to go to the mall.",
+      "idEn": "mall All Rights Reserved.Any"
     },
     {
       "en": "black",
@@ -11993,12 +12072,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I'm afraid I differ with you on this point."
     },
     {
-      "en": "decade All Rights Reserved.Any",
+      "en": "decade",
       "zh": "十年；十年期",
       "pos": "n.",
       "notes": "List 21 · /ˈdekeɪd/",
       "frequency": 0,
-      "contextSentence": "I lost my son about a decade ago."
+      "contextSentence": "I lost my son about a decade ago.",
+      "idEn": "decade All Rights Reserved.Any"
     },
     {
       "en": "across",
@@ -12113,12 +12193,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "With that final scene, the screen blacked out."
     },
     {
-      "en": "separate adj.",
+      "en": "separate",
       "zh": "分开的；独立的；.分离；分隔",
       "pos": "adj./v.",
       "notes": "List 21 · /ˈsepərət/ /ˈsepəreɪt/",
       "frequency": 0,
-      "contextSentence": "She finally decided to separate from her husband."
+      "contextSentence": "She finally decided to separate from her husband.",
+      "idEn": "separate adj."
     },
     {
       "en": "grandparents",
@@ -12225,12 +12306,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I've got my college interview tomorrow. Hopefully I'll pass."
     },
     {
-      "en": "gas All Rights Reserved.Any",
+      "en": "gas",
       "zh": "气体；煤气；汽油",
       "pos": "n.",
       "notes": "List 21 · /ɡæs/",
       "frequency": 0,
-      "contextSentence": "Boiling water evaporates and turns into a gas."
+      "contextSentence": "Boiling water evaporates and turns into a gas.",
+      "idEn": "gas All Rights Reserved.Any"
     },
     {
       "en": "attractive",
@@ -12297,12 +12379,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Why did you get such a costly dictionary?"
     },
     {
-      "en": "tear v.",
+      "en": "tear",
       "zh": "撕碎；扯破；.眼泪",
       "pos": "n./v.",
       "notes": "List 21 · /teə(r)/ /tɪə(r)/",
       "frequency": 0,
-      "contextSentence": "Sometimes we just have to tear things down."
+      "contextSentence": "Sometimes we just have to tear things down.",
+      "idEn": "tear v."
     },
     {
       "en": "genetic",
@@ -12393,12 +12476,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "It would be wise to keep the receipt."
     },
     {
-      "en": "dark All Rights Reserved.Any",
+      "en": "dark",
       "zh": "黑暗的；深色的；.黑暗；暗处",
       "pos": "adj./n.",
       "notes": "List 21 · /dɑːk/",
       "frequency": 0,
-      "contextSentence": "Africa was once called the Dark Continent."
+      "contextSentence": "Africa was once called the Dark Continent.",
+      "idEn": "dark All Rights Reserved.Any"
     },
     {
       "en": "fire",
@@ -12561,12 +12645,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "He always imposes his opinion on me."
     },
     {
-      "en": "permission All Rights Reserved.Any",
+      "en": "permission",
       "zh": "允许；许可；批准",
       "pos": "n.",
       "notes": "List 22 · /pəˈmɪʃn/",
       "frequency": 0,
-      "contextSentence": "He was granted permission to leave early."
+      "contextSentence": "He was granted permission to leave early.",
+      "idEn": "permission All Rights Reserved.Any"
     },
     {
       "en": "chemistry",
@@ -12705,12 +12790,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The structure of the brain is complicated."
     },
     {
-      "en": "detail n.",
+      "en": "detail",
       "zh": "细节；详情；详述",
       "pos": "v./n.",
       "notes": "List 22 · /ˈdiːteɪl/ /dɪˈteɪl/",
       "frequency": 0,
-      "contextSentence": "We'll talk about this in detail later."
+      "contextSentence": "We'll talk about this in detail later.",
+      "idEn": "detail n."
     },
     {
       "en": "relieve",
@@ -12801,12 +12887,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I had a terrible dream last night."
     },
     {
-      "en": "consistent All Rights Reserved.Any",
+      "en": "consistent",
       "zh": "一致的；始终如一的",
       "pos": "adj.",
       "notes": "List 22 · /kənˈsɪstənt/",
       "frequency": 0,
-      "contextSentence": "His daily behavior is not consistent with his principles."
+      "contextSentence": "His daily behavior is not consistent with his principles.",
+      "idEn": "consistent All Rights Reserved.Any"
     },
     {
       "en": "membership",
@@ -12977,12 +13064,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The maintenance of the house costs a lot."
     },
     {
-      "en": "economy All Rights Reserved.Any",
+      "en": "economy",
       "zh": "经济；经济体；节约",
       "pos": "n.",
       "notes": "List 22 · /ɪˈkɒnəmi/",
       "frequency": 0,
-      "contextSentence": "I hope the economy picks up soon."
+      "contextSentence": "I hope the economy picks up soon.",
+      "idEn": "economy All Rights Reserved.Any"
     },
     {
       "en": "initial",
@@ -13129,12 +13217,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "You will find him home whenever you call."
     },
     {
-      "en": "computer All Rights Reserved.",
+      "en": "computer",
       "zh": "电脑；计算机",
       "pos": "n.",
       "notes": "List 23 · /kəmˈpjuːtə(r)/",
       "frequency": 0,
-      "contextSentence": "The computer means making the form is easy."
+      "contextSentence": "The computer means making the form is easy.",
+      "idEn": "computer All Rights Reserved."
     },
     {
       "en": "republic",
@@ -13361,12 +13450,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Facts are stubborn things, but statistics are pliable."
     },
     {
-      "en": "offend All Rights Reserved.",
+      "en": "offend",
       "zh": "冒犯；得罪；违反",
       "pos": "v.",
       "notes": "List 23 · /əˈfend/",
       "frequency": 0,
-      "contextSentence": "They seemed to offend the referee."
+      "contextSentence": "They seemed to offend the referee.",
+      "idEn": "offend All Rights Reserved."
     },
     {
       "en": "rush",
@@ -13417,12 +13507,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "We should all help provide starving people with food."
     },
     {
-      "en": "relay n.",
+      "en": "relay",
       "zh": "接力；中继；.转发；传递",
       "pos": "v./n.",
       "notes": "List 23 · /ˈriːleɪ/ /rɪˈleɪ/",
       "frequency": 0,
-      "contextSentence": "I need you to relay some information for me."
+      "contextSentence": "I need you to relay some information for me.",
+      "idEn": "relay n."
     },
     {
       "en": "probably",
@@ -13561,12 +13652,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "She is said to have been a model."
     },
     {
-      "en": "arrival All Rights Reserved.",
+      "en": "arrival",
       "zh": "到达；抵达；到来",
       "pos": "n.",
       "notes": "List 23 · /əˈraɪvl/",
       "frequency": 0,
-      "contextSentence": "Upon arrival, the firefighters discovered the house in flames."
+      "contextSentence": "Upon arrival, the firefighters discovered the house in flames.",
+      "idEn": "arrival All Rights Reserved."
     },
     {
       "en": "humble",
@@ -13745,12 +13837,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The satellite came flying over Hanoi."
     },
     {
-      "en": "urgent All Rights Reserved.Any",
+      "en": "urgent",
       "zh": "紧急的；急迫的",
       "pos": "adj.",
       "notes": "List 24 · /ˈɜːdʒənt/",
       "frequency": 0,
-      "contextSentence": "There is an urgent message for you."
+      "contextSentence": "There is an urgent message for you.",
+      "idEn": "urgent All Rights Reserved.Any"
     },
     {
       "en": "art",
@@ -13953,12 +14046,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "We tend to perceive what we expect to perceive."
     },
     {
-      "en": "august adj.",
+      "en": "august",
       "zh": "威严的；.八月",
       "pos": "adj./n.",
       "notes": "List 24 · /ɔːˈɡʌst/ /ˈɔːɡəst/",
       "frequency": 0,
-      "contextSentence": "Jack was born on August tenth."
+      "contextSentence": "Jack was born on August tenth.",
+      "idEn": "august adj."
     },
     {
       "en": "oil",
@@ -13969,12 +14063,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Japan depends on other countries for oil."
     },
     {
-      "en": "journey All Rights Reserved.Any",
+      "en": "journey",
       "zh": "旅行；行程；.长途出行",
       "pos": "n./v.",
       "notes": "List 24 · /ˈdʒɜːni/",
       "frequency": 0,
-      "contextSentence": "Reading a book can be compared to a journey."
+      "contextSentence": "Reading a book can be compared to a journey.",
+      "idEn": "journey All Rights Reserved.Any"
     },
     {
       "en": "diamond",
@@ -14081,12 +14176,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Her dress was made of coarse wool."
     },
     {
-      "en": "house n.",
+      "en": "house",
       "zh": "房屋；住宅；.容纳，给…提供住所",
       "pos": "n./v.",
       "notes": "List 24 · /haʊs/ /haʊz/",
       "frequency": 0,
-      "contextSentence": "Look at the house with the red roof."
+      "contextSentence": "Look at the house with the red roof.",
+      "idEn": "house n."
     },
     {
       "en": "really",
@@ -14145,12 +14241,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "There are fifty members in this club."
     },
     {
-      "en": "business All Rights Reserved.Any",
+      "en": "business",
       "zh": "生意；商业；企业；事务",
       "pos": "n.",
       "notes": "List 24 · /ˈbɪznəs/",
       "frequency": 0,
-      "contextSentence": "He is now running the business for his father."
+      "contextSentence": "He is now running the business for his father.",
+      "idEn": "business All Rights Reserved.Any"
     },
     {
       "en": "universe",
@@ -14329,12 +14426,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Root beer is considered a classic American carbonated soft drink."
     },
     {
-      "en": "Switzerland All Rights Reserved.",
+      "en": "Switzerland",
       "zh": "瑞士",
       "pos": "n.",
       "notes": "List 25 · /ˈswɪtsələnd/",
       "frequency": 0,
-      "contextSentence": "Next to China, Switzerland is an abandoned village."
+      "contextSentence": "Next to China, Switzerland is an abandoned village.",
+      "idEn": "Switzerland All Rights Reserved."
     },
     {
       "en": "mouth",
@@ -14481,12 +14579,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "There are many ways to improve one's life."
     },
     {
-      "en": "escape v.",
+      "en": "escape",
       "zh": "逃跑；逃避；逃脱；逃离",
       "pos": "n./v.",
       "notes": "List 25 · /ɪˈskeɪp/ /ɪˈskeɪp/",
       "frequency": 0,
-      "contextSentence": "They gave him a chance to escape."
+      "contextSentence": "They gave him a chance to escape.",
+      "idEn": "escape v."
     },
     {
       "en": "evolution",
@@ -14561,12 +14660,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "If you want to be free, destroy your television set."
     },
     {
-      "en": "strait All Rights Reserved.",
+      "en": "strait",
       "zh": "海峡；困境（复数",
       "pos": "n.",
       "notes": "List 25 · /streɪt/",
       "frequency": 0,
-      "contextSentence": "This boat sails through the Strait of Gibraltar."
+      "contextSentence": "This boat sails through the Strait of Gibraltar.",
+      "idEn": "strait All Rights Reserved."
     },
     {
       "en": "yesterday",
@@ -14729,12 +14829,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "He doesn't have any knowledge about American democracy."
     },
     {
-      "en": "truth All Rights Reserved.",
+      "en": "truth",
       "zh": "真相；事实；真理",
       "pos": "n.",
       "notes": "List 25 · /truːθ/",
       "frequency": 0,
-      "contextSentence": "At last, the truth became known to us."
+      "contextSentence": "At last, the truth became known to us.",
+      "idEn": "truth All Rights Reserved."
     },
     {
       "en": "merchant",
@@ -14929,12 +15030,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Ally loves playing with her twin sister Anne."
     },
     {
-      "en": "meaning All Rights Reserved.",
+      "en": "meaning",
       "zh": "意思；含义；意味深长的",
       "pos": "n./adj.",
       "notes": "List 26 · /ˈmiːnɪŋ/",
       "frequency": 0,
-      "contextSentence": "Do you know the meaning of this word?"
+      "contextSentence": "Do you know the meaning of this word?",
+      "idEn": "meaning All Rights Reserved."
     },
     {
       "en": "ethical",
@@ -15177,12 +15279,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Life is a magnificent gown full of lice."
     },
     {
-      "en": "active All Rights Reserved.",
+      "en": "active",
       "zh": "积极的；活跃的；主动的",
       "pos": "adj.",
       "notes": "List 26 · /ˈæktɪv/",
       "frequency": 0,
-      "contextSentence": "At seventy, my father is still very active."
+      "contextSentence": "At seventy, my father is still very active.",
+      "idEn": "active All Rights Reserved."
     },
     {
       "en": "worthwhile",
@@ -15313,12 +15416,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Today the teacher took \"Chinese culture\" as a topic."
     },
     {
-      "en": "remind All Rights Reserved.",
+      "en": "remind",
       "zh": "提醒；使想起",
       "pos": "v.",
       "notes": "List 26 · /rɪˈmaɪnd/",
       "frequency": 0,
-      "contextSentence": "Please remind me to mail the report tomorrow."
+      "contextSentence": "Please remind me to mail the report tomorrow.",
+      "idEn": "remind All Rights Reserved."
     },
     {
       "en": "peaceful",
@@ -15489,12 +15593,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "All the eggs in the box were broken."
     },
     {
-      "en": "leadership All Rights Reserved.Any",
+      "en": "leadership",
       "zh": "领导；领导力；领导层",
       "pos": "n.",
       "notes": "List 27 · /ˈliːdəʃɪp/",
       "frequency": 0,
-      "contextSentence": "He takes over the leadership of the team."
+      "contextSentence": "He takes over the leadership of the team.",
+      "idEn": "leadership All Rights Reserved.Any"
     },
     {
       "en": "hopeful",
@@ -15729,12 +15834,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The sixth month of the year is June."
     },
     {
-      "en": "dead All Rights Reserved.Any",
+      "en": "dead",
       "zh": "死的；无生命的；完全地；死者",
       "pos": "adj./adv./n.",
       "notes": "List 27 · /ded/",
       "frequency": 0,
-      "contextSentence": "The battery is dead, so the clock has stopped."
+      "contextSentence": "The battery is dead, so the clock has stopped.",
+      "idEn": "dead All Rights Reserved.Any"
     },
     {
       "en": "style",
@@ -15897,12 +16003,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I decided to play a trick on her."
     },
     {
-      "en": "reference All Rights Reserved.Any",
+      "en": "reference",
       "zh": "参考；提及；参考文献",
       "pos": "n.",
       "notes": "List 27 · /ˈrefrəns/",
       "frequency": 0,
-      "contextSentence": "Anonymity or detailed reference are both fine."
+      "contextSentence": "Anonymity or detailed reference are both fine.",
+      "idEn": "reference All Rights Reserved.Any"
     },
     {
       "en": "fortune",
@@ -16073,12 +16180,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "You may be surprised to receive this letter."
     },
     {
-      "en": "award v.All Rights Reserved.Any",
+      "en": "award",
       "zh": "授予；奖励；奖品；奖项",
       "pos": "n./v.",
       "notes": "List 28 · /əˈwɔːd/ /ˈɔːwɔːd/",
       "frequency": 0,
-      "contextSentence": "They got an award for the best debate."
+      "contextSentence": "They got an award for the best debate.",
+      "idEn": "award v.All Rights Reserved.Any"
     },
     {
       "en": "insist",
@@ -16305,12 +16413,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Every village, however small, has its annual fair."
     },
     {
-      "en": "morning All Rights Reserved.Any",
+      "en": "morning",
       "zh": "早晨；上午",
       "pos": "n.",
       "notes": "List 28 · /ˈmɔːnɪŋ/",
       "frequency": 0,
-      "contextSentence": "You are not at the hospital this morning."
+      "contextSentence": "You are not at the hospital this morning.",
+      "idEn": "morning All Rights Reserved.Any"
     },
     {
       "en": "rise",
@@ -16337,12 +16446,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I do not agree with you at all."
     },
     {
-      "en": "outline n.",
+      "en": "outline",
       "zh": "轮廓；大纲；概述；勾勒轮廓",
       "pos": "v./n.",
       "notes": "List 28 · /ˈaʊtlaɪn/ /ˌaʊtˈlaɪn/",
       "frequency": 0,
-      "contextSentence": "He gave me an outline of the affair."
+      "contextSentence": "He gave me an outline of the affair.",
+      "idEn": "outline n."
     },
     {
       "en": "subjective",
@@ -16481,12 +16591,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I would like you to assist me with my gardening."
     },
     {
-      "en": "sound All Rights Reserved.Any",
+      "en": "sound",
       "zh": "声音；听起来；健全的；合理的",
       "pos": "n./v./adj.",
       "notes": "List 28 · /saʊnd/",
       "frequency": 0,
-      "contextSentence": "An argument may be logically sound without being true."
+      "contextSentence": "An argument may be logically sound without being true.",
+      "idEn": "sound All Rights Reserved.Any"
     },
     {
       "en": "sand",
@@ -16625,12 +16736,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The museum is open from Monday to Friday."
     },
     {
-      "en": "ninety All Rights Reserved.Any",
+      "en": "ninety",
       "zh": "九十；九十个",
       "pos": "num.",
       "notes": "List 29 · /ˈnaɪnti/",
       "frequency": 0,
-      "contextSentence": "My grandmother is already more than ninety years old."
+      "contextSentence": "My grandmother is already more than ninety years old.",
+      "idEn": "ninety All Rights Reserved.Any"
     },
     {
       "en": "married",
@@ -16665,12 +16777,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "All of a sudden the sky became overcast."
     },
     {
-      "en": "forecast n.",
+      "en": "forecast",
       "zh": "预报；预测；预告；预判",
       "pos": "v./n.",
       "notes": "List 29 · /ˈfɔːkɑːst/ /fɔːˈkɑːst/",
       "frequency": 0,
-      "contextSentence": "Tomorrow there is a forecast of snow."
+      "contextSentence": "Tomorrow there is a forecast of snow.",
+      "idEn": "forecast n."
     },
     {
       "en": "Christmas",
@@ -16833,12 +16946,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The building used to be a drug den."
     },
     {
-      "en": "decent All Rights Reserved.Any",
+      "en": "decent",
       "zh": "得体的；像样的；正派的",
       "pos": "adj.",
       "notes": "List 29 · /ˈdiːsnt/",
       "frequency": 0,
-      "contextSentence": "Please keep your language decent while my parents are here."
+      "contextSentence": "Please keep your language decent while my parents are here.",
+      "idEn": "decent All Rights Reserved.Any"
     },
     {
       "en": "extent",
@@ -17065,12 +17179,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Tashkil helps in understanding texts more precisely."
     },
     {
-      "en": "pretty All Rights Reserved.Any",
+      "en": "pretty",
       "zh": "漂亮的；可爱的；相当；颇",
       "pos": "adj./adv.",
       "notes": "List 29 · /ˈprɪti/",
       "frequency": 0,
-      "contextSentence": "These three pretty girls are all nieces of mine."
+      "contextSentence": "These three pretty girls are all nieces of mine.",
+      "idEn": "pretty All Rights Reserved.Any"
     },
     {
       "en": "statistic",
@@ -17233,12 +17348,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The transition from hardware to software happened gradually."
     },
     {
-      "en": "fold All Rights Reserved.Any",
+      "en": "fold",
       "zh": "折叠；收拢；褶皱；褶层",
       "pos": "v./n.",
       "notes": "List 30 · /fəʊld/",
       "frequency": 0,
-      "contextSentence": "Her fingers were too weak to fold it."
+      "contextSentence": "Her fingers were too weak to fold it.",
+      "idEn": "fold All Rights Reserved.Any"
     },
     {
       "en": "episode",
@@ -17441,12 +17557,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I'm not a visitor. I'm a resident."
     },
     {
-      "en": "practice n.",
+      "en": "practice",
       "zh": "练习；实践；练习；实行",
       "pos": "v./n.",
       "notes": "List 30 · /ˈpræktɪs/ /ˈpræktɪs/",
       "frequency": 0,
-      "contextSentence": "Yes, you need to practice every day."
+      "contextSentence": "Yes, you need to practice every day.",
+      "idEn": "practice n."
     },
     {
       "en": "natural",
@@ -17457,12 +17574,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "We have consumed all the natural resources."
     },
     {
-      "en": "sleep All Rights Reserved.Any",
+      "en": "sleep",
       "zh": "睡觉；入睡；睡眠",
       "pos": "v./n.",
       "notes": "List 30 · /sliːp/",
       "frequency": 0,
-      "contextSentence": "It's so late; we should go to sleep."
+      "contextSentence": "It's so late; we should go to sleep.",
+      "idEn": "sleep All Rights Reserved.Any"
     },
     {
       "en": "lean",
@@ -17481,12 +17599,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I need it for the parking meter."
     },
     {
-      "en": "record n.",
+      "en": "record",
       "zh": "记录；唱片；录制；记载",
       "pos": "v./n.",
       "notes": "List 30 · /ˈrekɔːd/ /rɪˈkɔːd/",
       "frequency": 0,
-      "contextSentence": "She told me that she has bought a record."
+      "contextSentence": "She told me that she has bought a record.",
+      "idEn": "record n."
     },
     {
       "en": "contemporary",
@@ -17649,12 +17768,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Many people rejected the invitation to the welcome party."
     },
     {
-      "en": "Atlantic All Rights Reserved.Any",
+      "en": "Atlantic",
       "zh": "大西洋的；大西洋",
       "pos": "adj./n.",
       "notes": "List 30 · /ətˈlæntɪk/",
       "frequency": 0,
-      "contextSentence": "The canal connects the Atlantic and Pacific Oceans."
+      "contextSentence": "The canal connects the Atlantic and Pacific Oceans.",
+      "idEn": "Atlantic All Rights Reserved.Any"
     },
     {
       "en": "ticket",
@@ -17825,12 +17945,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The couple went on a romantic morning walk."
     },
     {
-      "en": "pour All Rights Reserved.Any",
+      "en": "pour",
       "zh": "倾倒；倾泻；涌入；倾泻；大雨",
       "pos": "v./n.",
       "notes": "List 31 · /pɔː(r)/",
       "frequency": 0,
-      "contextSentence": "Pour melted butter over the popcorn."
+      "contextSentence": "Pour melted butter over the popcorn.",
+      "idEn": "pour All Rights Reserved.Any"
     },
     {
       "en": "yell",
@@ -17889,12 +18010,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "There was nothing in the cupboard to eat."
     },
     {
-      "en": "absent adj.",
+      "en": "absent",
       "zh": "缺席的；缺少的；缺席；不在",
       "pos": "v./adj.",
       "notes": "List 31 · /ˈæbsənt/ /əbˈsent/",
       "frequency": 0,
-      "contextSentence": "She has been absent since last Wednesday."
+      "contextSentence": "She has been absent since last Wednesday.",
+      "idEn": "absent adj."
     },
     {
       "en": "oven",
@@ -18041,12 +18163,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Water turns into steam when it is boiled."
     },
     {
-      "en": "plant n.",
+      "en": "plant",
       "zh": "植物；工厂；种植；栽种",
       "pos": "n./v.",
       "notes": "List 31 · /plɑːnt/ /plɑːnt/",
       "frequency": 0,
-      "contextSentence": "We observed this plant closely for a few weeks."
+      "contextSentence": "We observed this plant closely for a few weeks.",
+      "idEn": "plant n."
     },
     {
       "en": "instructor",
@@ -18057,12 +18180,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "My driving instructor says I should be more patient."
     },
     {
-      "en": "pub All Rights Reserved.Any",
+      "en": "pub",
       "zh": "酒吧；酒馆",
       "pos": "n.",
       "notes": "List 31 · /pʌb/",
       "frequency": 0,
-      "contextSentence": "There's a pub just around the corner."
+      "contextSentence": "There's a pub just around the corner.",
+      "idEn": "pub All Rights Reserved.Any"
     },
     {
       "en": "corner",
@@ -18105,20 +18229,22 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The bell rang and the train moved off."
     },
     {
-      "en": "export v.",
+      "en": "export",
       "zh": "出口；输出；出口商品",
       "pos": "n./v.",
       "notes": "List 31 · /ɪkˈspɔːt/ /ˈekspɔːt/",
       "frequency": 0,
-      "contextSentence": "Algeria will continue to export oil and gas."
+      "contextSentence": "Algeria will continue to export oil and gas.",
+      "idEn": "export v."
     },
     {
-      "en": "broadcast n.",
+      "en": "broadcast",
       "zh": "广播节目；广播；播放",
       "pos": "v./n.",
       "notes": "List 31 · /ˈbrɔːdkɑːst/ /ˈbrɔːdkɑːst/",
       "frequency": 0,
-      "contextSentence": "That program is now being broadcast."
+      "contextSentence": "That program is now being broadcast.",
+      "idEn": "broadcast n."
     },
     {
       "en": "correspond",
@@ -18233,12 +18359,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "She really hates this kind of thinking."
     },
     {
-      "en": "rub All Rights Reserved.Any",
+      "en": "rub",
       "zh": "摩擦；擦拭；摩擦；磨损",
       "pos": "v./n.",
       "notes": "List 31 · /rʌb/",
       "frequency": 0,
-      "contextSentence": "Do you want me to rub your back?"
+      "contextSentence": "Do you want me to rub your back?",
+      "idEn": "rub All Rights Reserved.Any"
     },
     {
       "en": "negative",
@@ -18249,12 +18376,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Let go of your negative outlook on life."
     },
     {
-      "en": "row n.",
+      "en": "row",
       "zh": "一排；一行；划船；争吵；争吵",
       "pos": "n./v.",
       "notes": "List 32 · /rəʊ/ /raʊ/",
       "frequency": 0,
-      "contextSentence": "I had a row with my boss today."
+      "contextSentence": "I had a row with my boss today.",
+      "idEn": "row n."
     },
     {
       "en": "thank",
@@ -18425,12 +18553,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Today is Tuesday, what day is it tomorrow?"
     },
     {
-      "en": "response All Rights Reserved.",
+      "en": "response",
       "zh": "回应；答复；反应",
       "pos": "n.",
       "notes": "List 32 · /rɪˈspɒns/",
       "frequency": 0,
-      "contextSentence": "His response was contrary to our expectations."
+      "contextSentence": "His response was contrary to our expectations.",
+      "idEn": "response All Rights Reserved."
     },
     {
       "en": "receptionist",
@@ -18481,12 +18610,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "A plastic dish will melt on the stove."
     },
     {
-      "en": "arrest v.",
+      "en": "arrest",
       "zh": "逮捕；阻止；拘捕；扣留",
       "pos": "n./v.",
       "notes": "List 32 · /əˈrest/ /ˈɑːrest/",
       "frequency": 0,
-      "contextSentence": "The crowd demanded the arrest of Bill Gates."
+      "contextSentence": "The crowd demanded the arrest of Bill Gates.",
+      "idEn": "arrest v."
     },
     {
       "en": "move",
@@ -18665,12 +18795,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Are you able to play organ?"
     },
     {
-      "en": "grain All Rights Reserved.",
+      "en": "grain",
       "zh": "谷物；粮食；颗粒",
       "pos": "n.",
       "notes": "List 32 · /ɡreɪn/",
       "frequency": 0,
-      "contextSentence": "Waste not a single grain of rice!"
+      "contextSentence": "Waste not a single grain of rice!",
+      "idEn": "grain All Rights Reserved."
     },
     {
       "en": "cool",
@@ -18817,12 +18948,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "This is the best restaurant I know of."
     },
     {
-      "en": "altogether All Rights Reserved.",
+      "en": "altogether",
       "zh": "总共；总而言之；完全地",
       "pos": "adv.",
       "notes": "List 32 · /ˌɔːltəˈɡeðə(r)/",
       "frequency": 0,
-      "contextSentence": "Our picnic was altogether spoiled by the rain."
+      "contextSentence": "Our picnic was altogether spoiled by the rain.",
+      "idEn": "altogether All Rights Reserved."
     },
     {
       "en": "convince",
@@ -18993,12 +19125,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Optimism is merely a lack of information."
     },
     {
-      "en": "seize All Rights Reserved.",
+      "en": "seize",
       "zh": "抓住；夺取；没收",
       "pos": "v.",
       "notes": "List 33 · /siːz/",
       "frequency": 0,
-      "contextSentence": "He wants to seize control of the planet."
+      "contextSentence": "He wants to seize control of the planet.",
+      "idEn": "seize All Rights Reserved."
     },
     {
       "en": "celebrity",
@@ -19225,12 +19358,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "She gave out a sigh of relief."
     },
     {
-      "en": "committee All Rights Reserved.",
+      "en": "committee",
       "zh": "委员会；全体委员",
       "pos": "n.",
       "notes": "List 33 · /kəˈmɪti/",
       "frequency": 0,
-      "contextSentence": "The committee inquired into the cause of the accident."
+      "contextSentence": "The committee inquired into the cause of the accident.",
+      "idEn": "committee All Rights Reserved."
     },
     {
       "en": "jungle",
@@ -19257,12 +19391,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I deeply appreciate your advice and kindness."
     },
     {
-      "en": "return v.",
+      "en": "return",
       "zh": "返回；归还；归来；回报",
       "pos": "v./n.",
       "notes": "List 33 · /rɪˈtɜːn/ /ˈriːtɜːn/",
       "frequency": 0,
-      "contextSentence": "I gave her a doll in return."
+      "contextSentence": "I gave her a doll in return.",
+      "idEn": "return v."
     },
     {
       "en": "prior",
@@ -19297,12 +19432,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Boxing is not always a rough sport."
     },
     {
-      "en": "reform v.",
+      "en": "reform",
       "zh": "改革；改良；改革；变革",
       "pos": "n./v.",
       "notes": "List 33 · /rɪˈfɔːm/ /ˈriːfɔːm/",
       "frequency": 0,
-      "contextSentence": "He tried to reform the party from within."
+      "contextSentence": "He tried to reform the party from within.",
+      "idEn": "reform v."
     },
     {
       "en": "carve",
@@ -19409,12 +19545,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The teacher lined the children up in order of height."
     },
     {
-      "en": "province All Rights Reserved.",
+      "en": "province",
       "zh": "省；领域",
       "pos": "n.",
       "notes": "List 33 · /ˈprɒvɪns/",
       "frequency": 0,
-      "contextSentence": "The province is relatively rich in mineral resources."
+      "contextSentence": "The province is relatively rich in mineral resources.",
+      "idEn": "province All Rights Reserved."
     },
     {
       "en": "health",
@@ -19505,12 +19642,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The virus entered the body through the nose."
     },
     {
-      "en": "virtue All Rights Reserved.Any copyright",
+      "en": "virtue",
       "zh": "美德；优点；善行",
       "pos": "n.",
       "notes": "List 34 · /ˈvɜːtʃuː/",
       "frequency": 0,
-      "contextSentence": "Patience is the most beautiful virtue."
+      "contextSentence": "Patience is the most beautiful virtue.",
+      "idEn": "virtue All Rights Reserved.Any copyright"
     },
     {
       "en": "open",
@@ -19633,12 +19771,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I know the name of this animal."
     },
     {
-      "en": "write All Rights Reserved.Any copyright",
+      "en": "write",
       "zh": "写；书写；写作；写信",
       "pos": "v.",
       "notes": "List 34 · /raɪt/",
       "frequency": 0,
-      "contextSentence": "Did you write a letter to your mother?"
+      "contextSentence": "Did you write a letter to your mother?",
+      "idEn": "write All Rights Reserved.Any copyright"
     },
     {
       "en": "collect",
@@ -19729,12 +19868,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The traveler stopped to ask me the way."
     },
     {
-      "en": "sore All Rights Reserved.Any copyright",
+      "en": "sore",
       "zh": "疼痛的；酸痛的；痛处；疮口",
       "pos": "adj./n.",
       "notes": "List 34 · /sɔː(r)/",
       "frequency": 0,
-      "contextSentence": "I had sore legs the next day."
+      "contextSentence": "I had sore legs the next day.",
+      "idEn": "sore All Rights Reserved.Any copyright"
     },
     {
       "en": "annoy",
@@ -19857,12 +19997,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "He lived to be eighty years old."
     },
     {
-      "en": "impress All Rights Reserved.Any copyright",
+      "en": "impress",
       "zh": "给…留下深刻印象；使铭记",
       "pos": "v.",
       "notes": "List 34 · /ɪmˈpres/",
       "frequency": 0,
-      "contextSentence": "I'm going to try to impress my friends."
+      "contextSentence": "I'm going to try to impress my friends.",
+      "idEn": "impress All Rights Reserved.Any copyright"
     },
     {
       "en": "justify",
@@ -19969,12 +20110,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I lived for nineteen years outside my country."
     },
     {
-      "en": "permit All Rights Reserved.Any copyright",
+      "en": "permit",
       "zh": "允许；许可；许；可证",
       "pos": "v./n.",
       "notes": "List 34 · /pəˈmɪt/ /ˈpɜːmɪt/",
       "frequency": 0,
-      "contextSentence": "Will you permit me to go there?"
+      "contextSentence": "Will you permit me to go there?",
+      "idEn": "permit All Rights Reserved.Any copyright"
     },
     {
       "en": "injury",
@@ -19993,12 +20135,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Who would forbid such a thing?"
     },
     {
-      "en": "new All Rights Reserved.Any copyright",
+      "en": "new",
       "zh": "新的；新鲜的；崭新的",
       "pos": "adj.",
       "notes": "List 34 · /njuː/",
       "frequency": 0,
-      "contextSentence": "Although these batteries are new, they don't work."
+      "contextSentence": "Although these batteries are new, they don't work.",
+      "idEn": "new All Rights Reserved.Any copyright"
     },
     {
       "en": "soup",
@@ -20097,12 +20240,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "A fish bone has stuck in my throat."
     },
     {
-      "en": "cover v.",
+      "en": "cover",
       "zh": "覆盖；报道；遮盖；封面；盖子",
       "pos": "n./v.",
       "notes": "List 35 · /ˈkʌvə(r)/ /ˈkʌvə(r)/",
       "frequency": 0,
-      "contextSentence": "I quickly grabbed a towel to cover myself."
+      "contextSentence": "I quickly grabbed a towel to cover myself.",
+      "idEn": "cover v."
     },
     {
       "en": "remarkable",
@@ -20121,12 +20265,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I remember the way you used to dance."
     },
     {
-      "en": "capable All Rights Reserved.Any copyright",
+      "en": "capable",
       "zh": "有能力的；能干的",
       "pos": "adj.",
       "notes": "List 35 · /ˈkeɪpəbl/",
       "frequency": 0,
-      "contextSentence": "He only does what he is capable of."
+      "contextSentence": "He only does what he is capable of.",
+      "idEn": "capable All Rights Reserved.Any copyright"
     },
     {
       "en": "hold",
@@ -20209,12 +20354,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "He's a quiet man, a little bald on top."
     },
     {
-      "en": "transfer v.",
+      "en": "transfer",
       "zh": "转移；转学；换乘；转让",
       "pos": "n./v.",
       "notes": "List 35 · /trænsˈfɜː(r)/ /ˈtrænsfɜː(r)/",
       "frequency": 0,
-      "contextSentence": "Whoever can transfer love, can also remove it."
+      "contextSentence": "Whoever can transfer love, can also remove it.",
+      "idEn": "transfer v."
     },
     {
       "en": "tackle",
@@ -20297,12 +20443,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "He cut the meat with a knife."
     },
     {
-      "en": "approximately All Rights Reserved.Any copyright",
+      "en": "approximately",
       "zh": "大约；近似地",
       "pos": "adv.",
       "notes": "List 35 · /əˈprɒksɪmətli/",
       "frequency": 0,
-      "contextSentence": "Tell me how much this is worth, approximately."
+      "contextSentence": "Tell me how much this is worth, approximately.",
+      "idEn": "approximately All Rights Reserved.Any copyright"
     },
     {
       "en": "recreation",
@@ -20401,12 +20548,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Is this some kind of a horror movie?"
     },
     {
-      "en": "advance v.",
+      "en": "advance",
       "zh": "前进；推进；提前；进步",
       "pos": "n./v.",
       "notes": "List 35 · /ədˈvɑːns/ /ədˈvɑːns/",
       "frequency": 0,
-      "contextSentence": "I will let you know in advance."
+      "contextSentence": "I will let you know in advance.",
+      "idEn": "advance v."
     },
     {
       "en": "noon",
@@ -20473,12 +20621,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "They warned the ship about the danger."
     },
     {
-      "en": "company All Rights Reserved.Any copyright",
+      "en": "company",
       "zh": "公司；陪伴；同伴",
       "pos": "n.",
       "notes": "List 35 · /ˈkʌmpəni/",
       "frequency": 0,
-      "contextSentence": "Monday through Friday are work-days in this company."
+      "contextSentence": "Monday through Friday are work-days in this company.",
+      "idEn": "company All Rights Reserved.Any copyright"
     },
     {
       "en": "apple",
@@ -20577,12 +20726,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The man behind them is playing the piano."
     },
     {
-      "en": "shop All Rights Reserved.Any copyright",
+      "en": "shop",
       "zh": "商店；店铺；购物；逛商店",
       "pos": "n./v.",
       "notes": "List 35 · /ʃɒp/",
       "frequency": 0,
-      "contextSentence": "Old people were tricked by the shop assistant."
+      "contextSentence": "Old people were tricked by the shop assistant.",
+      "idEn": "shop All Rights Reserved.Any copyright"
     },
     {
       "en": "deliberately",
@@ -20745,12 +20895,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Many of the workers died of hunger."
     },
     {
-      "en": "habitat All Rights Reserved.Any copyright",
+      "en": "habitat",
       "zh": "栖息地；生存环境",
       "pos": "n.",
       "notes": "List 36 · /ˈhæbɪtæt/",
       "frequency": 0,
-      "contextSentence": "The habitat of seals is typically coastal areas."
+      "contextSentence": "The habitat of seals is typically coastal areas.",
+      "idEn": "habitat All Rights Reserved.Any copyright"
     },
     {
       "en": "comprehensive",
@@ -20961,12 +21112,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Please call a taxi for this lady."
     },
     {
-      "en": "cyclist All Rights Reserved.Any copyright",
+      "en": "cyclist",
       "zh": "骑自行车的人",
       "pos": "n.",
       "notes": "List 36 · /ˈsaɪklɪst/",
       "frequency": 0,
-      "contextSentence": "A cyclist hit his head against a lamppost."
+      "contextSentence": "A cyclist hit his head against a lamppost.",
+      "idEn": "cyclist All Rights Reserved.Any copyright"
     },
     {
       "en": "France",
@@ -21161,12 +21313,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "It takes me three hours to edit it."
     },
     {
-      "en": "praise All Rights Reserved.Any copyright",
+      "en": "praise",
       "zh": "赞扬；夸奖；赞美；表扬",
       "pos": "v./n.",
       "notes": "List 36 · /preɪz/",
       "frequency": 0,
-      "contextSentence": "People can accept praise more easily than criticism."
+      "contextSentence": "People can accept praise more easily than criticism.",
+      "idEn": "praise All Rights Reserved.Any copyright"
     },
     {
       "en": "employer",
@@ -21217,12 +21370,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "We called him a \"hero\", but he betrayed us."
     },
     {
-      "en": "concern v.",
+      "en": "concern",
       "zh": "涉及；使担忧；担心；关切",
       "pos": "n./v.",
       "notes": "List 37 · /kənˈsɜːn/ /ˈkɒnsɜːn/",
       "frequency": 0,
-      "contextSentence": "What I want is none of your concern."
+      "contextSentence": "What I want is none of your concern.",
+      "idEn": "concern v."
     },
     {
       "en": "meeting",
@@ -21345,12 +21499,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The story of their encounter is somewhat humorous."
     },
     {
-      "en": "expert All Rights Reserved.Any copyright",
+      "en": "expert",
       "zh": "专家；能手；熟练的；专业的",
       "pos": "n./adj.",
       "notes": "List 37 · /ˈekspɜːt/",
       "frequency": 0,
-      "contextSentence": "The aviation expert analyzed the statistics in detail."
+      "contextSentence": "The aviation expert analyzed the statistics in detail.",
+      "idEn": "expert All Rights Reserved.Any copyright"
     },
     {
       "en": "vitamin",
@@ -21545,12 +21700,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I hope I can get my wish fulfilled."
     },
     {
-      "en": "trunk All Rights Reserved.Any copyright",
+      "en": "trunk",
       "zh": "树干；躯干；行李箱",
       "pos": "n.",
       "notes": "List 37 · /trʌŋk/",
       "frequency": 0,
-      "contextSentence": "The woodpecker is pecking the tree trunk vigorously."
+      "contextSentence": "The woodpecker is pecking the tree trunk vigorously.",
+      "idEn": "trunk All Rights Reserved.Any copyright"
     },
     {
       "en": "minor",
@@ -21721,12 +21877,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "There is close relationship between supply and demand."
     },
     {
-      "en": "complete adj.",
+      "en": "complete",
       "zh": "完整的；彻底的；完成；完善",
       "pos": "v./adj.",
       "notes": "List 37 · /kəmˈpliːt/ /kəmˈpliːt/",
       "frequency": 0,
-      "contextSentence": "I was unable to complete the task."
+      "contextSentence": "I was unable to complete the task.",
+      "idEn": "complete adj."
     },
     {
       "en": "jump",
@@ -21745,12 +21902,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I used to live in a remote town."
     },
     {
-      "en": "adventure All Rights Reserved.Any copyright",
+      "en": "adventure",
       "zh": "冒险；奇遇；冒险经历",
       "pos": "n.",
       "notes": "List 37 · /ədˈventʃə(r)/",
       "frequency": 0,
-      "contextSentence": "He wrote a book about a jungle adventure."
+      "contextSentence": "He wrote a book about a jungle adventure.",
+      "idEn": "adventure All Rights Reserved.Any copyright"
     },
     {
       "en": "pan",
@@ -21913,12 +22071,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Sometimes I have to read boring novels."
     },
     {
-      "en": "beer All Rights Reserved.",
+      "en": "beer",
       "zh": "啤酒",
       "pos": "n.",
       "notes": "List 38 · /bɪə(r)/",
       "frequency": 0,
-      "contextSentence": "My beer was finished off by my room-mate."
+      "contextSentence": "My beer was finished off by my room-mate.",
+      "idEn": "beer All Rights Reserved."
     },
     {
       "en": "thirty",
@@ -22137,12 +22296,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "This radio is no bigger than a matchbox."
     },
     {
-      "en": "complain All Rights Reserved.",
+      "en": "complain",
       "zh": "抱怨；投诉；发牢骚",
       "pos": "v.",
       "notes": "List 38 · /kəmˈpleɪn/",
       "frequency": 0,
-      "contextSentence": "He does nothing but complain from morning till night."
+      "contextSentence": "He does nothing but complain from morning till night.",
+      "idEn": "complain All Rights Reserved."
     },
     {
       "en": "steal",
@@ -22161,12 +22321,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "He had hoped to succeed, but he didn't."
     },
     {
-      "en": "wound n.",
+      "en": "wound",
       "zh": "伤口；创伤；使受伤；伤害感情",
       "pos": "v./n.",
       "notes": "List 38 · /wuːnd/ /wuːnd/",
       "frequency": 0,
-      "contextSentence": "The bandage was wound around the wound."
+      "contextSentence": "The bandage was wound around the wound.",
+      "idEn": "wound n."
     },
     {
       "en": "analysis",
@@ -22329,12 +22490,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Mercury, Venus, Earth, and Mars are inner planets."
     },
     {
-      "en": "understand All Rights Reserved.",
+      "en": "understand",
       "zh": "理解；明白；懂得；体谅",
       "pos": "v.",
       "notes": "List 38 · /ˌʌndəˈstænd/",
       "frequency": 0,
-      "contextSentence": "The music is difficult for grownups to understand."
+      "contextSentence": "The music is difficult for grownups to understand.",
+      "idEn": "understand All Rights Reserved."
     },
     {
       "en": "donate",
@@ -22521,12 +22683,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The football game is now on the air."
     },
     {
-      "en": "anytime All Rights Reserved.Any",
+      "en": "anytime",
       "zh": "任何时候；随时",
       "pos": "adv.",
       "notes": "List 39 · /ˈenitaɪm/",
       "frequency": 0,
-      "contextSentence": "You'll be welcome anytime. Come whenever you want!"
+      "contextSentence": "You'll be welcome anytime. Come whenever you want!",
+      "idEn": "anytime All Rights Reserved.Any"
     },
     {
       "en": "line",
@@ -22617,12 +22780,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "We came in sight of the hill."
     },
     {
-      "en": "bow n.",
+      "en": "bow",
       "zh": "弓；蝴蝶结；鞠躬；低头",
       "pos": "n./v.",
       "notes": "List 39 · /bəʊ/ /baʊ/",
       "frequency": 0,
-      "contextSentence": "The bow of the boat cuts the waves."
+      "contextSentence": "The bow of the boat cuts the waves.",
+      "idEn": "bow n."
     },
     {
       "en": "grandfather",
@@ -22753,12 +22917,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Air is a mixture of various gases."
     },
     {
-      "en": "smog All Rights Reserved.Any",
+      "en": "smog",
       "zh": "烟雾；雾霾",
       "pos": "n.",
       "notes": "List 39 · /smɒɡ/",
       "frequency": 0,
-      "contextSentence": "Smog was very heavy today."
+      "contextSentence": "Smog was very heavy today.",
+      "idEn": "smog All Rights Reserved.Any"
     },
     {
       "en": "cheek",
@@ -22841,12 +23006,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I love the taste of watermelon."
     },
     {
-      "en": "release v.",
+      "en": "release",
       "zh": "释放；发布；发行；释放物",
       "pos": "n./v.",
       "notes": "List 39 · /rɪˈliːs/ /rɪˈliːs/",
       "frequency": 0,
-      "contextSentence": "With the release of Skype, studying languages has become easier."
+      "contextSentence": "With the release of Skype, studying languages has become easier.",
+      "idEn": "release v."
     },
     {
       "en": "mode",
@@ -22913,12 +23079,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The form asks for your age and sex."
     },
     {
-      "en": "join All Rights Reserved.Any",
+      "en": "join",
       "zh": "加入；连接；连接处；接合点",
       "pos": "v./n.",
       "notes": "List 39 · /dʒɔɪn/",
       "frequency": 0,
-      "contextSentence": "Does Iceland need to join the European Union?"
+      "contextSentence": "Does Iceland need to join the European Union?",
+      "idEn": "join All Rights Reserved.Any"
     },
     {
       "en": "quit",
@@ -22977,12 +23144,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "What tea do you drink? Is lemon tea okay?"
     },
     {
-      "en": "exit n.",
+      "en": "exit",
       "zh": "出口；通道；离开；退场",
       "pos": "v./n.",
       "notes": "List 40 · /ˈeksɪt/ /ɪɡˈzɪt/",
       "frequency": 0,
-      "contextSentence": "The exit is right where the entrance is."
+      "contextSentence": "The exit is right where the entrance is.",
+      "idEn": "exit n."
     },
     {
       "en": "though",
@@ -23065,12 +23233,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I've heard Italian is a tricky language."
     },
     {
-      "en": "associate All Rights Reserved.",
+      "en": "associate",
       "zh": "联系；交往；副的；联合的；同；事；伙伴",
       "pos": "v./adj./n.",
       "notes": "List 40 · /əˈsəʊsieɪt/ /əˈsəʊsiət/",
       "frequency": 0,
-      "contextSentence": "Don't associate yourself with people that easily give up."
+      "contextSentence": "Don't associate yourself with people that easily give up.",
+      "idEn": "associate All Rights Reserved."
     },
     {
       "en": "Friday",
@@ -23177,12 +23346,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "She took care of her sick child all night."
     },
     {
-      "en": "wind n.",
+      "en": "wind",
       "zh": "风；气流；缠绕；上发条",
       "pos": "v./n.",
       "notes": "List 40 · /wɪnd/ /waɪnd/",
       "frequency": 0,
-      "contextSentence": "The wind is blowing from the north."
+      "contextSentence": "The wind is blowing from the north.",
+      "idEn": "wind n."
     },
     {
       "en": "pork",
@@ -23289,12 +23459,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "What is the theme of his latest novel?"
     },
     {
-      "en": "defeat v.All Rights Reserved.",
+      "en": "defeat",
       "zh": "击败；战胜；失败；战败",
       "pos": "n./v.",
       "notes": "List 40 · /dɪˈfiːt/ /dɪˈfiːt/",
       "frequency": 0,
-      "contextSentence": "Your victory is yours, your defeat is mine."
+      "contextSentence": "Your victory is yours, your defeat is mine.",
+      "idEn": "defeat v.All Rights Reserved."
     },
     {
       "en": "rather",
@@ -23497,12 +23668,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "According to custom, the bride should be compliant."
     },
     {
-      "en": "throughout All Rights Reserved.",
+      "en": "throughout",
       "zh": "遍及；自始至终；到处",
       "pos": "prep./adv.",
       "notes": "List 40 · /θruːˈaʊt/",
       "frequency": 0,
-      "contextSentence": "The disease confined him to bed throughout winter."
+      "contextSentence": "The disease confined him to bed throughout winter.",
+      "idEn": "throughout All Rights Reserved."
     },
     {
       "en": "spoon",
@@ -23665,12 +23837,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Self-confidence is the principal element of any great endeavor."
     },
     {
-      "en": "except All Rights Reserved.Any",
+      "en": "except",
       "zh": "除…之外；把…排除",
       "pos": "prep./v.",
       "notes": "List 41 · /ɪkˈsept/",
       "frequency": 0,
-      "contextSentence": "The room was empty except for a shabby bed."
+      "contextSentence": "The room was empty except for a shabby bed.",
+      "idEn": "except All Rights Reserved.Any"
     },
     {
       "en": "thin",
@@ -23865,20 +24038,22 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "You need to create two new categories."
     },
     {
-      "en": "refuse v.",
+      "en": "refuse",
       "zh": "拒绝；回绝；垃圾；废弃物",
       "pos": "n./v.",
       "notes": "List 41 · /rɪˈfjuːz/ /ˈrefjuːs/",
       "frequency": 0,
-      "contextSentence": "I refuse to be treated like a child."
+      "contextSentence": "I refuse to be treated like a child.",
+      "idEn": "refuse v."
     },
     {
-      "en": "press All Rights Reserved.Any",
+      "en": "press",
       "zh": "按压；催促；新闻界；出版社；压力机",
       "pos": "v./n.",
       "notes": "List 41 · /pres/",
       "frequency": 0,
-      "contextSentence": "I have decided not to press the charges."
+      "contextSentence": "I have decided not to press the charges.",
+      "idEn": "press All Rights Reserved.Any"
     },
     {
       "en": "mention",
@@ -24081,12 +24256,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "In fact, each person's qualities are the same."
     },
     {
-      "en": "towel All Rights Reserved.Any",
+      "en": "towel",
       "zh": "毛巾；手巾",
       "pos": "n.",
       "notes": "List 41 · /ˈtaʊəl/",
       "frequency": 0,
-      "contextSentence": "She wiped her wet hair with a towel."
+      "contextSentence": "She wiped her wet hair with a towel.",
+      "idEn": "towel All Rights Reserved.Any"
     },
     {
       "en": "through",
@@ -24241,12 +24417,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Because of these trees, he can't see the forest."
     },
     {
-      "en": "fascinated All Rights Reserved.",
+      "en": "fascinated",
       "zh": "着迷的；极感兴趣的；使着迷过去式）",
       "pos": "adj./v.",
       "notes": "List 42 · /ˈfæsɪneɪtɪd/",
       "frequency": 0,
-      "contextSentence": "I was fascinated by her sweet voice."
+      "contextSentence": "I was fascinated by her sweet voice.",
+      "idEn": "fascinated All Rights Reserved."
     },
     {
       "en": "candidate",
@@ -24473,12 +24650,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "We have started to recycle our newspapers."
     },
     {
-      "en": "exceed All Rights Reserved.",
+      "en": "exceed",
       "zh": "超过；超出；胜过",
       "pos": "v.",
       "notes": "List 42 · /ɪkˈsiːd/",
       "frequency": 0,
-      "contextSentence": "Of course, the yield should exceed production costs."
+      "contextSentence": "Of course, the yield should exceed production costs.",
+      "idEn": "exceed All Rights Reserved."
     },
     {
       "en": "infection",
@@ -24665,12 +24843,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "There were technical difficulties with the video call."
     },
     {
-      "en": "student All Rights Reserved.",
+      "en": "student",
       "zh": "学生；学员",
       "pos": "n.",
       "notes": "List 42 · /ˈstjuːdnt/",
       "frequency": 0,
-      "contextSentence": "I was a student at that time."
+      "contextSentence": "I was a student at that time.",
+      "idEn": "student All Rights Reserved."
     },
     {
       "en": "contract",
@@ -24841,12 +25020,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "This city is cold and lonely without you."
     },
     {
-      "en": "supermarket All Rights Reserved.",
+      "en": "supermarket",
       "zh": "超级市场",
       "pos": "n.",
       "notes": "List 43 · /ˈsuːpəmɑːkɪt/",
       "frequency": 0,
-      "contextSentence": "It being Sunday, the supermarket was very crowded."
+      "contextSentence": "It being Sunday, the supermarket was very crowded.",
+      "idEn": "supermarket All Rights Reserved."
     },
     {
       "en": "comfort",
@@ -25041,12 +25221,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The girl in a white uniform took my temperature."
     },
     {
-      "en": "reserve v.",
+      "en": "reserve",
       "zh": "预订；保留；保护区；储备",
       "pos": "n./v.",
       "notes": "List 43 · /rɪˈzɜːv/ /ˈrezɜːv/",
       "frequency": 0,
-      "contextSentence": "I'd like to reserve a flight to Vancouver."
+      "contextSentence": "I'd like to reserve a flight to Vancouver.",
+      "idEn": "reserve v."
     },
     {
       "en": "supper",
@@ -25081,12 +25262,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "We need to just go with the flow."
     },
     {
-      "en": "demonstrate All Rights Reserved.",
+      "en": "demonstrate",
       "zh": "证明；展示；示威",
       "pos": "v.",
       "notes": "List 43 · /ˈdemənstreɪt/",
       "frequency": 0,
-      "contextSentence": "Allow me to demonstrate my invention to you."
+      "contextSentence": "Allow me to demonstrate my invention to you.",
+      "idEn": "demonstrate All Rights Reserved."
     },
     {
       "en": "aunt",
@@ -25249,12 +25431,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I have something I need to do tomorrow."
     },
     {
-      "en": "digest All Rights Reserved.",
+      "en": "digest",
       "zh": "消化；领会；摘要；消化物",
       "pos": "v./n.",
       "notes": "List 43 · /daɪˈdʒest/ /ˈdaɪdʒest/",
       "frequency": 0,
-      "contextSentence": "Wine helps digest food."
+      "contextSentence": "Wine helps digest food.",
+      "idEn": "digest All Rights Reserved."
     },
     {
       "en": "satisfy",
@@ -25425,12 +25608,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I am still keeping up my tennis craze."
     },
     {
-      "en": "peace All Rights Reserved.Any",
+      "en": "peace",
       "zh": "和平；平静；安宁",
       "pos": "n.",
       "notes": "List 44 · /piːs/",
       "frequency": 0,
-      "contextSentence": "Let's just enjoy this peace and quiet."
+      "contextSentence": "Let's just enjoy this peace and quiet.",
+      "idEn": "peace All Rights Reserved.Any"
     },
     {
       "en": "inside",
@@ -25649,12 +25833,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "She is sensitive to current fashions."
     },
     {
-      "en": "partner All Rights Reserved.Any",
+      "en": "partner",
       "zh": "伙伴；搭档；合伙人",
       "pos": "n.",
       "notes": "List 44 · /ˈpɑːtnə(r)/",
       "frequency": 0,
-      "contextSentence": "He's looking for a partner for the bakery."
+      "contextSentence": "He's looking for a partner for the bakery.",
+      "idEn": "partner All Rights Reserved.Any"
     },
     {
       "en": "information",
@@ -25833,12 +26018,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "One hundred and fifty people entered the marathon race."
     },
     {
-      "en": "hobby All Rights Reserved.Any",
+      "en": "hobby",
       "zh": "爱好；业余消遣",
       "pos": "n.",
       "notes": "List 44 · /ˈhɒbi/",
       "frequency": 0,
-      "contextSentence": "My uncle's hobby is playing baseball."
+      "contextSentence": "My uncle's hobby is playing baseball.",
+      "idEn": "hobby All Rights Reserved.Any"
     },
     {
       "en": "reduction",
@@ -26025,12 +26211,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I want to emphasize this point in particular."
     },
     {
-      "en": "hesitate All Rights Reserved.",
+      "en": "hesitate",
       "zh": "犹豫；迟疑；不情愿",
       "pos": "v.",
       "notes": "List 45 · /ˈhezɪteɪt/",
       "frequency": 0,
-      "contextSentence": "To hesitate is to risk losing the moment."
+      "contextSentence": "To hesitate is to risk losing the moment.",
+      "idEn": "hesitate All Rights Reserved."
     },
     {
       "en": "awake",
@@ -26265,12 +26452,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The waterways branch out across the plain."
     },
     {
-      "en": "cancer All Rights Reserved.",
+      "en": "cancer",
       "zh": "癌症；肿瘤；弊端",
       "pos": "n.",
       "notes": "List 45 · /ˈkænsə(r)/",
       "frequency": 0,
-      "contextSentence": "Scientists haven't found a cure for cancer yet."
+      "contextSentence": "Scientists haven't found a cure for cancer yet.",
+      "idEn": "cancer All Rights Reserved."
     },
     {
       "en": "content",
@@ -26417,12 +26605,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "My uncle's company launched a new product last month."
     },
     {
-      "en": "into All Rights Reserved.",
+      "en": "into",
       "zh": "进入；到…里面；变成",
       "pos": "prep.",
       "notes": "List 45 · /ˈɪntuː/",
       "frequency": 0,
-      "contextSentence": "Water turns into steam when it is boiled."
+      "contextSentence": "Water turns into steam when it is boiled.",
+      "idEn": "into All Rights Reserved."
     },
     {
       "en": "ensure",
@@ -26609,12 +26798,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "This poison is very effective in getting rid of roaches."
     },
     {
-      "en": "tiny All Rights Reserved.",
+      "en": "tiny",
       "zh": "极小的；微小的",
       "pos": "adj.",
       "notes": "List 46 · /ˈtaɪni/",
       "frequency": 0,
-      "contextSentence": "The people looked so tiny from up there."
+      "contextSentence": "The people looked so tiny from up there.",
+      "idEn": "tiny All Rights Reserved."
     },
     {
       "en": "aboard",
@@ -26841,12 +27031,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The prosecutor asked me a leading question."
     },
     {
-      "en": "account All Rights Reserved.",
+      "en": "account",
       "zh": "账户；描述；理由；解释；说明",
       "pos": "n./v.",
       "notes": "List 46 · /əˈkaʊnt/",
       "frequency": 0,
-      "contextSentence": "How do you account for your being late?"
+      "contextSentence": "How do you account for your being late?",
+      "idEn": "account All Rights Reserved."
     },
     {
       "en": "dignity",
@@ -27001,12 +27192,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "We express our gratitude for Mr Smith's outstanding, challenging speech."
     },
     {
-      "en": "sunlight All Rights Reserved.",
+      "en": "sunlight",
       "zh": "阳光；日光",
       "pos": "n.",
       "notes": "List 46 · /ˈsʌnlaɪt/",
       "frequency": 0,
-      "contextSentence": "Skin shouldn't be exposed to sunlight for too long."
+      "contextSentence": "Skin shouldn't be exposed to sunlight for too long.",
+      "idEn": "sunlight All Rights Reserved."
     },
     {
       "en": "bite",
@@ -27185,12 +27377,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "We admired the beauty of the scenery."
     },
     {
-      "en": "income All Rights Reserved.",
+      "en": "income",
       "zh": "收入；收益",
       "pos": "n.",
       "notes": "List 47 · /ˈɪnkʌm/",
       "frequency": 0,
-      "contextSentence": "His income is three times larger than mine."
+      "contextSentence": "His income is three times larger than mine.",
+      "idEn": "income All Rights Reserved."
     },
     {
       "en": "subway",
@@ -27417,12 +27610,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "She frequently gets sugar and salt mixed up."
     },
     {
-      "en": "welcome All Rights Reserved.",
+      "en": "welcome",
       "zh": "受欢迎的；欢迎；迎接",
       "pos": "adj./v./int./n.",
       "notes": "List 47 · /ˈwelkəm/",
       "frequency": 0,
-      "contextSentence": "May good winds bring him. He's very welcome."
+      "contextSentence": "May good winds bring him. He's very welcome.",
+      "idEn": "welcome All Rights Reserved."
     },
     {
       "en": "sandwich",
@@ -27489,12 +27683,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I saw an old woman cross the street."
     },
     {
-      "en": "overweight adj.",
+      "en": "overweight",
       "zh": "超重的；超重",
       "pos": "adj./n.",
       "notes": "List 47 · /ˌəʊvəˈweɪt/ /ˈəʊvəweɪt/",
       "frequency": 0,
-      "contextSentence": "They told me that they were overweight."
+      "contextSentence": "They told me that they were overweight.",
+      "idEn": "overweight adj."
     },
     {
       "en": "always",
@@ -27585,12 +27780,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "I'm not sure of the exact date."
     },
     {
-      "en": "identify All Rights Reserved.",
+      "en": "identify",
       "zh": "识别；认出；确认身份",
       "pos": "v.",
       "notes": "List 47 · /aɪˈdentɪfaɪ/",
       "frequency": 0,
-      "contextSentence": "Science is trying to identify the strange animal."
+      "contextSentence": "Science is trying to identify the strange animal.",
+      "idEn": "identify All Rights Reserved."
     },
     {
       "en": "gun",
@@ -27769,12 +27965,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "Bread is made from flour, water and yeast."
     },
     {
-      "en": "valuable All Rights Reserved.Any",
+      "en": "valuable",
       "zh": "有价值的；珍贵的；贵重物品",
       "pos": "adj./n.",
       "notes": "List 48 · /ˈvæljuəbl/",
       "frequency": 0,
-      "contextSentence": "He gave me a valuable piece of advice."
+      "contextSentence": "He gave me a valuable piece of advice.",
+      "idEn": "valuable All Rights Reserved.Any"
     },
     {
       "en": "arise",
@@ -27945,12 +28142,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "A fee is a payment for a service."
     },
     {
-      "en": "delay v.",
+      "en": "delay",
       "zh": "推迟；延误；耽搁",
       "pos": "n./v.",
       "notes": "List 48 · /dɪˈleɪ/ /dɪˈleɪ/",
       "frequency": 0,
-      "contextSentence": "The schedule is only slightly affected by this delay."
+      "contextSentence": "The schedule is only slightly affected by this delay.",
+      "idEn": "delay v."
     },
     {
       "en": "slightly",
@@ -28009,12 +28207,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "The pitiful sight moved us to tears."
     },
     {
-      "en": "sweep All Rights Reserved.Any",
+      "en": "sweep",
       "zh": "扫；清扫；席卷；打扫；掠过",
       "pos": "v./n.",
       "notes": "List 48 · /swiːp/",
       "frequency": 0,
-      "contextSentence": "Spring in the north sends gales to sweep the roads."
+      "contextSentence": "Spring in the north sends gales to sweep the roads.",
+      "idEn": "sweep All Rights Reserved.Any"
     },
     {
       "en": "palace",
@@ -28169,12 +28368,13 @@ window.WORD_SNAP_STAGE_LISTS["高中3500刷词专栏"] = {
       "contextSentence": "As a whole, the plan seems to be good."
     },
     {
-      "en": "portrait All Rights Reserved.Any",
+      "en": "portrait",
       "zh": "肖像；画像；描绘",
       "pos": "n.",
       "notes": "List 48 · /ˈpɔːtrət/",
       "frequency": 0,
-      "contextSentence": "The king’s portrait was unveiled to great applause."
+      "contextSentence": "The king’s portrait was unveiled to great applause.",
+      "idEn": "portrait All Rights Reserved.Any"
     }
   ]
 };

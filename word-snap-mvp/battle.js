@@ -38,7 +38,7 @@
     const { state, els, stageMatches, selectRankedDistractors, buildChoiceSet } = ctx;
     const mode = state.battle?.mode || "enToZhChoice";
     const stagePool = getBattleWords(state, stageMatches, els.battleStage.value).filter((word) => word.id !== answer.id);
-    const fallbackPool = state.words.filter((word) => word.id !== answer.id && word.en && word.zh);
+    const fallbackPool = state.words.filter((word) => !word.archived && word.id !== answer.id && word.en && word.zh);
     const distractors = selectRankedDistractors(answer, 3, mode, uniqueById([...stagePool, ...fallbackPool]));
     return shuffle(buildChoiceSet(answer, distractors, mode));
   }

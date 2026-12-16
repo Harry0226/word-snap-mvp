@@ -5,7 +5,7 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
   "goals": [
     "初一课本单元词汇"
   ],
-  "source": "初一课本单元词汇（原课内词汇）",
+  "source": "初一期末课内复习词汇（译林版上册 Unit 1–8）",
   "sources": [
     "初一课内词汇"
   ],
@@ -16,7 +16,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Greet someone every time you meet them."
+      "contextSentence": "Greet someone every time you meet them.",
+      "unit": 1
     },
     {
       "en": "introduce",
@@ -24,7 +25,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Now I will introduce you to my parents."
+      "contextSentence": "Now I will introduce you to my parents.",
+      "unit": 1
     },
     {
       "en": "each other",
@@ -32,7 +34,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "How did you get to know each other?"
+      "contextSentence": "How did you get to know each other?",
+      "unit": 1
     },
     {
       "en": "go by",
@@ -40,7 +43,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "It will cost you more to go by plane."
+      "contextSentence": "It will cost you more to go by plane.",
+      "unit": 1
     },
     {
       "en": "glad",
@@ -48,7 +52,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I am glad that you have succeeded."
+      "contextSentence": "I am glad that you have succeeded.",
+      "unit": 1
     },
     {
       "en": "same",
@@ -56,7 +61,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "You have made the very same mistake again."
+      "contextSentence": "You have made the very same mistake again.",
+      "unit": 1
     },
     {
       "en": "hobby",
@@ -64,7 +70,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Bird watching is a nice hobby."
+      "contextSentence": "Bird watching is a nice hobby.",
+      "unit": 1
     },
     {
       "en": "grade",
@@ -72,7 +79,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "A grade is not a measure of knowledge."
+      "contextSentence": "A grade is not a measure of knowledge.",
+      "unit": 1
     },
     {
       "en": "classmate",
@@ -80,7 +88,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "My classmate, Xiao Ming, has strong managerial capability."
+      "contextSentence": "My classmate, Xiao Ming, has strong managerial capability.",
+      "unit": 1
     },
     {
       "en": "friendly",
@@ -88,7 +97,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "That man, the child of whom is very friendly."
+      "contextSentence": "That man, the child of whom is very friendly.",
+      "unit": 1
     },
     {
       "en": "full",
@@ -96,7 +106,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "His life was full of ups and downs."
+      "contextSentence": "His life was full of ups and downs.",
+      "unit": 1
     },
     {
       "en": "be full of",
@@ -104,7 +115,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Your dog seems to be full of energy."
+      "contextSentence": "Your dog seems to be full of energy.",
+      "unit": 1
     },
     {
       "en": "energy",
@@ -112,7 +124,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Young people are usually full of energy."
+      "contextSentence": "Young people are usually full of energy.",
+      "unit": 1
     },
     {
       "en": "be good at",
@@ -120,7 +133,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I used to be good at doing this."
+      "contextSentence": "I used to be good at doing this.",
+      "unit": 1
     },
     {
       "en": "slim",
@@ -128,7 +142,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "If you want to be slim, follow this diet."
+      "contextSentence": "If you want to be slim, follow this diet.",
+      "unit": 1
     },
     {
       "en": "polite",
@@ -136,7 +151,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Japanese people are considered to be polite."
+      "contextSentence": "Japanese people are considered to be polite.",
+      "unit": 1
     },
     {
       "en": "smart",
@@ -144,7 +160,18 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "You seem like a very smart person."
+      "contextSentence": "She is a smart student.",
+      "unit": 1,
+      "unitSenses": {
+        "1": {
+          "zh": "聪明的，智能的",
+          "contextSentence": "She is a smart student."
+        },
+        "6": {
+          "zh": "衣冠楚楚的，衣着讲究的",
+          "contextSentence": "You look smart in that suit."
+        }
+      }
     },
     {
       "en": "ready",
@@ -152,7 +179,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "We'll leave as soon as you are ready."
+      "contextSentence": "We'll leave as soon as you are ready.",
+      "unit": 1
     },
     {
       "en": "be ready to do sth",
@@ -160,7 +188,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I'm going to be ready to do that soon."
+      "contextSentence": "I'm going to be ready to do that soon.",
+      "unit": 1
     },
     {
       "en": "other",
@@ -168,7 +197,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Learning about other countries' cultures is very interesting."
+      "contextSentence": "Learning about other countries' cultures is very interesting.",
+      "unit": 1
     },
     {
       "en": "interested",
@@ -176,7 +206,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Everyone was more or less interested in the arts."
+      "contextSentence": "Everyone was more or less interested in the arts.",
+      "unit": 1
     },
     {
       "en": "be interested in",
@@ -184,7 +215,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I'd be interested in trying to do that."
+      "contextSentence": "I'd be interested in trying to do that.",
+      "unit": 1
     },
     {
       "en": "looks",
@@ -192,7 +224,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "She is not as young as she looks."
+      "contextSentence": "She is not as young as she looks.",
+      "unit": 1
     },
     {
       "en": "character",
@@ -200,7 +233,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Wonder is the true character of the philosopher."
+      "contextSentence": "Wonder is the true character of the philosopher.",
+      "unit": 1
     },
     {
       "en": "both",
@@ -208,7 +242,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He has two daughters who have both married doctors."
+      "contextSentence": "He has two daughters who have both married doctors.",
+      "unit": 1
     },
     {
       "en": "enjoy",
@@ -216,7 +251,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Enjoy your life while you are able to."
+      "contextSentence": "Enjoy your life while you are able to.",
+      "unit": 1
     },
     {
       "en": "pretty",
@@ -224,7 +260,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "His daughter has become a pretty woman."
+      "contextSentence": "His daughter has become a pretty woman.",
+      "unit": 1
     },
     {
       "en": "shy",
@@ -232,7 +269,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Yes. She used to be a very shy girl."
+      "contextSentence": "Yes. She used to be a very shy girl.",
+      "unit": 1
     },
     {
       "en": "only",
@@ -240,7 +278,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "This is a secret that only we know."
+      "contextSentence": "This is a secret that only we know.",
+      "unit": 1
     },
     {
       "en": "stay",
@@ -248,7 +287,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "How long are you going to stay here?"
+      "contextSentence": "How long are you going to stay here?",
+      "unit": 1
     },
     {
       "en": "match",
@@ -256,7 +296,18 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I always get nervous just before a match."
+      "contextSentence": "We won the football match.",
+      "unit": 1,
+      "unitSenses": {
+        "1": {
+          "zh": "比赛",
+          "contextSentence": "We won the football match."
+        },
+        "6": {
+          "zh": "般配，相配",
+          "contextSentence": "These shoes match your dress."
+        }
+      }
     },
     {
       "en": "luck",
@@ -264,7 +315,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He attributed his success to good luck."
+      "contextSentence": "He attributed his success to good luck.",
+      "unit": 1
     },
     {
       "en": "good luck",
@@ -272,7 +324,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He attributes his success to good luck."
+      "contextSentence": "He attributes his success to good luck.",
+      "unit": 1
     },
     {
       "en": "chess",
@@ -280,7 +333,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "We had a good time playing chess."
+      "contextSentence": "We had a good time playing chess.",
+      "unit": 1
     },
     {
       "en": "Chinese chess",
@@ -288,7 +342,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "My grandfather taught me to play Chinese chess."
+      "contextSentence": "My grandfather taught me to play Chinese chess.",
+      "unit": 1
     },
     {
       "en": "problem",
@@ -296,7 +351,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "For me, that is not a problem."
+      "contextSentence": "For me, that is not a problem.",
+      "unit": 1
     },
     {
       "en": "weekend",
@@ -304,7 +360,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "What do you want to eat this weekend?"
+      "contextSentence": "What do you want to eat this weekend?",
+      "unit": 1
     },
     {
       "en": "at the weekend",
@@ -312,7 +369,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I try to avoid working at the weekend."
+      "contextSentence": "I try to avoid working at the weekend.",
+      "unit": 1
     },
     {
       "en": "fun",
@@ -320,7 +378,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "It's fun to learn about foreign cultures."
+      "contextSentence": "It's fun to learn about foreign cultures.",
+      "unit": 1
     },
     {
       "en": "make friends with",
@@ -328,7 +387,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Ai finds it difficult to make friends with Ken."
+      "contextSentence": "Ai finds it difficult to make friends with Ken.",
+      "unit": 1
     },
     {
       "en": "jog",
@@ -336,7 +396,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I'm going to go for a jog."
+      "contextSentence": "I'm going to go for a jog.",
+      "unit": 2
     },
     {
       "en": "paint",
@@ -344,7 +405,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I got him to paint the fence."
+      "contextSentence": "I got him to paint the fence.",
+      "unit": 2
     },
     {
       "en": "paper-cutting",
@@ -352,7 +414,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "We made red paper-cutting decorations for the festival."
+      "contextSentence": "We made red paper-cutting decorations for the festival.",
+      "unit": 2
     },
     {
       "en": "all kinds of",
@@ -360,7 +423,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He has all kinds of books."
+      "contextSentence": "He has all kinds of books.",
+      "unit": 2
     },
     {
       "en": "fit",
@@ -368,7 +432,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "These books are not fit for young readers."
+      "contextSentence": "These books are not fit for young readers.",
+      "unit": 2
     },
     {
       "en": "around",
@@ -376,7 +441,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "There are daisies around the steel building."
+      "contextSentence": "There are daisies around the steel building.",
+      "unit": 2
     },
     {
       "en": "change",
@@ -384,7 +450,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Learning physics can change your way of thinking."
+      "contextSentence": "Learning physics can change your way of thinking.",
+      "unit": 2
     },
     {
       "en": "life",
@@ -392,7 +459,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Without the sun, there would be no life."
+      "contextSentence": "Without the sun, there would be no life.",
+      "unit": 2
     },
     {
       "en": "museum",
@@ -400,7 +468,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The museum is open from Monday to Friday."
+      "contextSentence": "The museum is open from Monday to Friday.",
+      "unit": 2
     },
     {
       "en": "thing",
@@ -408,7 +477,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The only thing I have now are memories."
+      "contextSentence": "The only thing I have now are memories.",
+      "unit": 2
     },
     {
       "en": "apart",
@@ -416,7 +486,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Apart from languages, I'm also interested in technology."
+      "contextSentence": "Apart from languages, I'm also interested in technology.",
+      "unit": 2
     },
     {
       "en": "take apart",
@@ -424,7 +495,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "We took the old clock apart to see how it worked."
+      "contextSentence": "We took the old clock apart to see how it worked.",
+      "unit": 2
     },
     {
       "en": "fix",
@@ -432,7 +504,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I got him to fix my bicycle."
+      "contextSentence": "I got him to fix my bicycle.",
+      "unit": 2
     },
     {
       "en": "endless",
@@ -440,7 +513,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I cannot bear her endless love."
+      "contextSentence": "I cannot bear her endless love.",
+      "unit": 2
     },
     {
       "en": "scientist",
@@ -448,7 +522,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I am not a scientist at all."
+      "contextSentence": "I am not a scientist at all.",
+      "unit": 2
     },
     {
       "en": "dream",
@@ -456,7 +531,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "She had to give up her dream."
+      "contextSentence": "She had to give up her dream.",
+      "unit": 2
     },
     {
       "en": "true",
@@ -464,7 +540,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "They say a true friend is sincere."
+      "contextSentence": "They say a true friend is sincere.",
+      "unit": 2
     },
     {
       "en": "come true",
@@ -472,7 +549,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "His dream has come true at last."
+      "contextSentence": "His dream has come true at last.",
+      "unit": 2
     },
     {
       "en": "club",
@@ -480,7 +558,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I am a member of the tennis club."
+      "contextSentence": "I am a member of the tennis club.",
+      "unit": 2
     },
     {
       "en": "member",
@@ -488,7 +567,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I'm a member of the tennis club."
+      "contextSentence": "I'm a member of the tennis club.",
+      "unit": 2
     },
     {
       "en": "geography",
@@ -496,7 +576,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He did pioneering work in the field of physical geography."
+      "contextSentence": "He did pioneering work in the field of physical geography.",
+      "unit": 2
     },
     {
       "en": "p.m.",
@@ -504,7 +585,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The meeting ended at 4:00 p.m."
+      "contextSentence": "The meeting ended at 4:00 p.m.",
+      "unit": 2
     },
     {
       "en": "volleyball",
@@ -512,7 +594,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Some people like volleyball, others enjoy tennis."
+      "contextSentence": "Some people like volleyball, others enjoy tennis.",
+      "unit": 2
     },
     {
       "en": "each",
@@ -520,7 +603,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Thirdly, each team leader please report your progress."
+      "contextSentence": "Thirdly, each team leader please report your progress.",
+      "unit": 2
     },
     {
       "en": "once",
@@ -528,7 +612,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Up to now, I've met him only once."
+      "contextSentence": "Up to now, I've met him only once.",
+      "unit": 2
     },
     {
       "en": "join",
@@ -536,7 +621,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Masaru wants to join the English Club."
+      "contextSentence": "Masaru wants to join the English Club.",
+      "unit": 2
     },
     {
       "en": "meeting",
@@ -544,7 +630,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "In my opinion, the meeting was a success."
+      "contextSentence": "In my opinion, the meeting was a success.",
+      "unit": 2
     },
     {
       "en": "sound",
@@ -552,7 +639,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "An argument may be logically sound without being true."
+      "contextSentence": "An argument may be logically sound without being true.",
+      "unit": 2
     },
     {
       "en": "plan",
@@ -560,7 +648,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I have serious doubts about their plan succeeding."
+      "contextSentence": "I have serious doubts about their plan succeeding.",
+      "unit": 2
     },
     {
       "en": "questionnaire",
@@ -568,7 +657,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Let me know when you complete the questionnaire."
+      "contextSentence": "Let me know when you complete the questionnaire.",
+      "unit": 2
     },
     {
       "en": "role",
@@ -576,7 +666,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Must the woman always play the secondary role?"
+      "contextSentence": "Must the woman always play the secondary role?",
+      "unit": 2
     },
     {
       "en": "model",
@@ -584,7 +675,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "She is said to have been a model."
+      "contextSentence": "She is said to have been a model.",
+      "unit": 2
     },
     {
       "en": "role model",
@@ -592,7 +684,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Be a good role model for those around you."
+      "contextSentence": "Be a good role model for those around you.",
+      "unit": 2
     },
     {
       "en": "design",
@@ -600,7 +693,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I like the design on your coffee mug."
+      "contextSentence": "I like the design on your coffee mug.",
+      "unit": 2
     },
     {
       "en": "skill",
@@ -608,7 +702,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Fluency in English is a very marketable skill today."
+      "contextSentence": "Fluency in English is a very marketable skill today.",
+      "unit": 2
     },
     {
       "en": "painting",
@@ -616,7 +711,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "This painting is worth a great deal of money."
+      "contextSentence": "This painting is worth a great deal of money.",
+      "unit": 2
     },
     {
       "en": "artist",
@@ -624,7 +720,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The poor young man finally became a great artist."
+      "contextSentence": "The poor young man finally became a great artist.",
+      "unit": 2
     },
     {
       "en": "master",
@@ -632,7 +729,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "This course will help you master correct pronunciation."
+      "contextSentence": "This course will help you master correct pronunciation.",
+      "unit": 2
     },
     {
       "en": "work",
@@ -640,7 +738,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I was going to work here all day."
+      "contextSentence": "I was going to work here all day.",
+      "unit": 2
     },
     {
       "en": "become",
@@ -648,7 +747,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I wish to become a dentist in future."
+      "contextSentence": "I wish to become a dentist in future.",
+      "unit": 2
     },
     {
       "en": "designer",
@@ -656,7 +756,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "She hopes to become a designer."
+      "contextSentence": "She hopes to become a designer.",
+      "unit": 2
     },
     {
       "en": "would",
@@ -664,7 +765,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I would like to learn the Na'vi language."
+      "contextSentence": "I would like to learn the Na'vi language.",
+      "unit": 2
     },
     {
       "en": "would like",
@@ -672,7 +774,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I would like a ticket to Trier."
+      "contextSentence": "I would like a ticket to Trier.",
+      "unit": 2
     },
     {
       "en": "future",
@@ -680,7 +783,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "We need to prepare for the future."
+      "contextSentence": "We need to prepare for the future.",
+      "unit": 2
     },
     {
       "en": "in the future",
@@ -688,7 +792,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Please take more care in the future."
+      "contextSentence": "Please take more care in the future.",
+      "unit": 2
     },
     {
       "en": "hope",
@@ -696,7 +801,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I hope it will be the only one."
+      "contextSentence": "I hope it will be the only one.",
+      "unit": 2
     },
     {
       "en": "gym",
@@ -704,7 +810,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "There is an important ruin hidden under this gym."
+      "contextSentence": "There is an important ruin hidden under this gym.",
+      "unit": 3
     },
     {
       "en": "building",
@@ -712,15 +819,27 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "This building will be built in the city."
+      "contextSentence": "This building will be built in the city.",
+      "unit": 3
     },
     {
       "en": "field",
-      "zh": "运动场；田，地，领域",
+      "zh": "运动场；田，地；领域",
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "We had a stick fight in the field."
+      "contextSentence": "We ran across the sports field.",
+      "unit": 3,
+      "unitSenses": {
+        "3": {
+          "zh": "运动场",
+          "contextSentence": "We ran across the sports field."
+        },
+        "4": {
+          "zh": "田，地；领域",
+          "contextSentence": "We walked through a field of wheat."
+        }
+      }
     },
     {
       "en": "sports field",
@@ -728,7 +847,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I like to go out to the sports field every Thursday."
+      "contextSentence": "I like to go out to the sports field every Thursday.",
+      "unit": 3
     },
     {
       "en": "dining",
@@ -736,7 +856,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "What do you say to dining out tonight?"
+      "contextSentence": "What do you say to dining out tonight?",
+      "unit": 3
     },
     {
       "en": "hall",
@@ -744,7 +865,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The pathology lab is just down the hall."
+      "contextSentence": "The pathology lab is just down the hall.",
+      "unit": 3
     },
     {
       "en": "dining hall",
@@ -752,7 +874,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "It's too bad the college dining hall doesn't have fig cookies."
+      "contextSentence": "It's too bad the college dining hall doesn't have fig cookies.",
+      "unit": 3
     },
     {
       "en": "lab",
@@ -760,7 +883,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I want to go back to the lab."
+      "contextSentence": "I want to go back to the lab.",
+      "unit": 3
     },
     {
       "en": "part",
@@ -768,7 +892,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "They knocked down a part of the wall."
+      "contextSentence": "They knocked down a part of the wall.",
+      "unit": 3
     },
     {
       "en": "modern",
@@ -776,7 +901,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The living room furniture was modern in style."
+      "contextSentence": "The living room furniture was modern in style.",
+      "unit": 3
     },
     {
       "en": "as well",
@@ -784,7 +910,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "She plays piano as well as the guitar."
+      "contextSentence": "She plays piano as well as the guitar.",
+      "unit": 3
     },
     {
       "en": "bright",
@@ -792,7 +919,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The square was illuminated by bright lights."
+      "contextSentence": "The square was illuminated by bright lights.",
+      "unit": 3
     },
     {
       "en": "everyone",
@@ -800,7 +928,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Out of everyone there, I spoke the least."
+      "contextSentence": "Out of everyone there, I spoke the least.",
+      "unit": 3
     },
     {
       "en": "perfect",
@@ -808,7 +937,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "To be perfect she lacked just one defect."
+      "contextSentence": "To be perfect she lacked just one defect.",
+      "unit": 3
     },
     {
       "en": "spend",
@@ -816,7 +946,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Where do you suppose you'll spend your vacation?"
+      "contextSentence": "Where do you suppose you'll spend your vacation?",
+      "unit": 3
     },
     {
       "en": "chat",
@@ -824,7 +955,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "We had a chat for a while."
+      "contextSentence": "We had a chat for a while.",
+      "unit": 3
     },
     {
       "en": "exciting",
@@ -832,7 +964,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The space race was an exciting time in history."
+      "contextSentence": "The space race was an exciting time in history.",
+      "unit": 3
     },
     {
       "en": "take place",
@@ -840,7 +973,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "An earthquake can take place at any time."
+      "contextSentence": "An earthquake can take place at any time.",
+      "unit": 3
     },
     {
       "en": "noticeboard",
@@ -848,7 +982,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The information is posted on the noticeboard."
+      "contextSentence": "The information is posted on the noticeboard.",
+      "unit": 3
     },
     {
       "en": "gate",
@@ -856,7 +991,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "It is time to shut the gate."
+      "contextSentence": "It is time to shut the gate.",
+      "unit": 3
     },
     {
       "en": "news",
@@ -864,7 +1000,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I was very much surprised at the news."
+      "contextSentence": "I was very much surprised at the news.",
+      "unit": 3
     },
     {
       "en": "board",
@@ -872,7 +1009,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The board is about two meters long."
+      "contextSentence": "The board is about two meters long.",
+      "unit": 3
     },
     {
       "en": "like",
@@ -880,7 +1018,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Animals that climb trees, like cats, have claws."
+      "contextSentence": "Animals that climb trees, like cats, have claws.",
+      "unit": 3
     },
     {
       "en": "more",
@@ -888,7 +1027,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I wish more people felt the same way."
+      "contextSentence": "I wish more people felt the same way.",
+      "unit": 3
     },
     {
       "en": "trust",
@@ -896,7 +1036,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I trust that I can see you again."
+      "contextSentence": "I trust that I can see you again.",
+      "unit": 3
     },
     {
       "en": "really",
@@ -904,7 +1045,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "What he did really shows the right spirit!"
+      "contextSentence": "What he did really shows the right spirit!",
+      "unit": 3
     },
     {
       "en": "soon",
@@ -912,7 +1054,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I'm sure that she will come back soon."
+      "contextSentence": "I'm sure that she will come back soon.",
+      "unit": 3
     },
     {
       "en": "teach",
@@ -920,7 +1063,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "There's nothing more I can teach you."
+      "contextSentence": "There's nothing more I can teach you.",
+      "unit": 3
     },
     {
       "en": "team",
@@ -928,7 +1072,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The three of us are on one team."
+      "contextSentence": "The three of us are on one team.",
+      "unit": 3
     },
     {
       "en": "form teacher",
@@ -936,7 +1081,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Mr Miller is my son Tom's form teacher."
+      "contextSentence": "Mr Miller is my son Tom's form teacher.",
+      "unit": 3
     },
     {
       "en": "show",
@@ -944,7 +1090,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I went to see a show today."
+      "contextSentence": "I went to see a show today.",
+      "unit": 3
     },
     {
       "en": "grey",
@@ -952,7 +1099,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "All cats are grey in the dark."
+      "contextSentence": "All cats are grey in the dark.",
+      "unit": 3
     },
     {
       "en": "different",
@@ -960,7 +1108,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "They have achieved excellent results in different fields."
+      "contextSentence": "They have achieved excellent results in different fields.",
+      "unit": 3
     },
     {
       "en": "thousand",
@@ -968,7 +1117,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He has more than a thousand books."
+      "contextSentence": "He has more than a thousand books.",
+      "unit": 3
     },
     {
       "en": "fact",
@@ -976,7 +1126,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The fact is, I think, very important."
+      "contextSentence": "The fact is, I think, very important.",
+      "unit": 3
     },
     {
       "en": "in fact",
@@ -984,7 +1135,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "In fact, he too loved her."
+      "contextSentence": "In fact, he too loved her.",
+      "unit": 3
     },
     {
       "en": "borrow",
@@ -992,7 +1144,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I'd like to borrow your notes for a bit."
+      "contextSentence": "I'd like to borrow your notes for a bit.",
+      "unit": 3
     },
     {
       "en": "newspaper",
@@ -1000,7 +1153,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Can I have a look at your newspaper?"
+      "contextSentence": "Can I have a look at your newspaper?",
+      "unit": 3
     },
     {
       "en": "magazine",
@@ -1008,7 +1162,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He is a reporter for Time magazine."
+      "contextSentence": "He is a reporter for Time magazine.",
+      "unit": 3
     },
     {
       "en": "else",
@@ -1016,7 +1171,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Are you sure you wouldn't like anything else?"
+      "contextSentence": "Are you sure you wouldn't like anything else?",
+      "unit": 3
     },
     {
       "en": "care",
@@ -1024,7 +1180,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "She has no one to take care of her."
+      "contextSentence": "She has no one to take care of her.",
+      "unit": 3
     },
     {
       "en": "care about",
@@ -1032,7 +1189,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I care about you and your family."
+      "contextSentence": "I care about you and your family.",
+      "unit": 3
     },
     {
       "en": "event",
@@ -1040,7 +1198,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "This event suddenly happened on its own."
+      "contextSentence": "This event suddenly happened on its own.",
+      "unit": 3
     },
     {
       "en": "together",
@@ -1048,7 +1207,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I wish that we could spend more time together."
+      "contextSentence": "I wish that we could spend more time together.",
+      "unit": 3
     },
     {
       "en": "quite",
@@ -1056,7 +1216,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Quite a number of people still believe it."
+      "contextSentence": "Quite a number of people still believe it.",
+      "unit": 3
     },
     {
       "en": "large",
@@ -1064,7 +1225,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I prefer a phone with a large screen."
+      "contextSentence": "I prefer a phone with a large screen.",
+      "unit": 3
     },
     {
       "en": "special",
@@ -1072,7 +1234,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "You'll need a special tool to do it."
+      "contextSentence": "You'll need a special tool to do it.",
+      "unit": 3
     },
     {
       "en": "a.m.",
@@ -1080,7 +1243,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Our plane arrived at 11 a.m."
+      "contextSentence": "Our plane arrived at 11 a.m.",
+      "unit": 4
     },
     {
       "en": "get up",
@@ -1088,7 +1252,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I get up at six every day."
+      "contextSentence": "I get up at six every day.",
+      "unit": 4
     },
     {
       "en": "activity",
@@ -1096,7 +1261,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "If you feel any pain, stop the activity."
+      "contextSentence": "If you feel any pain, stop the activity.",
+      "unit": 4
     },
     {
       "en": "housework",
@@ -1104,7 +1270,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I help my mother with the housework every day."
+      "contextSentence": "I help my mother with the housework every day.",
+      "unit": 4
     },
     {
       "en": "homework",
@@ -1112,7 +1279,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I have a lot of homework to do."
+      "contextSentence": "I have a lot of homework to do.",
+      "unit": 4
     },
     {
       "en": "weekday",
@@ -1120,7 +1288,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "What is you typical weekday like?"
+      "contextSentence": "What is you typical weekday like?",
+      "unit": 4
     },
     {
       "en": "on weekdays",
@@ -1128,7 +1297,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "On weekdays, there are always more people."
+      "contextSentence": "On weekdays, there are always more people.",
+      "unit": 4
     },
     {
       "en": "usually",
@@ -1136,7 +1306,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I usually take a shower in the evening."
+      "contextSentence": "I usually take a shower in the evening.",
+      "unit": 4
     },
     {
       "en": "a little",
@@ -1144,7 +1315,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Just a little bit is enough for me."
+      "contextSentence": "Just a little bit is enough for me.",
+      "unit": 4
     },
     {
       "en": "myself",
@@ -1152,7 +1324,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "You are busy; I can do it myself."
+      "contextSentence": "You are busy; I can do it myself.",
+      "unit": 4
     },
     {
       "en": "enjoy oneself",
@@ -1160,7 +1333,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Everyone can enjoy oneself through music and games."
+      "contextSentence": "Everyone can enjoy oneself through music and games.",
+      "unit": 4
     },
     {
       "en": "first",
@@ -1168,7 +1342,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I played tennis for the first time yesterday."
+      "contextSentence": "I played tennis for the first time yesterday.",
+      "unit": 4
     },
     {
       "en": "term",
@@ -1176,7 +1351,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "We have two examinations during this term."
+      "contextSentence": "We have two examinations during this term.",
+      "unit": 4
     },
     {
       "en": "start",
@@ -1184,7 +1360,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "When to start is the main problem."
+      "contextSentence": "When to start is the main problem.",
+      "unit": 4
     },
     {
       "en": "writer",
@@ -1192,7 +1369,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The writer is living in a log cabin."
+      "contextSentence": "The writer is living in a log cabin.",
+      "unit": 4
     },
     {
       "en": "language",
@@ -1200,7 +1378,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "How come you're able to speak this language?"
+      "contextSentence": "How come you're able to speak this language?",
+      "unit": 4
     },
     {
       "en": "amazing",
@@ -1208,7 +1387,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Algeria is an amazing country to be in."
+      "contextSentence": "Algeria is an amazing country to be in.",
+      "unit": 4
     },
     {
       "en": "biology",
@@ -1216,7 +1396,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He's a professor of biology at Harvard."
+      "contextSentence": "He's a professor of biology at Harvard.",
+      "unit": 4
     },
     {
       "en": "living",
@@ -1224,7 +1405,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He got accustomed to the new way of living."
+      "contextSentence": "He got accustomed to the new way of living.",
+      "unit": 4
     },
     {
       "en": "nature",
@@ -1232,7 +1414,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I feel at peace when I'm in nature."
+      "contextSentence": "I feel at peace when I'm in nature.",
+      "unit": 4
     },
     {
       "en": "practise",
@@ -1240,7 +1423,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The more I practise, the better I get."
+      "contextSentence": "The more I practise, the better I get.",
+      "unit": 4
     },
     {
       "en": "trip",
@@ -1248,7 +1432,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "This is going to be a great trip."
+      "contextSentence": "This is going to be a great trip.",
+      "unit": 4
     },
     {
       "en": "field trip",
@@ -1256,7 +1441,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I found the field trip very educational."
+      "contextSentence": "I found the field trip very educational.",
+      "unit": 4
     },
     {
       "en": "leave",
@@ -1264,7 +1450,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Before I leave, I would like to see you."
+      "contextSentence": "Before I leave, I would like to see you.",
+      "unit": 4
     },
     {
       "en": "leave for",
@@ -1272,7 +1459,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "When are you going to leave for London?"
+      "contextSentence": "When are you going to leave for London?",
+      "unit": 4
     },
     {
       "en": "pick",
@@ -1280,7 +1468,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I have to pick one of them."
+      "contextSentence": "I have to pick one of them.",
+      "unit": 4
     },
     {
       "en": "of course",
@@ -1288,7 +1477,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Of course I accepted his offer of support."
+      "contextSentence": "Of course I accepted his offer of support.",
+      "unit": 4
     },
     {
       "en": "seldom",
@@ -1296,7 +1486,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "She seldom goes to that sort of place."
+      "contextSentence": "She seldom goes to that sort of place.",
+      "unit": 4
     },
     {
       "en": "tennis",
@@ -1304,7 +1495,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I am still keeping up my tennis craze."
+      "contextSentence": "I am still keeping up my tennis craze.",
+      "unit": 4
     },
     {
       "en": "roller skate",
@@ -1312,7 +1504,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Show her how to roller skate."
+      "contextSentence": "Show her how to roller skate.",
+      "unit": 4
     },
     {
       "en": "grow",
@@ -1320,7 +1513,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "When I grow up, I want to be king."
+      "contextSentence": "When I grow up, I want to be king.",
+      "unit": 4
     },
     {
       "en": "tour",
@@ -1328,7 +1522,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I'm going to take you on a tour."
+      "contextSentence": "I'm going to take you on a tour.",
+      "unit": 4
     },
     {
       "en": "website",
@@ -1336,7 +1531,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I really like the concept of this website."
+      "contextSentence": "I really like the concept of this website.",
+      "unit": 4
     },
     {
       "en": "video",
@@ -1344,7 +1540,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I am really enjoying watching your video."
+      "contextSentence": "I am really enjoying watching your video.",
+      "unit": 4
     },
     {
       "en": "outside",
@@ -1352,7 +1549,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "You stay here. Everyone else go outside."
+      "contextSentence": "You stay here. Everyone else go outside.",
+      "unit": 4
     },
     {
       "en": "peace",
@@ -1360,7 +1558,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He worked hard for peace for these ten years."
+      "contextSentence": "He worked hard for peace for these ten years.",
+      "unit": 4
     },
     {
       "en": "quiet",
@@ -1368,7 +1567,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Let's just enjoy this peace and quiet."
+      "contextSentence": "Let's just enjoy this peace and quiet.",
+      "unit": 4
     },
     {
       "en": "teamwork",
@@ -1376,7 +1576,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He is used to teamwork."
+      "contextSentence": "He is used to teamwork.",
+      "unit": 4
     },
     {
       "en": "better",
@@ -1384,7 +1585,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "There's nothing better than taking a nice walk."
+      "contextSentence": "There's nothing better than taking a nice walk.",
+      "unit": 4
     },
     {
       "en": "tiring",
@@ -1392,7 +1594,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "It would have been tiring to do that."
+      "contextSentence": "It would have been tiring to do that.",
+      "unit": 4
     },
     {
       "en": "duty",
@@ -1400,7 +1603,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "It was my duty to do that."
+      "contextSentence": "It was my duty to do that.",
+      "unit": 4
     },
     {
       "en": "area",
@@ -1408,7 +1612,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Is that an area you are familiar with?"
+      "contextSentence": "Is that an area you are familiar with?",
+      "unit": 4
     },
     {
       "en": "take part in",
@@ -1416,7 +1621,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Are you planning to take part in the meeting?"
+      "contextSentence": "Are you planning to take part in the meeting?",
+      "unit": 4
     },
     {
       "en": "through",
@@ -1424,7 +1630,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Through the Internet, we can make many friends."
+      "contextSentence": "Through the Internet, we can make many friends.",
+      "unit": 4
     },
     {
       "en": "group",
@@ -1432,7 +1639,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The group is made up of six members."
+      "contextSentence": "The group is made up of six members.",
+      "unit": 4
     },
     {
       "en": "turn",
@@ -1440,7 +1648,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Turn back if you want to see her."
+      "contextSentence": "Turn back if you want to see her.",
+      "unit": 4
     },
     {
       "en": "take turns",
@@ -1448,7 +1657,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Let's take turns rowing the boat."
+      "contextSentence": "Let's take turns rowing the boat.",
+      "unit": 4
     },
     {
       "en": "empty",
@@ -1456,7 +1666,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I discovered that that box was empty."
+      "contextSentence": "I discovered that that box was empty.",
+      "unit": 4
     },
     {
       "en": "bin",
@@ -1464,7 +1675,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Toss it into the rubbish bin."
+      "contextSentence": "Toss it into the rubbish bin.",
+      "unit": 4
     },
     {
       "en": "take care of",
@@ -1472,7 +1684,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "It is your business to take care of them."
+      "contextSentence": "It is your business to take care of them.",
+      "unit": 4
     },
     {
       "en": "something",
@@ -1480,7 +1693,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I needed to speak to you about something."
+      "contextSentence": "I needed to speak to you about something.",
+      "unit": 4
     },
     {
       "en": "lifestyle",
@@ -1488,7 +1702,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Regular physical exercise contributes to a healthy lifestyle."
+      "contextSentence": "Regular physical exercise contributes to a healthy lifestyle.",
+      "unit": 5
     },
     {
       "en": "cucumber",
@@ -1496,7 +1711,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "What a long cucumber!"
+      "contextSentence": "What a long cucumber!",
+      "unit": 5
     },
     {
       "en": "lemon",
@@ -1504,7 +1720,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "What tea do you drink? Is lemon tea okay?"
+      "contextSentence": "What tea do you drink? Is lemon tea okay?",
+      "unit": 5
     },
     {
       "en": "watermelon",
@@ -1512,7 +1729,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The flesh of this watermelon is too mushy."
+      "contextSentence": "The flesh of this watermelon is too mushy.",
+      "unit": 5
     },
     {
       "en": "pepper",
@@ -1520,7 +1738,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Pass me the salt and pepper, please."
+      "contextSentence": "Pass me the salt and pepper, please.",
+      "unit": 5
     },
     {
       "en": "chocolate",
@@ -1528,7 +1747,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "In winter I like to eat chocolate."
+      "contextSentence": "In winter I like to eat chocolate.",
+      "unit": 5
     },
     {
       "en": "beef",
@@ -1536,7 +1756,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I know how to make beef stroganoff."
+      "contextSentence": "I know how to make beef stroganoff.",
+      "unit": 5
     },
     {
       "en": "carrot",
@@ -1544,7 +1765,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Ziri has to finish his carrot sticks first."
+      "contextSentence": "Ziri has to finish his carrot sticks first.",
+      "unit": 5
     },
     {
       "en": "pork",
@@ -1552,7 +1774,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I don't eat pork, beef or eggs."
+      "contextSentence": "I don't eat pork, beef or eggs.",
+      "unit": 5
     },
     {
       "en": "sweet",
@@ -1560,7 +1783,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I can't drink coffee as sweet as this."
+      "contextSentence": "I can't drink coffee as sweet as this.",
+      "unit": 5
     },
     {
       "en": "snack",
@@ -1568,7 +1792,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The mooncake is a kind of Chinese snack."
+      "contextSentence": "The mooncake is a kind of Chinese snack.",
+      "unit": 5
     },
     {
       "en": "health",
@@ -1576,7 +1801,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Moderate exercise is necessary for good health."
+      "contextSentence": "Moderate exercise is necessary for good health.",
+      "unit": 5
     },
     {
       "en": "delicious",
@@ -1584,7 +1810,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "My father made me a delicious lunch."
+      "contextSentence": "My father made me a delicious lunch.",
+      "unit": 5
     },
     {
       "en": "important",
@@ -1592,7 +1819,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "What you want is the most important thing."
+      "contextSentence": "What you want is the most important thing.",
+      "unit": 5
     },
     {
       "en": "diet",
@@ -1600,7 +1828,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I think you'd better go on a diet."
+      "contextSentence": "I think you'd better go on a diet.",
+      "unit": 5
     },
     {
       "en": "without",
@@ -1608,7 +1837,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I can't even imagine my life without him."
+      "contextSentence": "I can't even imagine my life without him.",
+      "unit": 5
     },
     {
       "en": "pancake",
@@ -1616,7 +1846,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "She is as flat as a pancake."
+      "contextSentence": "She is as flat as a pancake.",
+      "unit": 5
     },
     {
       "en": "tofu",
@@ -1624,7 +1855,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Ah, I forgot to buy tofu."
+      "contextSentence": "Ah, I forgot to buy tofu.",
+      "unit": 5
     },
     {
       "en": "sugar",
@@ -1632,7 +1864,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Excuse me, could you pass me the sugar?"
+      "contextSentence": "Excuse me, could you pass me the sugar?",
+      "unit": 5
     },
     {
       "en": "tooth",
@@ -1640,7 +1873,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "If your tooth hurts, you should see a dentist."
+      "contextSentence": "If your tooth hurts, you should see a dentist.",
+      "unit": 5
     },
     {
       "en": "homebody",
@@ -1648,7 +1882,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Tom started a family and became a homebody."
+      "contextSentence": "Tom started a family and became a homebody.",
+      "unit": 5
     },
     {
       "en": "mutton",
@@ -1656,7 +1891,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "When was the last time you ate mutton?"
+      "contextSentence": "When was the last time you ate mutton?",
+      "unit": 5
     },
     {
       "en": "have a sweet tooth",
@@ -1664,7 +1900,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I have a sweet tooth."
+      "contextSentence": "I have a sweet tooth.",
+      "unit": 5
     },
     {
       "en": "stay up",
@@ -1672,7 +1909,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "You had better not stay up too late."
+      "contextSentence": "You had better not stay up too late.",
+      "unit": 5
     },
     {
       "en": "unhealthy",
@@ -1680,7 +1918,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "She is quite pretty, but looks unhealthy."
+      "contextSentence": "She is quite pretty, but looks unhealthy.",
+      "unit": 5
     },
     {
       "en": "need",
@@ -1688,7 +1927,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "All of these sentences need a full stop."
+      "contextSentence": "All of these sentences need a full stop.",
+      "unit": 5
     },
     {
       "en": "enough",
@@ -1696,7 +1936,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I don't know if my money is enough."
+      "contextSentence": "I don't know if my money is enough.",
+      "unit": 5
     },
     {
       "en": "less",
@@ -1704,7 +1945,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The more you know, the less you understand."
+      "contextSentence": "The more you know, the less you understand.",
+      "unit": 5
     },
     {
       "en": "cheese",
@@ -1712,7 +1954,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "We make milk into cheese and butter."
+      "contextSentence": "We make milk into cheese and butter.",
+      "unit": 5
     },
     {
       "en": "piece",
@@ -1720,7 +1963,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Everyone wanted a piece of the cake."
+      "contextSentence": "Everyone wanted a piece of the cake.",
+      "unit": 5
     },
     {
       "en": "bowl",
@@ -1728,7 +1972,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Every morning I eat a bowl of oatmeal."
+      "contextSentence": "Every morning I eat a bowl of oatmeal.",
+      "unit": 5
     },
     {
       "en": "salt",
@@ -1736,7 +1981,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He asked me to pass him the salt."
+      "contextSentence": "He asked me to pass him the salt.",
+      "unit": 5
     },
     {
       "en": "packet",
@@ -1744,7 +1990,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "This jacket must have cost you a packet."
+      "contextSentence": "This jacket must have cost you a packet.",
+      "unit": 5
     },
     {
       "en": "kilo",
@@ -1752,7 +1999,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "How much does a kilo of bananas cost?"
+      "contextSentence": "How much does a kilo of bananas cost?",
+      "unit": 5
     },
     {
       "en": "carton",
@@ -1760,7 +2008,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I need one carton of eggs, you see."
+      "contextSentence": "I need one carton of eggs, you see.",
+      "unit": 5
     },
     {
       "en": "bottle",
@@ -1768,7 +2017,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I want a bottle of ice water."
+      "contextSentence": "I want a bottle of ice water.",
+      "unit": 5
     },
     {
       "en": "maybe",
@@ -1776,7 +2026,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Maybe this is all one big joke."
+      "contextSentence": "Maybe this is all one big joke.",
+      "unit": 5
     },
     {
       "en": "than",
@@ -1784,7 +2035,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "This book is easier to read than that one."
+      "contextSentence": "This book is easier to read than that one.",
+      "unit": 5
     },
     {
       "en": "almost",
@@ -1792,7 +2044,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I see the dog almost every day."
+      "contextSentence": "I see the dog almost every day.",
+      "unit": 5
     },
     {
       "en": "chip",
@@ -1800,7 +2053,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "There was a single potato chip on each plate."
+      "contextSentence": "There was a single potato chip on each plate.",
+      "unit": 5
     },
     {
       "en": "smartphone",
@@ -1808,7 +2062,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I'm looking for a smartphone with a good camera."
+      "contextSentence": "I'm looking for a smartphone with a good camera.",
+      "unit": 5
     },
     {
       "en": "tablet",
@@ -1816,7 +2071,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Avoid touching the tablet screen with dirty hands."
+      "contextSentence": "Avoid touching the tablet screen with dirty hands.",
+      "unit": 5
     },
     {
       "en": "score",
@@ -1824,7 +2080,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He got a better score than us."
+      "contextSentence": "He got a better score than us.",
+      "unit": 5
     },
     {
       "en": "point",
@@ -1832,7 +2089,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I fully agree with your point of view."
+      "contextSentence": "I fully agree with your point of view.",
+      "unit": 5
     },
     {
       "en": "meal",
@@ -1840,7 +2098,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Admittedly, it wasn't the best meal I've ever eaten."
+      "contextSentence": "Admittedly, it wasn't the best meal I've ever eaten.",
+      "unit": 5
     },
     {
       "en": "porridge",
@@ -1848,7 +2107,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Do you want some raisins in your porridge?"
+      "contextSentence": "Do you want some raisins in your porridge?",
+      "unit": 5
     },
     {
       "en": "whole",
@@ -1856,7 +2116,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The whole country was covered in snow."
+      "contextSentence": "The whole country was covered in snow.",
+      "unit": 5
     },
     {
       "en": "miss",
@@ -1864,15 +2125,27 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Start at once, or you will miss the bus."
+      "contextSentence": "Start at once, or you will miss the bus.",
+      "unit": 5
     },
     {
       "en": "rest",
-      "zh": "休息时间",
+      "zh": "休息时间；剩余部分；其他",
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I have no time to have a rest."
+      "contextSentence": "I have no time to have a rest.",
+      "unit": 5,
+      "unitSenses": {
+        "5": {
+          "zh": "休息时间",
+          "contextSentence": "I have no time to have a rest."
+        },
+        "7": {
+          "zh": "剩余部分；其他",
+          "contextSentence": "Keep the rest for tomorrow."
+        }
+      }
     },
     {
       "en": "pie",
@@ -1880,7 +2153,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "My wife likes apple pie a lot."
+      "contextSentence": "My wife likes apple pie a lot.",
+      "unit": 5
     },
     {
       "en": "yogurt",
@@ -1888,7 +2162,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "This bottle of yogurt is lactose-free."
+      "contextSentence": "This bottle of yogurt is lactose-free.",
+      "unit": 5
     },
     {
       "en": "most",
@@ -1896,7 +2171,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Most animals have an instinct to protect their young."
+      "contextSentence": "Most animals have an instinct to protect their young.",
+      "unit": 5
     },
     {
       "en": "style",
@@ -1904,7 +2180,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Their traditional life style no longer exists."
+      "contextSentence": "Their traditional life style no longer exists.",
+      "unit": 6
     },
     {
       "en": "blouse",
@@ -1912,7 +2189,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "She gave the blouse a quick wash."
+      "contextSentence": "She gave the blouse a quick wash.",
+      "unit": 6
     },
     {
       "en": "jacket",
@@ -1920,7 +2198,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "This jacket is a little too big."
+      "contextSentence": "This jacket is a little too big.",
+      "unit": 6
     },
     {
       "en": "jeans",
@@ -1928,7 +2207,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I got a hole in my jeans."
+      "contextSentence": "I got a hole in my jeans.",
+      "unit": 6
     },
     {
       "en": "scarf",
@@ -1936,7 +2216,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "This scarf feels soft and smooth."
+      "contextSentence": "This scarf feels soft and smooth.",
+      "unit": 6
     },
     {
       "en": "tie",
@@ -1944,7 +2225,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The tie doesn't go with my suit."
+      "contextSentence": "The tie doesn't go with my suit.",
+      "unit": 6
     },
     {
       "en": "T-shirt",
@@ -1952,7 +2234,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I bought this T-shirt on sale."
+      "contextSentence": "I bought this T-shirt on sale.",
+      "unit": 6
     },
     {
       "en": "calm",
@@ -1960,7 +2243,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Calm down and explain it from the beginning."
+      "contextSentence": "Calm down and explain it from the beginning.",
+      "unit": 6
     },
     {
       "en": "fashion",
@@ -1968,7 +2252,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Long skirts are out of fashion now."
+      "contextSentence": "Long skirts are out of fashion now.",
+      "unit": 6
     },
     {
       "en": "choose",
@@ -1976,7 +2261,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "You should choose your friends very carefully."
+      "contextSentence": "You should choose your friends very carefully.",
+      "unit": 6
     },
     {
       "en": "could",
@@ -1984,7 +2270,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "None of his students could solve the problem."
+      "contextSentence": "None of his students could solve the problem.",
+      "unit": 6
     },
     {
       "en": "advice",
@@ -1992,7 +2279,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "You must pay attention to his advice."
+      "contextSentence": "You must pay attention to his advice.",
+      "unit": 6
     },
     {
       "en": "depend",
@@ -2000,7 +2288,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Don't depend too much on others."
+      "contextSentence": "Don't depend too much on others.",
+      "unit": 6
     },
     {
       "en": "depend on",
@@ -2008,7 +2297,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "You may depend on him to help you."
+      "contextSentence": "You may depend on him to help you.",
+      "unit": 6
     },
     {
       "en": "skin",
@@ -2016,7 +2306,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Skin shouldn't be exposed to sunlight for too long."
+      "contextSentence": "Skin shouldn't be exposed to sunlight for too long.",
+      "unit": 6
     },
     {
       "en": "such as",
@@ -2024,7 +2315,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The store sells foodstuffs, such as butter, cheese, and sugar."
+      "contextSentence": "The store sells foodstuffs, such as butter, cheese, and sugar.",
+      "unit": 6
     },
     {
       "en": "purple",
@@ -2032,7 +2324,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "My beautiful ballpoint pen is purple."
+      "contextSentence": "My beautiful ballpoint pen is purple.",
+      "unit": 6
     },
     {
       "en": "similar",
@@ -2040,7 +2333,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The earth is similar to an orange in shape."
+      "contextSentence": "The earth is similar to an orange in shape.",
+      "unit": 6
     },
     {
       "en": "example",
@@ -2048,7 +2342,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Twitter is a good example of absurdity."
+      "contextSentence": "Twitter is a good example of absurdity.",
+      "unit": 6
     },
     {
       "en": "for example",
@@ -2056,7 +2351,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "\"Tatoeba\" means \"for example\" in Japanese."
+      "contextSentence": "\"Tatoeba\" means \"for example\" in Japanese.",
+      "unit": 6
     },
     {
       "en": "dark",
@@ -2064,7 +2360,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Tatoeba: Join the dark side. We have chocolate cookies."
+      "contextSentence": "Tatoeba: Join the dark side. We have chocolate cookies.",
+      "unit": 6
     },
     {
       "en": "mix",
@@ -2072,7 +2369,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Mix the rice, egg and soy sauce."
+      "contextSentence": "Mix the rice, egg and soy sauce.",
+      "unit": 6
     },
     {
       "en": "stand out",
@@ -2080,7 +2378,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Her red dress made her stand out."
+      "contextSentence": "Her red dress made her stand out.",
+      "unit": 6
     },
     {
       "en": "suitable",
@@ -2088,7 +2387,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Choose a suitable satellite image as the base map."
+      "contextSentence": "Choose a suitable satellite image as the base map.",
+      "unit": 6
     },
     {
       "en": "formal",
@@ -2096,7 +2396,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "You haven't got to prepare a formal speech."
+      "contextSentence": "You haven't got to prepare a formal speech.",
+      "unit": 6
     },
     {
       "en": "suit",
@@ -2104,7 +2405,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "She made a new suit for him."
+      "contextSentence": "She made a new suit for him.",
+      "unit": 6
     },
     {
       "en": "casual",
@@ -2112,7 +2414,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I took a casual look at the magazine."
+      "contextSentence": "I took a casual look at the magazine.",
+      "unit": 6
     },
     {
       "en": "comfortable",
@@ -2120,7 +2423,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Make sure the dog has a comfortable bed."
+      "contextSentence": "Make sure the dog has a comfortable bed.",
+      "unit": 6
     },
     {
       "en": "primary",
@@ -2128,7 +2432,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Honesty is the primary reason for his success."
+      "contextSentence": "Honesty is the primary reason for his success.",
+      "unit": 6
     },
     {
       "en": "date",
@@ -2136,7 +2441,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I'm not sure of the exact date."
+      "contextSentence": "I'm not sure of the exact date.",
+      "unit": 6
     },
     {
       "en": "traditional",
@@ -2144,7 +2450,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Sumo is the traditional sport of Japan."
+      "contextSentence": "Sumo is the traditional sport of Japan.",
+      "unit": 6
     },
     {
       "en": "popular",
@@ -2152,7 +2459,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Gardening has been popular for some years."
+      "contextSentence": "Gardening has been popular for some years.",
+      "unit": 6
     },
     {
       "en": "type",
@@ -2160,7 +2468,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "This isn't the type that I like."
+      "contextSentence": "This isn't the type that I like.",
+      "unit": 6
     },
     {
       "en": "festival",
@@ -2168,7 +2477,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Spring Festival is also known as Chinese New Year."
+      "contextSentence": "Spring Festival is also known as Chinese New Year.",
+      "unit": 6
     },
     {
       "en": "wedding",
@@ -2176,7 +2486,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "We'd still never been to a Chinese person's wedding."
+      "contextSentence": "We'd still never been to a Chinese person's wedding.",
+      "unit": 6
     },
     {
       "en": "just",
@@ -2184,7 +2495,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "We just managed to catch the last train."
+      "contextSentence": "We just managed to catch the last train.",
+      "unit": 6
     },
     {
       "en": "culture",
@@ -2192,7 +2504,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I learned a lot about Greek culture."
+      "contextSentence": "I learned a lot about Greek culture.",
+      "unit": 6
     },
     {
       "en": "country",
@@ -2200,7 +2513,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Not every country belongs to the U.N."
+      "contextSentence": "Not every country belongs to the U.N.",
+      "unit": 6
     },
     {
       "en": "history",
@@ -2208,7 +2522,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He has a lot of books on history."
+      "contextSentence": "He has a lot of books on history.",
+      "unit": 6
     },
     {
       "en": "loose",
@@ -2216,7 +2531,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The original qipao was wide and loose."
+      "contextSentence": "The original qipao was wide and loose.",
+      "unit": 6
     },
     {
       "en": "belt",
@@ -2224,7 +2540,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The belt became a symbol of fear for me."
+      "contextSentence": "The belt became a symbol of fear for me.",
+      "unit": 6
     },
     {
       "en": "close-fitting",
@@ -2232,7 +2549,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "He wore a close-fitting shirt under his jacket."
+      "contextSentence": "He wore a close-fitting shirt under his jacket.",
+      "unit": 6
     },
     {
       "en": "be made of",
@@ -2240,7 +2558,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The skyscrapers of the future will be made of wood."
+      "contextSentence": "The skyscrapers of the future will be made of wood.",
+      "unit": 6
     },
     {
       "en": "silk",
@@ -2248,7 +2567,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "The child is wearing a belly-slip made of silk."
+      "contextSentence": "The child is wearing a belly-slip made of silk.",
+      "unit": 6
     },
     {
       "en": "feel",
@@ -2256,7 +2576,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I feel like I have been here before."
+      "contextSentence": "I feel like I have been here before.",
+      "unit": 6
     },
     {
       "en": "smooth",
@@ -2264,7 +2585,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "You just take the rough with the smooth."
+      "contextSentence": "You just take the rough with the smooth.",
+      "unit": 6
     },
     {
       "en": "soft",
@@ -2272,7 +2594,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "A clear conscience is an extraordinarily soft pillow."
+      "contextSentence": "A clear conscience is an extraordinarily soft pillow.",
+      "unit": 6
     },
     {
       "en": "cotton",
@@ -2280,7 +2603,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Someday I'll buy a cotton candy machine."
+      "contextSentence": "Someday I'll buy a cotton candy machine.",
+      "unit": 6
     },
     {
       "en": "agree",
@@ -2288,7 +2612,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "I agree with him on that point."
+      "contextSentence": "I agree with him on that point.",
+      "unit": 6
     },
     {
       "en": "feature",
@@ -2296,7 +2621,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "His movies often feature strong female characters."
+      "contextSentence": "His movies often feature strong female characters.",
+      "unit": 6
     },
     {
       "en": "material",
@@ -2304,7 +2630,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "She is collecting material for a book."
+      "contextSentence": "She is collecting material for a book.",
+      "unit": 6
     },
     {
       "en": "leather",
@@ -2312,7 +2639,8 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "They were made of rough brown leather."
+      "contextSentence": "They were made of rough brown leather.",
+      "unit": 6
     },
     {
       "en": "size",
@@ -2320,7 +2648,1061 @@ window.WORD_SNAP_STAGE_LISTS["初一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Your camera is only half the size of mine."
+      "contextSentence": "Your camera is only half the size of mine.",
+      "unit": 6
+    },
+    {
+      "en": "wise",
+      "zh": "明智的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "That was a wise choice.",
+      "unit": 7
+    },
+    {
+      "en": "yuan",
+      "zh": "元（中国货币单位）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "The notebook costs five yuan.",
+      "unit": 7
+    },
+    {
+      "en": "euro",
+      "zh": "欧元",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I found a euro in my bag.",
+      "unit": 7
+    },
+    {
+      "en": "pound",
+      "zh": "英镑",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Each card costs a pound.",
+      "unit": 7
+    },
+    {
+      "en": "yen",
+      "zh": "日元",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "This pencil costs a hundred yen.",
+      "unit": 7
+    },
+    {
+      "en": "rouble",
+      "zh": "卢布",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "A rouble is a unit of Russian money.",
+      "unit": 7
+    },
+    {
+      "en": "dollar",
+      "zh": "元（美国、加拿大等国的货币单位）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I paid a dollar for it.",
+      "unit": 7
+    },
+    {
+      "en": "key",
+      "zh": "钥匙",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Where is my door key?",
+      "unit": 7
+    },
+    {
+      "en": "ring",
+      "zh": "环状物，圈形的东西",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We stood in a ring.",
+      "unit": 7
+    },
+    {
+      "en": "baseball",
+      "zh": "棒球运动；棒球",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We play baseball on Fridays.",
+      "unit": 7
+    },
+    {
+      "en": "Russian",
+      "zh": "俄罗斯的，俄罗斯人的，俄语的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "These Russian dolls are beautiful.",
+      "unit": 7
+    },
+    {
+      "en": "set",
+      "zh": "一套，一副，一组",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "This chess set is mine.",
+      "unit": 7
+    },
+    {
+      "en": "a set of",
+      "zh": "一套，一副，一组",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "She bought a set of pencils.",
+      "unit": 7
+    },
+    {
+      "en": "inside",
+      "zh": "在（向）……里面；在里面",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "It is warm inside the house.",
+      "unit": 7
+    },
+    {
+      "en": "another",
+      "zh": "另一，又一",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "May I have another apple?",
+      "unit": 7
+    },
+    {
+      "en": "colourful",
+      "zh": "五彩缤纷的；丰富多彩的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "The garden is full of colourful flowers.",
+      "unit": 7
+    },
+    {
+      "en": "surprise",
+      "zh": "令人惊奇的事情或消息",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Her visit was a lovely surprise.",
+      "unit": 7
+    },
+    {
+      "en": "player",
+      "zh": "运动员",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "My sister is a tennis player.",
+      "unit": 7
+    },
+    {
+      "en": "protect",
+      "zh": "保护，防护",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Gloves protect your hands.",
+      "unit": 7
+    },
+    {
+      "en": "mall",
+      "zh": "购物商场",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Meet me at the mall.",
+      "unit": 7
+    },
+    {
+      "en": "across",
+      "zh": "在……对面；从一边到另一边；遍及",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We walked across the bridge.",
+      "unit": 7
+    },
+    {
+      "en": "cost",
+      "zh": "需付费，价钱为",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "How much does it cost?",
+      "unit": 7
+    },
+    {
+      "en": "manage",
+      "zh": "明智地使用；管理",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I can manage my own money.",
+      "unit": 7
+    },
+    {
+      "en": "budget",
+      "zh": "预算",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "What is our budget for the trip?",
+      "unit": 7
+    },
+    {
+      "en": "cover",
+      "zh": "足以支付，够付",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Ten pounds will cover lunch.",
+      "unit": 7
+    },
+    {
+      "en": "education",
+      "zh": "教育",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Every child needs an education.",
+      "unit": 7
+    },
+    {
+      "en": "pay",
+      "zh": "付款",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Can I pay by card?",
+      "unit": 7
+    },
+    {
+      "en": "pay for",
+      "zh": "支付",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Let me pay for lunch.",
+      "unit": 7
+    },
+    {
+      "en": "flat",
+      "zh": "公寓",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We live in a small flat.",
+      "unit": 7
+    },
+    {
+      "en": "daily",
+      "zh": "每日的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Reading is part of my daily routine.",
+      "unit": 7
+    },
+    {
+      "en": "per cent",
+      "zh": "百分之……",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I save ten per cent of my money.",
+      "unit": 7
+    },
+    {
+      "en": "expensive",
+      "zh": "昂贵的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "That coat is too expensive.",
+      "unit": 7
+    },
+    {
+      "en": "save",
+      "zh": "储蓄；节省",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I save a little every week.",
+      "unit": 7
+    },
+    {
+      "en": "bank",
+      "zh": "银行",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "The bank closes at five.",
+      "unit": 7
+    },
+    {
+      "en": "account",
+      "zh": "账户",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I opened a bank account.",
+      "unit": 7
+    },
+    {
+      "en": "rainy",
+      "zh": "阴雨的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Keep some money for a rainy day.",
+      "unit": 7
+    },
+    {
+      "en": "matter",
+      "zh": "要紧，有重大影响",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Your feelings matter to me.",
+      "unit": 7
+    },
+    {
+      "en": "pocket",
+      "zh": "口袋",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "My key is in my pocket.",
+      "unit": 7
+    },
+    {
+      "en": "pocket money",
+      "zh": "零花钱",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I save my pocket money.",
+      "unit": 7
+    },
+    {
+      "en": "notebook",
+      "zh": "笔记本",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I keep a notebook in my bag.",
+      "unit": 7
+    },
+    {
+      "en": "strawberry",
+      "zh": "草莓",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "She put a strawberry on top.",
+      "unit": 7
+    },
+    {
+      "en": "bookshop",
+      "zh": "书店",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "The bookshop sells comics too.",
+      "unit": 7
+    },
+    {
+      "en": "eraser",
+      "zh": "橡皮",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Can I borrow your eraser?",
+      "unit": 7
+    },
+    {
+      "en": "as",
+      "zh": "作为；因为；正如；像……一样",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "She works as a teacher.",
+      "unit": 7
+    },
+    {
+      "en": "present",
+      "zh": "礼物",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I made Dad a present.",
+      "unit": 7
+    },
+    {
+      "en": "away",
+      "zh": "离开，在某距离处；去别处",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Our school is a mile away.",
+      "unit": 7
+    },
+    {
+      "en": "shell",
+      "zh": "壳；骨架",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I found a shell on the beach.",
+      "unit": 7
+    },
+    {
+      "en": "deal",
+      "zh": "交易",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "That sounds like a good deal.",
+      "unit": 7
+    },
+    {
+      "en": "coin",
+      "zh": "硬币",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "He picked up a coin.",
+      "unit": 7
+    },
+    {
+      "en": "online",
+      "zh": "在线上，在网上；网上的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We bought the tickets online.",
+      "unit": 7
+    },
+    {
+      "en": "lucky",
+      "zh": "带来好运的；幸运的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Today is my lucky day.",
+      "unit": 7
+    },
+    {
+      "en": "lucky money",
+      "zh": "压岁钱",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I saved my lucky money.",
+      "unit": 7
+    },
+    {
+      "en": "grandparent",
+      "zh": "祖父，祖母，外祖父，外祖母",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Each grandparent told a story.",
+      "unit": 7
+    },
+    {
+      "en": "relative",
+      "zh": "亲戚",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "My aunt is a close relative.",
+      "unit": 7
+    },
+    {
+      "en": "send",
+      "zh": "发送",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Please send me a photo.",
+      "unit": 7
+    },
+    {
+      "en": "red packet",
+      "zh": "红包",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Grandma gave me a red packet.",
+      "unit": 7
+    },
+    {
+      "en": "survey",
+      "zh": "民意调查；概述",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We did a survey at school.",
+      "unit": 7
+    },
+    {
+      "en": "in need",
+      "zh": "在贫困中，在困难中",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We help families in need.",
+      "unit": 7
+    },
+    {
+      "en": "beginning",
+      "zh": "开头，开端",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I missed the beginning of the story.",
+      "unit": 7
+    },
+    {
+      "en": "habit",
+      "zh": "习惯",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Saving money is a good habit.",
+      "unit": 7
+    },
+    {
+      "en": "celebrate",
+      "zh": "庆祝；颂扬",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "How do you celebrate your birthday?",
+      "unit": 8
+    },
+    {
+      "en": "Christmas",
+      "zh": "圣诞节",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We visit Grandma at Christmas.",
+      "unit": 8
+    },
+    {
+      "en": "remember",
+      "zh": "纪念；记住",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We remember the poet on this day.",
+      "unit": 8
+    },
+    {
+      "en": "poet",
+      "zh": "诗人",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Li Bai was a famous poet.",
+      "unit": 8
+    },
+    {
+      "en": "dragon",
+      "zh": "龙",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "He drew a golden dragon.",
+      "unit": 8
+    },
+    {
+      "en": "dragon boat",
+      "zh": "龙舟",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We watched a dragon boat race.",
+      "unit": 8
+    },
+    {
+      "en": "race",
+      "zh": "速度竞赛，赛跑",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Who won the race?",
+      "unit": 8
+    },
+    {
+      "en": "dumpling",
+      "zh": "汤团，饺子",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Would you like another dumpling?",
+      "unit": 8
+    },
+    {
+      "en": "rice dumpling",
+      "zh": "粽子",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Can you wrap a rice dumpling?",
+      "unit": 8
+    },
+    {
+      "en": "Scottish",
+      "zh": "苏格兰的，苏格兰人的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We learnt a Scottish dance.",
+      "unit": 8
+    },
+    {
+      "en": "haggis",
+      "zh": "哈吉斯（一种苏格兰美食）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Haggis is a traditional Scottish dish.",
+      "unit": 8
+    },
+    {
+      "en": "dish",
+      "zh": "一道菜，菜肴",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "This is my favourite dish.",
+      "unit": 8
+    },
+    {
+      "en": "poem",
+      "zh": "诗，韵文",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "She read a short poem.",
+      "unit": 8
+    },
+    {
+      "en": "lady",
+      "zh": "女士；淑女",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "The lady smiled at us.",
+      "unit": 8
+    },
+    {
+      "en": "gentleman",
+      "zh": "先生；绅士",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "That gentleman is my grandfather.",
+      "unit": 8
+    },
+    {
+      "en": "spread",
+      "zh": "使分散；传播，散布，蔓延",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "The news spread very quickly.",
+      "unit": 8
+    },
+    {
+      "en": "doorstep",
+      "zh": "门阶",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "There was a box on our doorstep.",
+      "unit": 8
+    },
+    {
+      "en": "hang",
+      "zh": "悬挂",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We hang lanterns outside.",
+      "unit": 8
+    },
+    {
+      "en": "onion",
+      "zh": "洋葱",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Please cut the onion in half.",
+      "unit": 8
+    },
+    {
+      "en": "Greek",
+      "zh": "希腊的，希腊人的，希腊语的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We tried some Greek food.",
+      "unit": 8
+    },
+    {
+      "en": "tradition",
+      "zh": "传统",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Baking together is a family tradition.",
+      "unit": 8
+    },
+    {
+      "en": "symbol",
+      "zh": "象征；符号",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Red is a symbol of good luck.",
+      "unit": 8
+    },
+    {
+      "en": "midnight",
+      "zh": "午夜",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We stayed up until midnight.",
+      "unit": 8
+    },
+    {
+      "en": "strike",
+      "zh": "敲，鸣，报时；撞击",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Listen to the clock strike twelve.",
+      "unit": 8
+    },
+    {
+      "en": "into",
+      "zh": "进入，到……里面",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "They went into the garden.",
+      "unit": 8
+    },
+    {
+      "en": "in the hope of",
+      "zh": "希望",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We left early in the hope of finding seats.",
+      "unit": 8
+    },
+    {
+      "en": "ahead",
+      "zh": "在前面，向前",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Look straight ahead of you.",
+      "unit": 8
+    },
+    {
+      "en": "carry",
+      "zh": "拿，提，搬；携带",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Can you carry this box?",
+      "unit": 8
+    },
+    {
+      "en": "suitcase",
+      "zh": "手提箱，行李箱",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "My suitcase is full.",
+      "unit": 8
+    },
+    {
+      "en": "block",
+      "zh": "街区",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We walked around the block.",
+      "unit": 8
+    },
+    {
+      "en": "traveller",
+      "zh": "旅行者，游客",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "The traveller asked for directions.",
+      "unit": 8
+    },
+    {
+      "en": "wherever",
+      "zh": "在任何地方",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Take your camera wherever you go.",
+      "unit": 8
+    },
+    {
+      "en": "violin",
+      "zh": "小提琴",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I can play the violin.",
+      "unit": 8
+    },
+    {
+      "en": "lively",
+      "zh": "轻快的；生气勃勃的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We danced to lively music.",
+      "unit": 8
+    },
+    {
+      "en": "spring roll",
+      "zh": "春卷",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Would you like a spring roll?",
+      "unit": 8
+    },
+    {
+      "en": "moment",
+      "zh": "某个时刻；瞬间，片刻",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Please wait a moment.",
+      "unit": 8
+    },
+    {
+      "en": "at the moment",
+      "zh": "现在，当时",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "She is busy at the moment.",
+      "unit": 8
+    },
+    {
+      "en": "tonight",
+      "zh": "在今晚",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "Are you coming tonight?",
+      "unit": 8
+    },
+    {
+      "en": "lantern",
+      "zh": "灯笼",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We made a paper lantern.",
+      "unit": 8
+    },
+    {
+      "en": "mountain",
+      "zh": "高山，山岳",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "There is snow on the mountain.",
+      "unit": 8
+    },
+    {
+      "en": "climb",
+      "zh": "攀登，爬",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We plan to climb that hill.",
+      "unit": 8
+    },
+    {
+      "en": "natural",
+      "zh": "自然的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "The lake has great natural beauty.",
+      "unit": 8
+    },
+    {
+      "en": "beauty",
+      "zh": "美；美人",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We enjoyed the beauty of the lake.",
+      "unit": 8
+    },
+    {
+      "en": "respect",
+      "zh": "尊敬",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We show respect for our elders.",
+      "unit": 8
+    },
+    {
+      "en": "elder",
+      "zh": "长者，长辈；年纪较长的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "My elder brother is here.",
+      "unit": 8
+    },
+    {
+      "en": "double",
+      "zh": "双的；两倍的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We booked a double room.",
+      "unit": 8
+    },
+    {
+      "en": "forever",
+      "zh": "永远",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We will be friends forever.",
+      "unit": 8
+    },
+    {
+      "en": "decorate",
+      "zh": "装饰",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We decorate our home with flowers.",
+      "unit": 8
+    },
+    {
+      "en": "put up",
+      "zh": "张贴，挂起",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We put up red lanterns.",
+      "unit": 8
+    },
+    {
+      "en": "Spring Festival couplets",
+      "zh": "春联",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We write Spring Festival couplets together.",
+      "unit": 8
+    },
+    {
+      "en": "beforehand",
+      "zh": "事先，预先",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We bought the tickets beforehand.",
+      "unit": 8
+    },
+    {
+      "en": "prepare",
+      "zh": "预备饭菜；把……预备好",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "I help prepare dinner.",
+      "unit": 8
+    },
+    {
+      "en": "meaning",
+      "zh": "意义，意思",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "What is the meaning of this word?",
+      "unit": 8
+    },
+    {
+      "en": "during",
+      "zh": "在……期间",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We met during the holidays.",
+      "unit": 8
+    },
+    {
+      "en": "last",
+      "zh": "持续",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "How long will the show last?",
+      "unit": 8
+    },
+    {
+      "en": "till",
+      "zh": "直到……为止",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "We played till it got dark.",
+      "unit": 8
+    },
+    {
+      "en": "heart",
+      "zh": "内心；心脏",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "contextSentence": "You have a kind heart.",
+      "unit": 8
     }
   ]
 };

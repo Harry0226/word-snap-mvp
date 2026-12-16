@@ -1,0 +1,106 @@
+/* App shell and offline management */
+.app-logo, .launch-screen img { border-radius: 22%; }
+.launch-screen { display: none; }
+@media (display-mode: standalone) {
+  .launch-screen {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    background: var(--paper);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    pointer-events: none;
+    animation: launch-out .25s .55s forwards;
+  }
+  .launch-screen strong { margin: 20px 0 2px; font-size: 26px; }
+  .launch-screen span { color: var(--green); font-size: 12px; font-weight: 700; }
+  @keyframes launch-out { to { opacity: 0; visibility: hidden; } }
+}
+@media (prefers-reduced-motion: reduce) { .launch-screen { display: none; } }
+.offline-rail {
+  display: grid;
+  gap: 12px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.offline-strip, .offline-head { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.offline-strip > span, #connectionState { font-size: 12px; color: var(--muted); }
+#offlineBadge[data-state=ready], #offlineBadge[data-state=busy] { color: var(--green); font-weight: 600; }
+#offlineBadge[data-state=error], .offline-part p[data-error=true] { color: var(--red); }
+.offline-actions { display: flex; gap: 8px; }
+.offline-actions button, #offlineDownload, .update-strip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+}
+.offline-actions button { padding: 7px 4px; flex: 1; }
+.offline-actions img, .update-strip img, #offlineDownload img { width: 17px; height: 17px; }
+.offline-actions img, .update-strip img { opacity: .68; }
+.offline-rail button { font-size: 12px; gap: 5px; }
+#offlineEntry { background: #ebf5f0; border-color: #dcece3; color: #146444; }
+#offlineEntry:hover { background: #dcece3; }
+#offlineEntry img { filter: invert(31%) sepia(22%) saturate(1387%) hue-rotate(105deg); opacity: 1; }
+#offlineDialog {
+  border: 0;
+  width: min(448px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  padding: 0 24px;
+  color: var(--ink);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  overscroll-behavior: contain;
+}
+body:has(#offlineDialog[open]) { overflow: hidden; }
+#offlineDialog::backdrop { background: #16292166; }
+.offline-head { padding: 22px 0; }
+.offline-head div { margin-right: auto; }
+#offlineClose { border: none; padding: 10px; }
+#offlineClose img { width: 20px; height: 20px; opacity: .65; }
+.offline-part { border-top: 1px solid var(--line); padding: 20px 0; }
+.offline-part strong { font-size: 15px; }
+.offline-part p { margin: 7px 0 0; color: #54665c; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.offline-part p:empty { display: none; }
+.offline-part .offline-actions { margin-top: 14px; }
+.offline-strip button { min-height: 36px; padding: 6px 12px; font-size: 13px; flex: none; }
+.offline-strip button img { width: 15px; height: 15px; }
+.offline-rail progress, .offline-part progress {
+  width: 100%;
+  height: 7px;
+  display: block;
+  appearance: none;
+  border: 0;
+  background: var(--soft);
+  border-radius: 4px;
+  overflow: hidden;
+  accent-color: var(--green);
+}
+.offline-part progress { margin: 15px 0 9px; }
+progress::-webkit-progress-bar { background: var(--soft); }
+progress::-webkit-progress-value { background: var(--green); transition: width .2s ease; }
+#offlineDownload { width: 100%; margin-top: 14px; font-size: 14px; transition: none; }
+#offlineDownload img { filter: invert(1); }
+#offlineDownload[data-ready=true] { color: var(--green); background: #e8f4ed; opacity: 1; }
+#offlineDownload[data-ready=true] img { filter: invert(31%) sepia(22%) saturate(1387%) hue-rotate(105deg); }
+.update-strip { margin-top: 10px; }
+.update-strip button { color: var(--green); border: 0; padding-inline: 4px; }
+@media (max-width: 860px) {
+  .app-header .app-logo { width: 42px; height: 42px; }
+  .offline-rail { padding: 18px 0; }
+  .offline-rail button { font-size: 13px; gap: 8px; }
+}
+@media (max-width: 540px) {
+  #offlineDialog { padding-inline: 18px; }
+  .offline-part, .offline-head { padding: 17px 0; }
+  .offline-strip { gap: 6px; }
+  .offline-part .offline-actions button { font-size: 12px; }
+  .mobile-nav { background: #fff; }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .offline-rail .offline-actions button { font-size: 12px; gap: 4px; }
+  .offline-rail .offline-actions img { width: 14px; height: 14px; }
+}

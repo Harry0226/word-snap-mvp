@@ -69,6 +69,18 @@
     const ids = [...new Set(poolIds)].filter(Boolean);
     const state = reconcileRotationState(savedState, ids, random);
 
+    // 正序按原表继续未答的部分，尾批不跨轮补题。
+    if (options.ordered) {
+      const pending = new Set([...state.active, ...state.remaining, ...state.deferred]);
+      if (!pending.size && ids.length) state.cycle += 1;
+      const ordered = pending.size ? ids.filter((id) => pending.has(id)) : ids;
+      const size = sizeValue === "all" ? ordered.length : Math.max(1, Number(sizeValue) || 1);
+      state.active = ordered.slice(0, size);
+      state.remaining = ordered.slice(size);
+      state.deferred = [];
+      return { state, batch: [...state.active] };
+    }
+
     // 将上一轮的 active 单词移到 deferred 队列
     if (state.active.length) {
       const deferredSet = new Set(state.deferred);

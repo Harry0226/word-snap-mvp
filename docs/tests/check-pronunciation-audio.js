@@ -82,15 +82,19 @@ for (const [stageName, entry] of Object.entries(manifest.stages)) {
     names.set(filename, term);
   }
 }
-assert.strictEqual(rows, 7532);
+assert.strictEqual(rows, 7832);
 assert.deepStrictEqual([...missing], [], `missing built-in audio: ${[...missing].slice(0, 10).join(", ")}`);
 assert.strictEqual(config.termCount, names.size, "audio config should report every unique built-in term");
 assert.ok(fs.statSync("audio/unlock.mp3").size > 500, "audio unlock file should be a real MP3");
 const audioRoot = config.baseUrl.replace(/^\.\//, "").replace(/\/$/, "");
+const reviewFiles = manifest.reviewOnlyAudio.map((term) => audio.audioFileNameForTerm(term));
+for (const filename of reviewFiles) {
+  assert.ok(fs.statSync(path.join(audioRoot, filename)).size > 900, "legacy review audio should remain playable");
+}
 assert.strictEqual(
   fs.readdirSync(audioRoot).filter((filename) => filename.endsWith(".mp3")).length,
-  names.size,
-  "the audio folder should contain only active built-in terms"
+  new Set([...names.keys(), ...reviewFiles]).size,
+  "the audio folder should contain only active and legacy review terms"
 );
 
 const buildScript = fs.readFileSync(path.join("..", "tools", "build_pronunciation_audio.py"), "utf8");

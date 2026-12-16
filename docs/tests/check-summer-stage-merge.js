@@ -35,21 +35,18 @@ const plans = {
   "初一课本单元词汇": ["初一课内词汇"],
   "初二课本单元词汇": ["初二课内词汇"],
   "初三课本单元词汇": ["初三课内词汇"],
-  "高一课本单元词汇": ["高一课内词汇"],
-  "高二课本单元词汇": ["高二课内词汇"]
+  "高一课本单元词汇": ["高一课内词汇"]
 };
 const legacyStageNames = {
   "初一课本单元词汇": "初一暑期必背词汇",
   "初二课本单元词汇": "初二暑期必背词汇",
   "初三课本单元词汇": "初三暑期必背词汇",
-  "高一课本单元词汇": "高一暑期必背词汇",
-  "高二课本单元词汇": "高二暑期必背词汇"
+  "高一课本单元词汇": "高一暑期必背词汇"
 };
 const canonicalStages = [...Object.keys(plans).slice(0, 3), "初中688高频词", "初中1600", ...Object.keys(plans).slice(3)];
 const appStagesExpected = [
-  ...canonicalStages.slice(0, 6),
+  ...canonicalStages,
   "高一课改词库",
-  ...canonicalStages.slice(6),
   "高中3500刷词专栏"
 ];
 
@@ -89,6 +86,7 @@ assert.strictEqual(manifest.stages["初中1600"].count, 1601, "the junior 1600 s
 assert.strictEqual(manifest.stages["高一课改词库"].count, 298, "the standalone grade 10 curriculum-reform stage should remain unchanged");
 assert.strictEqual(manifest.stages["高中3500刷词专栏"].count, 3515, "the high-school 3500 stage should remain unchanged");
 assert(!manifest.stages["高三暑假必背词汇"], "the grade 12 summer stage should be removed");
+assert(!manifest.stages["高二课本单元词汇"] && !index.includes("高二课本单元词汇"), "paused textbook must not be offered");
 for (const stage of Object.keys(plans)) {
   assert.strictEqual(plans[stage].length, 1, `${stage} should contain only its original in-class source`);
   assert.match(plans[stage][0], /课内词汇$/, `${stage} should not include exam or supplemental vocabulary`);

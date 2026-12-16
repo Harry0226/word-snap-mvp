@@ -1,0 +1,37 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const { execFileSync } = require("node:child_process");
+
+execFileSync(process.execPath, ["../tools/build_offline.js", "--check"], { stdio: "inherit" });
+const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest"));
+assert.equal(manifest.display, "standalone");
+for (const field of ["start_url", "scope", "id"]) assert.equal(manifest[field], "./");
+for (const icon of manifest.icons) {
+  const bytes = fs.readFileSync(icon.src);
+  assert.equal(bytes.toString("ascii", 1, 4), "PNG");
+  assert.equal(bytes.readUInt32BE(16) + "x" + bytes.readUInt32BE(20), icon.sizes);
+}
+const ctx = { self: {}, window: {} };
+vm.runInNewContext(fs.readFileSync("offline-build.js", "utf8"), ctx);
+vm.runInNewContext(fs.readFileSync("word-data/builtin-manifest.js", "utf8"), ctx);
+const { shell, packs, clips } = ctx.self.OFFLINE_BUILD;
+for (const { src } of Object.values(ctx.window.WORD_SNAP_BUILTIN_MANIFEST.stages)) assert(shell[src.slice(2)]);
+for (const file of ["index.html", "app.js", "backup.js", "offline.js", "word-data/wordbook.js",
+  "audio/unlock.mp3", "assets/teacher-approval.png", "manifest.webmanifest"]) assert(shell[file], file);
+assert(!Object.keys(shell).some(file => /^(tests|functions|tools|api)\//.test(file)));
+const files = new Set();
+for (const id of Object.keys(packs)) {
+  const bytes = fs.readFileSync("offline-audio/" + id + ".bin");
+  let offset = 4 + bytes.readUInt32BE(0);
+  for (const [name, size] of Object.entries(JSON.parse(bytes.subarray(4, offset)))) {
+    assert(name.startsWith(id) && !files.has(name));
+    assert(fs.readFileSync("audio/en-gb-v1/" + name).equals(bytes.subarray(offset, offset + size)), name);
+    files.add(name);
+    offset += size;
+  }
+  assert.equal(offset, bytes.length);
+}
+assert.equal(files.size, clips);
+assert.deepEqual(files, new Set(fs.readdirSync("audio/en-gb-v1").filter(file => file.endsWith(".mp3"))));
+console.log("Offline shell, install icons and all packed MP3 bytes verified");

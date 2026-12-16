@@ -4,36 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="秒懂词">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/app-180.png">
+  <link rel="icon" type="image/png" href="./assets/app-192.png">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#fbfbfc">
-  <meta name="description" content="代老师带你秒懂词">
-  <title>代老师带你秒懂词</title>
-  <link rel="stylesheet" href="./styles.css?v=20261125-clean-v1">
+  <meta name="theme-color" content="#fafbfa">
+  <meta name="description" content="代老师带你秒懂词 - 中小学英语词汇分层刷词训练">
+  <title>代老师带你秒懂词 - 分层刷词训练</title>
+  <link rel="stylesheet" href="./styles.css?v=20261216-release1">
+  <link rel="stylesheet" href="./offline.css?v=20261216-release1">
   <link rel="preload" href="./audio/unlock.mp3" as="audio" type="audio/mpeg">
-  <script defer src="./word-data/builtin-manifest.js?v=20261022-junior-1600-v1"></script>
-  <script defer src="./pronunciation-audio-config.js?v=20261022-junior-1600-v1"></script>
+  <script defer src="./word-data/builtin-manifest.js?v=20261216-g10-books-v1"></script>
+  <script defer src="./pronunciation-audio-config.js?v=20261216-g10-books-v1"></script>
   <script defer src="./pronunciation-audio.js?v=20260731-clean-british-audio-v2"></script>
   <script defer src="./asset-loader.js?v=20260715-session-choice-fix"></script>
-  <script defer src="./rotation-queue.js?v=20260715-session-choice-fix"></script>
+  <script defer src="./rotation-queue.js?v=20261216-final-review-v1"></script>
   <script defer src="./choice-distractors.js?v=20260724-summer-merge"></script>
   <script defer src="./daily-streaks.js?v=20261022-daily100-v1"></script>
   <script defer src="./vendor/ts-fsrs.umd.js?v=5.4.1"></script>
-  <script defer src="./daily-learning.js?v=20261022-daily100"></script>
+  <script defer src="./daily-learning.js?v=20261216-final-review-v1"></script>
   <script defer src="./word-data/wordbook.js?v=20261022-v1"></script>
   <script defer src="./word-data/listening-bank.js?v=20261022-v1"></script>
   <script defer src="./utils.js?v=20261125-clean-v1"></script>
-  <script defer src="./storage.js?v=20261125-clean-v1"></script>
-  <script defer src="./decks.js?v=20261125-clean-v1"></script>
-  <script defer src="./battle.js?v=20261125-clean-v1"></script>
-  <script defer src="./quiz.js?v=20261125-clean-v1"></script>
-  <script defer src="./learning-flow.js?v=20261125-clean-v1"></script>
-  <script defer src="./app.js?v=20261125-clean-v1"></script>
+  <script defer src="./storage.js?v=20261216-release1"></script>
+  <script defer src="./decks.js?v=20261216-release1"></script>
+  <script defer src="./battle.js?v=20261216-release1"></script>
+  <script defer src="./quiz.js?v=20261216-release1"></script>
+  <script defer src="./learning-flow.js?v=20261216-release1"></script>
+  <script defer src="./quiz-availability.js?v=20261216-pwa1"></script>
+  <script defer src="./app.js?v=20261216-release1"></script>
+  <script defer src="./backup.js?v=20261216-pwa1"></script>
+  <script defer src="./offline.js?v=20261216-pwa1"></script>
 </head>
 <body data-active-view="train">
+  <div class="launch-screen" aria-hidden="true">
+    <img src="./assets/app-192.png" alt="" width="90" height="90">
+    <strong>秒懂词</strong>
+  </div>
   <main class="app-shell">
     <header class="app-header">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true"><img src="./assets/icons/book-open.svg" width="18" height="18" alt=""></span>
+        <img class="app-logo" src="./assets/app-192.png" width="34" height="34" alt="">
         <h1>代老师带你秒懂词</h1>
       </div>
       <nav class="tabs" aria-label="主导航">
@@ -65,6 +78,17 @@
           </div>
         </section>
 
+        <section class="offline-rail" aria-label="离线学习">
+          <div class="offline-strip">
+            <strong>离线学习</strong>
+            <span id="offlineBadge" role="status">正在检查</span>
+          </div>
+          <progress id="railProgress" hidden aria-label="离线下载进度"></progress>
+          <div class="offline-actions">
+            <button id="installEntry" type="button" aria-haspopup="dialog" class="secondary"><img src="./assets/icons/smartphone.svg" alt=""><span>安装到手机</span></button>
+            <button id="offlineEntry" type="button" aria-haspopup="dialog" class="secondary"><img src="./assets/icons/cloud-download.svg" alt=""><span>下载离线包</span></button>
+          </div>
+        </section>
         <details class="notice-board">
           <summary>打卡规则</summary>
           <div class="notice-lines">
@@ -98,14 +122,13 @@
           <div class="controls-panel primary-controls">
             <label>阶段
               <select id="stageSelect">
-                <option value="初一课本单元词汇">初一课本单元词汇</option>
-                <option value="初二课本单元词汇">初二课本单元词汇</option>
-                <option value="初三课本单元词汇" selected>初三课本单元词汇</option>
+                <option value="初一课本单元词汇">初一期末课内复习词汇</option>
+                <option value="初二课本单元词汇">初二期末课内复习词汇</option>
+                <option value="初三课本单元词汇" selected>初三期末课内复习词汇</option>
                 <option value="初中688高频词">初中688高频词</option>
                 <option value="初中1600">初中1600</option>
                 <option value="高一课本单元词汇">高一课本单元词汇</option>
                 <option value="高一课改词库">高一课改词库</option>
-                <option value="高二课本单元词汇">高二课本单元词汇</option>
                 <option value="高中3500刷词专栏">高中3500刷词专栏</option>
               </select>
             </label>
@@ -117,6 +140,18 @@
                 <option value="auto">智能双选</option>
               </select>
             </label>
+            <div id="studyOptions" class="study-options" hidden>
+              <label id="sectionField" hidden><span id="sectionCaption">复习单元</span>
+                <select id="sectionSelect"></select>
+              </label>
+              <div id="orderField" class="order-field" hidden>
+                <span>刷词顺序</span>
+                <div class="segmented" role="group" aria-label="刷词顺序">
+                  <button class="secondary active" type="button" data-order="random" aria-pressed="true">乱序</button>
+                  <button class="secondary" type="button" data-order="ordered" aria-pressed="false">正序</button>
+                </div>
+              </div>
+            </div>
             <button id="startBtn" type="button">自由训练</button>
           </div>
 
@@ -173,7 +208,8 @@
             <p id="feedback" hidden></p>
             <div id="wordbookExplanation" class="wordbook-explanation" hidden></div>
             <button id="trainContinueBtn" type="button" hidden>继续刷词</button>
-            <button id="skipBtn" type="button" disabled hidden>不会</button>
+            <button id="unknownBtn" type="button" class="secondary" disabled hidden>不会，记错词</button>
+            <button id="skipBtn" type="button" disabled hidden>跳过</button>
           </div>
         </div>
 
@@ -186,14 +222,13 @@
         <div class="battle-controls">
           <label>年级
             <select id="battleStage">
-              <option value="初一课本单元词汇">初一课本单元词汇</option>
-              <option value="初二课本单元词汇">初二课本单元词汇</option>
-              <option value="初三课本单元词汇" selected>初三课本单元词汇</option>
+              <option value="初一课本单元词汇">初一期末课内复习词汇</option>
+              <option value="初二课本单元词汇">初二期末课内复习词汇</option>
+              <option value="初三课本单元词汇" selected>初三期末课内复习词汇</option>
               <option value="初中688高频词">初中688高频词</option>
               <option value="初中1600">初中1600</option>
               <option value="高一课本单元词汇">高一课本单元词汇</option>
               <option value="高一课改词库">高一课改词库</option>
-              <option value="高二课本单元词汇">高二课本单元词汇</option>
               <option value="高中3500刷词专栏">高中3500刷词专栏</option>
             </select>
           </label>
@@ -264,14 +299,13 @@
             <div class="upload-grid">
               <label>保存到阶段
                 <select id="uploadStage">
-                  <option value="初一课本单元词汇">初一课本单元词汇</option>
-                  <option value="初二课本单元词汇">初二课本单元词汇</option>
-                  <option value="初三课本单元词汇" selected>初三课本单元词汇</option>
+                  <option value="初一课本单元词汇">初一期末课内复习词汇</option>
+                  <option value="初二课本单元词汇">初二期末课内复习词汇</option>
+                  <option value="初三课本单元词汇" selected>初三期末课内复习词汇</option>
                   <option value="初中688高频词">初中688高频词</option>
                   <option value="初中1600">初中1600</option>
                   <option value="高一课本单元词汇">高一课本单元词汇</option>
                   <option value="高一课改词库">高一课改词库</option>
-                  <option value="高二课本单元词汇">高二课本单元词汇</option>
                   <option value="高中3500刷词专栏">高中3500刷词专栏</option>
                 </select>
               </label>
@@ -313,16 +347,32 @@
     <section id="view-wrong" class="view">
       <div class="surface weak-panel">
         <div class="weak-toolbar">
-          <div class="segmented weak-filter" aria-label="错词慢词筛选">
-            <button class="secondary active" type="button" data-weak-filter="wrong">错词</button>
-            <button class="secondary" type="button" data-weak-filter="slow">慢词</button>
-          </div>
+          <strong id="weakSummary" aria-live="polite"></strong>
           <div class="button-row">
-            <button id="trainWeakBtn" type="button">练这些词</button>
+            <button id="trainWeakBtn" type="button">练习筛选结果</button>
             <button id="resetRecordsBtn" type="button" class="secondary danger">清空记录</button>
           </div>
         </div>
+        <div class="segmented weak-filter" role="group" aria-label="错词慢词筛选">
+          <button class="secondary active" type="button" data-weak-filter="today">今日错词</button>
+          <button class="secondary" type="button" data-weak-filter="wrong">累计错词</button>
+          <button class="secondary" type="button" data-weak-filter="slow">慢词</button>
+        </div>
+        <div class="weak-tools">
+          <input type="search" id="weakSearch" aria-label="搜索单词或中文" placeholder="搜索英文或中文释义">
+          <select id="weakStage" aria-label="筛选学习阶段"><option value="">全部阶段</option></select>
+          <select id="weakSort" aria-label="排序方式">
+            <option value="recent">最近优先</option>
+            <option value="count">次数最多</option>
+            <option value="alphabet">字母顺序</option>
+          </select>
+        </div>
         <div id="weakList" class="word-list"></div>
+        <div class="weak-pages" id="weakPages" hidden>
+          <button class="secondary" type="button" id="weakPrev">上一页</button>
+          <span id="weakPage"></span>
+          <button class="secondary" type="button" id="weakNext">下一页</button>
+        </div>
       </div>
     </section>
 
@@ -347,12 +397,11 @@
         <div class="quiz-controls-row">
           <label>年级
             <select id="quizStage">
-              <option value="初一课本单元词汇">初一课本单元词汇</option>
-              <option value="初二课本单元词汇">初二课本单元词汇</option>
-              <option value="初三课本单元词汇" selected>初三课本单元词汇</option>
+              <option value="初一课本单元词汇">初一期末课内复习词汇</option>
+              <option value="初二课本单元词汇">初二期末课内复习词汇</option>
+              <option value="初三课本单元词汇" selected>初三期末课内复习词汇</option>
               <option value="高一课本单元词汇">高一课本单元词汇</option>
               <option value="高一课改词库">高一课改词库</option>
-              <option value="高二课本单元词汇">高二课本单元词汇</option>
               <option value="高中3500刷词专栏">高中3500刷词专栏</option>
             </select>
           </label>
@@ -410,6 +459,44 @@
     <button type="button" data-mobile-view="decks">单词书</button>
     <button type="button" data-mobile-view="quiz">刷题</button>
   </div>
+
+  <dialog id="offlineDialog" aria-labelledby="offlineTitle">
+    <header class="offline-head">
+      <img class="app-logo" src="./assets/app-192.png" width="48" height="48" alt="">
+      <div><h2 id="offlineTitle">离线学习</h2><span id="connectionState"></span></div>
+      <button type="button" class="secondary" id="offlineClose" aria-label="关闭" title="关闭" autofocus><img src="./assets/icons/x.svg" alt=""></button>
+    </header>
+    <section class="offline-part" id="installPart">
+      <div class="offline-strip">
+        <strong id="installHeading">安装秒懂词</strong>
+        <button id="installAction" type="button" class="secondary" hidden>安装</button>
+      </div>
+      <p id="installHint"></p>
+    </section>
+    <section class="offline-part">
+      <div class="offline-strip">
+        <strong>全部词库与英式发音</strong>
+        <span id="offlineSize"></span>
+      </div>
+      <progress id="offlineProgress" aria-label="离线资源下载进度" value="0" max="1"></progress>
+      <p id="offlineStatus" role="status"></p>
+      <button type="button" id="offlineDownload" disabled><img src="./assets/icons/download.svg" alt=""><span>下载离线包</span></button>
+      <div class="offline-strip update-strip">
+        <span id="versionStatus" role="status"></span>
+        <button id="updateAction" type="button" class="secondary"><img src="./assets/icons/refresh-cw.svg" alt=""><span>检查更新</span></button>
+      </div>
+    </section>
+    <section class="offline-part">
+      <strong>学习数据备份</strong>
+      <p>进度只保存在当前设备。换设备、清理缓存或卸载前，请先导出备份。</p>
+      <div class="offline-actions">
+        <button type="button" id="backupSave" class="secondary"><img src="./assets/icons/download.svg" alt="">导出备份</button>
+        <button type="button" id="backupOpen" class="secondary"><img src="./assets/icons/upload.svg" alt="">恢复备份</button>
+        <input type="file" id="backupFile" hidden accept="application/json,.json">
+      </div>
+      <p id="backupStatus" role="status"></p>
+    </section>
+  </dialog>
 
   <div id="learningFlow" class="learning-flow" role="dialog" aria-modal="true" aria-labelledby="flowTitle" hidden>
     <div class="learning-shell">

@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "build:audio": "python tools/build_pronunciation_audio.py --prune",
-    "sync": "node tools/sync_web_bundle.js",
+    "build:offline": "node tools/build_offline.js",
+    "sync": "node tools/build_offline.js && node tools/sync_web_bundle.js",
     "check:sync": "node tools/sync_web_bundle.js --check",
     "test": "node tools/run_web_checks.js"
   }

@@ -12,14 +12,12 @@
   const GRADE7_QUIZ_COUNT = 186;
   const GRADE8_QUIZ_COUNT = 239;
   const GRADE10_QUIZ_COUNT = 153;
-  const GRADE11_QUIZ_COUNT = 129;
   const QUIZ_BANK_SCRIPTS = {
     "初一课本单元词汇": "./word-data/quiz-grade7-sentences.js?v=20260524-grade7",
     "初二课本单元词汇": "./word-data/quiz-grade8-sentences.js?v=20260525-grade8",
     "初三课本单元词汇": "./word-data/quiz-sentences.js?v=20260601-quiz340",
     "高一课本单元词汇": "./word-data/quiz-grade10-sentences.js?v=20260530-senior-quiz",
     "高一课改词库": "./word-data/quiz-grade10-sentences.js?v=20260530-senior-quiz",
-    "高二课本单元词汇": "./word-data/quiz-grade11-sentences.js?v=20260530-senior-quiz"
   };
 
   function setQuizState(els, quizState) {
@@ -38,7 +36,6 @@
     if (grade === "初三课本单元词汇") return window.WORD_SNAP_QUIZ_SENTENCES || [];
     if (grade === "高一课本单元词汇") return window.WORD_SNAP_GRADE10_QUIZ_SENTENCES || [];
     if (grade === "高一课改词库") return window.WORD_SNAP_GRADE10_QUIZ_SENTENCES || [];
-    if (grade === "高二课本单元词汇") return window.WORD_SNAP_GRADE11_QUIZ_SENTENCES || [];
     return [];
   }
 
@@ -46,11 +43,16 @@
     return ctx.loadScriptWithRetry(src);
   }
 
+  function hasQuizFile(grade) {
+    const file = QUIZ_BANK_SCRIPTS[grade]?.split("?")[0].slice(2);
+    return file && (window.WORD_SNAP_QUIZ_FILES || []).includes(file);
+  }
+
   async function ensureQuizBankLoaded(ctx, grade, isCurrent = () => true) {
     if (isCurrent()) setQuizStatus(ctx.els, "");
     if (getQuizSentenceData(grade).length) return true;
     const src = QUIZ_BANK_SCRIPTS[grade];
-    if (!src) return false;
+    if (!hasQuizFile(grade)) return false;
     if (isCurrent()) setQuizStatus(ctx.els, `正在加载 ${grade} 题库...`);
     try {
       await loadScriptOnce(ctx, src);
@@ -65,12 +67,12 @@
   }
 
   function getExpectedQuizCount(grade) {
+    if (!hasQuizFile(grade)) return 0;
     if (grade === "初一课本单元词汇") return GRADE7_QUIZ_COUNT;
     if (grade === "初二课本单元词汇") return GRADE8_QUIZ_COUNT;
     if (grade === "初三课本单元词汇") return 340;
     if (grade === "高一课本单元词汇") return GRADE10_QUIZ_COUNT;
     if (grade === "高一课改词库") return GRADE10_QUIZ_COUNT;
-    if (grade === "高二课本单元词汇") return GRADE11_QUIZ_COUNT;
     return 0;
   }
 
@@ -98,7 +100,6 @@
       if (grade === "初三课本单元词汇") return String(record.questionId || "").startsWith("g9-");
       if (grade === "高一课本单元词汇") return String(record.questionId || "").startsWith("g10-");
       if (grade === "高一课改词库") return String(record.questionId || "").startsWith("g10-");
-      if (grade === "高二课本单元词汇") return String(record.questionId || "").startsWith("g11-");
       return false;
     }).length;
   }
@@ -154,6 +155,7 @@
         await ctx.loadState();
       } catch {}
       if (token !== quizOptionsToken) return;
+      setQuizStatus(els, "词汇题");
       const total = state.words.filter((word) => stageMatches(word, grade) && word.en && word.zh).length;
       const opts = [];
       if (total > 50) opts.push('<option value="50" selected>50 词</option>');
@@ -540,7 +542,7 @@
     els.quizArea.hidden = false;
     els.quizReport.hidden = true;
     els.quizReport.innerHTML = "";
-    setQuizStatus(els, "");
+    setQuizStatus(els, sentenceQuizData.length ? "" : "词汇题");
     nextQuizQuestion(ctx);
   }
 

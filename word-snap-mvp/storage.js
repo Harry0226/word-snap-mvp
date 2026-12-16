@@ -129,6 +129,7 @@
   }
 
   function replaceBuiltinStageWords(db, stage, words) {
+    const activeIds = new Set(words.map((word) => word.id));
     return new Promise((resolve, reject) => {
       const transaction = db.transaction("words", "readwrite");
       const store = transaction.objectStore("words");
@@ -136,7 +137,9 @@
       request.onsuccess = () => {
         const cursor = request.result;
         if (cursor) {
-          if (cursor.value.sourceType === "builtin" && cursor.value.grade === stage) cursor.delete();
+          if (cursor.value.sourceType === "builtin" && cursor.value.grade === stage && !activeIds.has(cursor.value.id)) {
+            cursor.update({ ...cursor.value, archived: true });
+          }
           cursor.continue();
           return;
         }

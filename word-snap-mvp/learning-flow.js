@@ -9,7 +9,7 @@ function renderTodayCompletion() {
   if (els.todayRecordBar) els.todayRecordBar.hidden = !record;
   els.todayRecordBtn.disabled = !record;
   els.todayRecordStatus.textContent = record
-    ? `今日已完成 · ${record.report.grade} · ${formatClockTime(record.completedAt)}`
+    ? `今日已完成 · ${reportLabel(record.report)} · ${formatClockTime(record.completedAt)}`
     : "";
 }
 
@@ -105,9 +105,9 @@ function showWordbookExplanation(word) {
   els.wordbookExplanation.hidden = false;
   els.wordbookExplanation.replaceChildren();
   const title = document.createElement("strong");
-  title.textContent = `${entry.word} · ${entry.definition}`;
+  title.textContent = `${entry.word} · ${word.zh || entry.definition}`;
   els.wordbookExplanation.append(title);
-  const detail = entry.mnemonic || entry.note || word.contextSentence || word.notes || "记住词义后再继续下一词。";
+  const detail = word.unitSenses && word.contextSentence ? word.contextSentence : entry.mnemonic || entry.note || word.contextSentence || word.notes || "记住词义后再继续下一词。";
   const paragraph = document.createElement("p");
   paragraph.textContent = detail.slice(0, 550);
   els.wordbookExplanation.append(paragraph);
@@ -322,7 +322,7 @@ function renderLearningFlow(show = false) {
   if (show) overlay.hidden = false;
   if (overlay.hidden) return;
   const phaseNames = {spelling: "拼写判断", fill: "拼写填空", listening: "听力理解", done: "今日结算"};
-  document.querySelector("#flowPhase").textContent = flow.report.grade;
+  document.querySelector("#flowPhase").textContent = flow.report.reviewLabel || stageLabel(flow.report.grade);
   document.querySelector("#flowTitle").textContent = phaseNames[flow.phase];
   const total = flow.spelling?.length ?? flow.spellingTotal ?? 10;
   document.querySelector("#flowProgress").style.width = `${flow.phase === "done" ? 100 : (flow.index / Math.max(1, total) * 100)}%`;
@@ -336,9 +336,9 @@ function renderLearningFlow(show = false) {
     const title = accuracy >= 80 ? "顺利过关" : "已完成本轮";
     body.innerHTML = `<div class="flow-summary">
       <div class="flow-summary-banner"><h3>${title}</h3><p>${formatSessionDate(flow.completedAt || Date.now())}</p></div>
-      <div class="flow-summary-meta"><div><span>本次模式</span><strong>${WordSnapUtils.escapeHtml(practiceModeLabel(flow.report.practiceMode))}</strong></div><div><span>所选词汇</span><strong>${WordSnapUtils.escapeHtml(flow.report.grade)}</strong></div><div><span>总用时</span><strong>${formatLearningDuration(flow.totalSeconds ?? flow.report.totalSeconds)}</strong></div></div>
+      <div class="flow-summary-meta"><div><span>本次模式</span><strong>${WordSnapUtils.escapeHtml(practiceModeLabel(flow.report.practiceMode))}</strong></div><div><span>所选词汇</span><strong>${WordSnapUtils.escapeHtml(reportLabel(flow.report))}</strong></div><div><span>总用时</span><strong>${formatLearningDuration(flow.totalSeconds ?? flow.report.totalSeconds)}</strong></div></div>
       <div class="flow-summary-stats"><div><strong>${flow.report.total}</strong><span>刷词数</span></div><div><strong>${accuracy}%</strong><span>正确率</span></div><div><strong>${fastRate}%</strong><span>秒选率</span></div></div>
-      <div class="flow-summary-practice"><span>巩固练习</span><div><strong>${total ? `${flow.scores.spelling}/${total}` : "本轮全对"}</strong><small>错词拼写判断</small></div></div>
+      <div class="flow-summary-practice"><span>巩固练习</span><div><strong>${total ? `${flow.scores.spelling}/${total}` : flow.report.skipped ? `跳过 ${flow.report.skipped} 词` : "本轮全对"}</strong><small>错词拼写判断</small></div></div>
       <div class="flow-summary-approval"><img src="./assets/teacher-approval.png" alt="来自代老师的肯定" width="254" height="230"><div><h4>得到代老师的肯定</h4><p>每天坚持，你的每一次积累都算数。</p></div></div>
       <div class="flow-summary-weekly"><strong>本周打卡 ${Math.min(count, 5)}/5 天</strong><p>完成 5 天完整打卡即可获得每周奖励</p></div>
       <p class="flow-summary-reminder">可截图发给代老师或学长学姐</p></div>`;

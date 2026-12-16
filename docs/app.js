@@ -1,4 +1,5 @@
-const STAGES = ["初一课本单元词汇", "初二课本单元词汇", "初三课本单元词汇", "初中688高频词", "初中1600", "高一课本单元词汇", "高一课改词库", "高二课本单元词汇", "高中3500刷词专栏"];
+const STAGES = ["初一课本单元词汇", "初二课本单元词汇", "初三课本单元词汇", "初中688高频词", "初中1600", "高一课本单元词汇", "高一课改词库", "高中3500刷词专栏"];
+const PAUSED_STAGES = new Set(["高二课本单元词汇", "高二课内词汇", "高二暑期必背词汇"]);
 const RENAMED_STAGE_LEGACY_NAMES = new Set(["初一暑期必背词汇", "初二暑期必背词汇", "初三暑期必背词汇", "高一暑期必背词汇", "高二暑期必背词汇"]);
 const BUILTIN_SEED_VERSION = 21;
 const FAST_PICK_LIMIT = 2000;
@@ -11,12 +12,14 @@ const DAILY_TASK_META_PREFIX = "dailyTask:v2:";
 const FULL_STAGE_CELEBRATION_META_PREFIX = "fullStageCelebration:v1:";
 
 const storage = window.WordSnapStorage;
+const { DB_NAME } = storage;
 const { escapeHtml, escapeAttr, shuffle, uniqueById, percent, formatDuration } = window.WordSnapUtils;
 const { prepareRotationBatch, completeRotationItem } = window.WordSnapRotation;
 const {
   normalizeDisplayedChoiceText: normalizeChoiceDisplayText,
   normalizeEnglishWord,
   dedupeVocabularyEntries,
+  vocabularyEntryKey,
   isEquivalentVocabularyAnswer,
   splitChineseSenses,
   hasMeaningConflict
@@ -52,7 +55,9 @@ const state = {
   quizStats: new Map(),
   reviewRows: [],
   lastReport: null,
-  weakFilter: "wrong",
+  weakFilter: "today",
+  weakPage: 0,
+  studyPreferences: new Map(),
   queueNotice: "",
   streaks: new Map(),
   stageLoads: new Map(),
@@ -66,6 +71,15 @@ const state = {
 };
 
 const els = {
+  sectionSelect: document.querySelector("#sectionSelect"),
+  orderField: document.querySelector("#orderField"),
+  orderButtons: [...document.querySelectorAll("[data-order]")],
+  unknownBtn: document.querySelector("#unknownBtn"),
+  weakStage: document.querySelector("#weakStage"),
+  weakSearch: document.querySelector("#weakSearch"),
+  weakSort: document.querySelector("#weakSort"),
+  weakPrev: document.querySelector("#weakPrev"),
+  weakNext: document.querySelector("#weakNext"),
   tabs: [...document.querySelectorAll(".tab")],
   mobileViewButtons: [...document.querySelectorAll("[data-mobile-view]")],
   mobileMoreButton: document.querySelector("[data-mobile-more]"),
@@ -238,7 +252,7 @@ function normalizeBuiltinWord(word, index, list) {
   const stageKey = encodeURIComponent(idGrade).replace(/%/g, "").toLowerCase();
   const id = list.legacyIds
     ? `builtin-${word.en.toLowerCase()}`
-    : `builtin-${stageKey}-${String(index + 1).padStart(4, "0")}-${slugWord(word.en)}`;
+    : `builtin-${stageKey}-${String(word.idOrder || index + 1).padStart(4, "0")}-${slugWord(word.idEn || word.en)}`;
   return {
     id,
     en: word.en.trim(),
@@ -252,6 +266,9 @@ function normalizeBuiltinWord(word, index, list) {
     frequency: Number(word.frequency || 0),
     createdAt: 0,
     order: index + 1,
+    book: word.book || 0,
+    unit: word.unit || 0,
+    unitSenses: word.unitSenses || null,
     fixedMode: word.fixedMode || "",
     choiceCount: Number(word.choiceCount || 0),
     promptText: word.promptText || "",
@@ -264,6 +281,7 @@ function normalizeBuiltinWord(word, index, list) {
 }
 
 function stageLoadMessage(stage, failed = false) {
+  stage = stageLabel(stage);
   if (failed) return `${stage} 加载失败，点击重试或访问备用入口：${BACKUP_SITE_URL}`;
   return `正在加载 ${stage}...`;
 }
@@ -277,12 +295,26 @@ async function seedStageWords(stage, list, version) {
   const metaKey = `builtinStageVersion:${stage}`;
   const seedMeta = await storage.getMeta(state.db, metaKey);
   const existing = await getWordsByStage(stage);
-  const hasBuiltinWords = existing.some((word) => word.sourceType === "builtin");
+  const hasBuiltinWords = existing.some((word) => word.sourceType === "builtin" && !word.archived);
   if (seedMeta?.value === version && hasBuiltinWords) return;
   // 先按原始位置生成 ID，再去重，避免清理重复数据时让已有学习记录串到别的单词。
-  const words = dedupeVocabularyEntries((list.words || [])
+  const rows = (list.words || [])
     .map((word, index) => normalizeBuiltinWord(word, index, list))
-    .filter((word) => word.en && word.zh));
+    .filter((word) => word.en && word.zh);
+  const words = dedupeVocabularyEntries(rows);
+  if (list.listCounts) {
+    // 同词同义只保留一份记录，但在原表的每个 List 都有自己的位置。
+    const byKey = new Map(words.map((word) => [vocabularyEntryKey(word), word]));
+    let offset = 0;
+    list.listCounts.forEach((count, index) => {
+      for (const row of rows.slice(offset, offset + count)) {
+        const word = byKey.get(vocabularyEntryKey(row));
+        word.listOrders ??= {};
+        word.listOrders[index + 1] = row.order;
+      }
+      offset += count;
+    });
+  }
   await storage.replaceBuiltinStageWords(state.db, stage, words);
   await put("meta", { key: metaKey, value: version, at: Date.now() });
 }
@@ -291,7 +323,7 @@ async function isStageSeeded(stage, version) {
   const metaKey = `builtinStageVersion:${stage}`;
   const seedMeta = await storage.getMeta(state.db, metaKey);
   if (seedMeta?.value !== version) return false;
-  return (await getWordsByStage(stage)).some((word) => word.sourceType === "builtin");
+  return (await getWordsByStage(stage)).some((word) => word.sourceType === "builtin" && !word.archived);
 }
 
 async function ensureStageLoaded(stage) {
@@ -324,18 +356,19 @@ async function ensureStageLoaded(stage) {
   }
 }
 
+function archiveWord(word) {
+  const grade = RENAMED_STAGE_LEGACY_NAMES.has(word.grade)
+    ? word.grade.replace("暑期必背词汇", "课本单元词汇") : word.grade;
+  return { ...word, grade, archived: true };
+}
+
 async function seedBuiltinWords() {
   const allWords = await getAll("words");
-  const canonicalStages = new Set(STAGES);
-  const legacyBuiltinWords = allWords.filter((word) => word.sourceType === "builtin" && !canonicalStages.has(word.grade));
-  if (legacyBuiltinWords.length) {
-    const staleLegacyIds = new Set(legacyBuiltinWords
-      .filter((word) => !RENAMED_STAGE_LEGACY_NAMES.has(word.grade))
-      .map((word) => word.id));
-    await storage.deleteWordsByIds(state.db, legacyBuiltinWords.map((word) => word.id));
-    // Renamed curriculum stages deliberately reuse their old IDs, preserving progress
-    // for the in-class words that remain. Removed stages such as grade 12 are cleared.
-    await storage.deleteRecordsByWordIds(state.db, staleLegacyIds);
+  // 历史版本可能仍以旧阶段名保存错词。保留原 ID，不将退役词混入当前训练。
+  const retired = allWords.filter((word) => word.sourceType === "builtin" && !word.archived
+    && !STAGES.includes(word.grade) && !PAUSED_STAGES.has(word.grade));
+  if (retired.length) {
+    await putBatch("words", retired.map(archiveWord));
   }
   await put("meta", { key: "builtinSeedVersion", value: BUILTIN_SEED_VERSION, at: Date.now() });
   await put("meta", { key: "builtinSeeded", value: true, at: Date.now() });
@@ -427,12 +460,17 @@ function renderDailyProgress() {
 }
 
 async function loadState() {
-  state.words = await getAll("words");
+  // 暂停的教材只从当前学习范围移除，保留本地原词、答题记录和备份。
+  state.words = (await getAll("words")).filter((word) => !PAUSED_STAGES.has(word.grade));
   const records = await getAll("records");
   const meta = await getAll("meta");
   const quizWrong = await getAll("quizWrongAnswers");
+  state.studyPreferences = new Map(meta.filter((entry) => entry.key?.startsWith("studyOptions:"))
+    .map((entry) => [entry.key.slice("studyOptions:".length), entry.value]));
   state.records = new Map(records.map((record) => [record.wordId, record]));
-  state.quizWrongRecords = new Map(quizWrong.map((r) => [r.questionId, r]));
+  state.quizWrongRecords = new Map(quizWrong
+    .filter((r) => !PAUSED_STAGES.has(r.grade) && !String(r.questionId).startsWith("g11-"))
+    .map((r) => [r.questionId, r]));
   state.quizStats = new Map(meta
     .filter((entry) => entry.key?.startsWith("quizStats:"))
     .map((entry) => [entry.key.replace("quizStats:", ""), entry.value || { attempted: 0, correct: 0, fast: 0 }]));
@@ -459,6 +497,7 @@ async function loadState() {
   state.learningCompletions = new Map(meta.filter((entry) => entry.key?.startsWith("learningCompletion:v1:") && entry.value)
     .map((entry) => [entry.key.slice("learningCompletion:v1:".length), entry.value]));
   state.learningFlow = meta.find((entry) => entry.key === "learningFlow:v1")?.value || null;
+  if (PAUSED_STAGES.has(state.learningFlow?.report?.grade)) state.learningFlow = null;
   if (state.learningFlow && state.learningFlow.version !== 2 && state.learningFlow.phase !== "done") {
     const flow = state.learningFlow;
     const ids = new Set(flow.report?.wrongWordIds || []);
@@ -466,7 +505,7 @@ async function loadState() {
     flow.version = 2;
     flow.index = 0;
     flow.response = null;
-    flow.scores = { spelling: 0 };
+    flow.scores = {spelling: 0};
     flow.phase = flow.spelling.length ? "spelling" : "done";
     if (flow.phase === "done") {
       await recordLearningDay();
@@ -496,16 +535,135 @@ function switchView(view) {
 }
 
 function stageMatches(word, stage) {
-  return word.grade === stage || (word.goals || []).includes(stage);
+  return !word.archived && (word.grade === stage || (word.goals || []).includes(stage));
+}
+
+function stageLabel(stage) {
+  return String(stage || "").replace(/^(初[一二三])课本单元词汇$/, "$1期末课内复习词汇");
+}
+
+function reportLabel(report) {
+  return [report.reviewLabel || stageLabel(report.grade), report.selection].filter(Boolean).join(" · ");
+}
+
+const UNITS_PER_BOOK = 4;
+
+function textbookUnitLabel(entry, unit) {
+  const book = entry.books[Math.floor((unit - 1) / UNITS_PER_BOOK)];
+  return `${book} · Unit ${(unit - 1) % UNITS_PER_BOOK + 1}`;
+}
+
+function addBookSections(entry) {
+  entry.books.forEach((book, index) => {
+    const start = index * UNITS_PER_BOOK;
+    const counts = entry.unitCounts.slice(start, start + UNITS_PER_BOOK);
+    const total = counts.reduce((sum, count) => sum + count, 0);
+    const group = document.createElement("optgroup");
+    group.label = book;
+    // 正数是全套教材的单元序号，负数表示某一整册，空值为全部。
+    group.append(new Option(`${book} · 全册 · ${total} 词`, -(index + 1)));
+    counts.forEach((count, i) => {
+      const unit = start + i + 1;
+      group.append(new Option(`${textbookUnitLabel(entry, unit)} · ${count} 词`, unit));
+    });
+    els.sectionSelect.append(group);
+  });
+}
+
+function renderStudyOptions() {
+  const grade = els.stageSelect.value;
+  const key = grade + ":" + els.deckFilter.value;
+  if (els.sectionSelect.dataset.key === key) return;
+  els.sectionSelect.dataset.key = key;
+  const entry = window.WORD_SNAP_BUILTIN_MANIFEST.stages[grade];
+  const { topics, unitCounts, books } = entry || {};
+  const custom = els.deckFilter.value === "custom";
+  const sections = !custom && (topics || unitCounts);
+  const sortable = !custom && (topics || books || grade === "初中688高频词");
+  document.querySelector("#studyOptions").hidden = !sections && !sortable;
+  document.querySelector("#sectionField").hidden = !sections;
+  document.querySelector("#sectionCaption").textContent = books ? "教材与单元" : topics ? "主题列表" : "复习单元";
+  const allLabel = books ? `两册全部 · ${entry.count} 词` : topics ? "全部 List" : "全部单元";
+  els.sectionSelect.replaceChildren(new Option(allLabel, ""));
+  if (sections && books) addBookSections(entry);
+  else if (sections) sections.forEach((item, index) => {
+    const label = topics ? `List ${index + 1} · ${item}` : `Unit ${index + 1} · ${item} 词`;
+    els.sectionSelect.add(new Option(label, index + 1));
+  });
+  els.orderField.hidden = !sortable;
+  const saved = readStudyOptions(grade);
+  if (sections && saved?.section && [...els.sectionSelect.options].some((o) => o.value === saved.section)) {
+    els.sectionSelect.value = saved.section;
+  }
+  setStudyOrder(sortable && saved?.ordered ? "ordered" : "random");
+}
+
+function setStudyOrder(order) {
+  els.orderButtons.forEach((button) => {
+    button.classList.toggle("active", button.dataset.order === order);
+    button.setAttribute("aria-pressed", String(button.dataset.order === order));
+  });
+  els.orderField.dataset.order = order;
+}
+
+function isOrdered() {
+  return !els.orderField.hidden && els.orderField.dataset.order === "ordered";
+}
+
+function studySuffix() {
+  const section = els.sectionSelect.value;
+  return (section ? ":section:" + section : "") + (isOrdered() ? ":ordered" : "");
+}
+
+function studyLabel() {
+  const option = els.sectionSelect.selectedOptions[0];
+  const allBooks = !els.orderField.hidden && window.WORD_SNAP_BUILTIN_MANIFEST.stages[els.stageSelect.value]?.books;
+  return [option?.value || allBooks ? option.text.replace(/ · \d+ 词$/, "") : "",
+    els.orderField.hidden ? "" : isOrdered() ? "正序" : "乱序"].filter(Boolean).join(" · ");
+}
+
+function readStudyOptions(grade) {
+  // 切换后立刻刷新时，IndexedDB 中尚未提交的设置可能丢失。
+  try {
+    const saved = JSON.parse(localStorage.getItem(DB_NAME + ":studyOptions:" + grade));
+    if (typeof saved?.section === "string" && typeof saved.ordered === "boolean") return saved;
+  } catch { /* 受限浏览器仍可读取原来的数据库设置。 */ }
+  return state.studyPreferences.get(grade);
+}
+
+function saveStudyOptions() {
+  const grade = els.stageSelect.value;
+  const value = { section: els.sectionSelect.value, ordered: isOrdered() };
+  state.studyPreferences.set(grade, value);
+  try {
+    localStorage.setItem(DB_NAME + ":studyOptions:" + grade, JSON.stringify(value));
+  } catch {
+    put("meta", { key: "studyOptions:" + grade, value });
+  }
+  renderAll();
+}
+
+function wordInSection(word, section) {
+  if (!section) return word;
+  if (section < 0) return word.book === -section ? word : null;
+  if (word.listOrders?.[section]) {
+    return { ...word, order: word.listOrders[section], notes: word.notes.replace(/^List \d+/, "List " + section) };
+  }
+  if (word.unitSenses?.[section]) return { ...word, ...word.unitSenses[section], unit: section };
+  return word.unit === section ? word : null;
 }
 
 function getEligibleWords() {
   const stage = els.stageSelect.value;
   const filter = els.deckFilter.value;
-  return state.words.filter((word) => {
+  const section = Number(els.sectionSelect.value);
+  const eligible = state.words.filter((word) => {
     const sourceOk = filter === "all" || (filter === "builtin" && word.sourceType === "builtin") || (filter === "custom" && word.sourceType === "custom");
     return sourceOk && stageMatches(word, stage);
   });
+  const selected = section ? eligible.map((word) => wordInSection(word, section)).filter(Boolean) : eligible;
+  if (isOrdered()) selected.sort((a, b) => (a.order || Infinity) - (b.order || Infinity));
+  return selected;
 }
 
 function getRecord(wordId) {
@@ -533,17 +691,17 @@ function buildDailyTaskKey(
   filter = els.deckFilter.value,
   today = getDailyDateKey()
 ) {
-  return `${DAILY_TASK_META_PREFIX}${today}:${encodeURIComponent(stage)}:${filter}`;
+  return `${DAILY_TASK_META_PREFIX}${today}:${encodeURIComponent(stage)}:${filter}${studySuffix()}`;
 }
 
 function getDailyTaskPreview() {
   return planDailyTask(getEligibleWords(), state.records, {
-    limit: DAILY_TASK_LIMIT
+    limit: DAILY_TASK_LIMIT, ordered: isOrdered()
   });
 }
 
 function getPendingDailyTaskIds(task) {
-  const existingIds = new Set(state.words.map((word) => word.id));
+  const existingIds = new Set(state.words.filter((word) => !word.archived).map((word) => word.id));
   const completedIds = new Set(task?.completedIds || []);
   return (task?.wordIds || []).filter((id) => existingIds.has(id) && !completedIds.has(id));
 }
@@ -632,6 +790,17 @@ async function syncDailyTaskFromTraining(word, isCorrect, session) {
     await completeDailyTaskItem(session.dailyTaskKey, word.id);
     return;
   }
+  if (session.kind === "weak") {
+    // 复练只补记已经包含这个词的今日任务，不挤掉首页其他年级的新词。
+    const prefix = DAILY_TASK_META_PREFIX + getDailyDateKey() + ":";
+    for (const [key, task] of state.dailyTasks) {
+      if (key.startsWith(prefix) && task.stage === word.grade && task.wordIds.includes(word.id)) {
+        await completeDailyTaskItem(key, word.id);
+      }
+    }
+    return;
+  }
+  if (session.studyKey !== buildDailyTaskKey() || word.archived) return;
   const { key } = await ensureDailyTask();
   await completeDailyTaskItem(key, word.id, { allowExternal: true });
 }
@@ -661,8 +830,8 @@ function renderDailyTask() {
   const completed = Boolean(task && pendingIds.length === 0);
   els.dailyTaskSummary.textContent = fullStageCompletion.isComplete
     ? `今日已完成本阶段全部 ${fullStageCompletion.total} 词`
-    : "";
-  els.dailyTaskSummary.hidden = !fullStageCompletion.isComplete;
+    : studyLabel();
+  els.dailyTaskSummary.hidden = !els.dailyTaskSummary.textContent;
 
   els.dailyTaskPanel.dataset.taskState = fullStageCompletion.isComplete
     ? "all-complete"
@@ -755,7 +924,7 @@ function usesPersistentTrainingRotation(scope) {
 
 function buildTrainingRotationKey(scope = els.trainingScope.value) {
   const poolType = scope === "new" ? "new" : "regular";
-  return `${ROTATION_META_PREFIX}train:${encodeURIComponent(els.stageSelect.value)}:${els.deckFilter.value}:${poolType}`;
+  return `${ROTATION_META_PREFIX}train:${encodeURIComponent(els.stageSelect.value)}:${els.deckFilter.value}:${poolType}${studySuffix()}`;
 }
 
 function buildQuizRotationKey(grade) {
@@ -782,24 +951,24 @@ function buildQueue() {
   const candidates = getTrainingCandidates(words, scope);
 
   if (!words.length) {
-    state.queueNotice = "当前阶段暂无词汇";
+    state.queueNotice = "当前阶段没有可训练词。请切换阶段，或先在词库页上传词表。";
     return { queue: [], rotationKey: null, rotationState: null };
   }
 
   if (!candidates.length) {
-    if (scope === "wrong" || scope === "weak") state.queueNotice = "暂无错词";
-    if (scope === "slow") state.queueNotice = "暂无慢词";
-    if (scope === "new") state.queueNotice = "暂无新词";
+    if (scope === "wrong" || scope === "weak") state.queueNotice = "还没有错词。请先完成一轮训练，或把训练范围切回智能混合。";
+    if (scope === "slow") state.queueNotice = "还没有慢词。请先完成一轮训练，或把训练范围切回智能混合。";
+    if (scope === "new") state.queueNotice = "当前阶段没有新词了。可以改练错词、慢词或全部单词。";
     return { queue: [], rotationKey: null, rotationState: null };
   }
 
-  if (sizeValue !== "all" && candidates.length < Number(sizeValue)) {
-    state.queueNotice = `共 ${candidates.length} 词`;
+  if (!isOrdered() && !els.sectionSelect.value && sizeValue !== "all" && candidates.length < Number(sizeValue)) {
+    state.queueNotice = `当前筛选只有 ${candidates.length} 个词，本轮会练完这些词。`;
   }
 
   if (!usesPersistentTrainingRotation(scope)) {
     const size = sizeValue === "all" ? candidates.length : Math.min(Number(sizeValue), candidates.length);
-    return { queue: shuffle(candidates).slice(0, size), rotationKey: null, rotationState: null };
+    return { queue: (isOrdered() ? candidates : shuffle(candidates)).slice(0, size), rotationKey: null, rotationState: null };
   }
 
   const rotationKey = buildTrainingRotationKey();
@@ -807,7 +976,8 @@ function buildQueue() {
   const prepared = prepareRotationBatch(
     state.rotationQueues.get(rotationKey),
     candidateIds,
-    sizeValue
+    sizeValue,
+    { ordered: isOrdered() }
   );
   const candidatesById = new Map(candidates.map((word) => [word.id, word]));
   const queue = prepared.batch.map((id) => candidatesById.get(id)).filter(Boolean);
@@ -819,11 +989,12 @@ function buildQueue() {
   };
 }
 
-function buildExactTrainingQueue(wordIds, notice, preserveOrder = false) {
+function buildExactTrainingQueue(wordIds, notice, preserveOrder = false, section = 0) {
   const wordsById = new Map(state.words.map((word) => [word.id, word]));
   const seenIds = new Set();
   const queue = (Array.isArray(wordIds) ? wordIds : [])
     .map((id) => wordsById.get(id))
+    .map((word) => word && section ? wordInSection(word, section) || word : word)
     .filter((word) => {
       if (!word || seenIds.has(word.id)) return false;
       seenIds.add(word.id);
@@ -841,7 +1012,7 @@ function updateTrainingEstimate() {
     els.progressText.textContent = state.queueNotice || "暂无可练词";
     return;
   }
-  els.progressText.textContent = state.queueNotice || `${els.stageSelect.value} · ${queue.length} 词`;
+  els.progressText.textContent = state.queueNotice || `${stageLabel(els.stageSelect.value)} · ${queue.length} 词`;
 }
 
 function updateSessionSizeOptions() {
@@ -895,7 +1066,11 @@ async function startSession(options = {}) {
   }
   const practiceMode = els.practiceMode.value;
   primePronunciationAudio(practiceMode);
-  if (state.session) clearInterval(state.session.timerId);
+  if (state.session) {
+    clearInterval(state.session.timerId);
+    clearTimeout(state.session.advanceTimerId);
+    pronunciationPlayer.stop();
+  }
   hideTrainContinueButton();
   const stage = Array.isArray(options?.wordIds) && options.grade ? options.grade : els.stageSelect.value;
   if (els.stageSelect.value !== stage) els.stageSelect.value = stage;
@@ -906,8 +1081,10 @@ async function startSession(options = {}) {
     els.progressText.textContent = stageLoadMessage(stage, true);
     return;
   }
+  const review = options.sessionKind === "weak";
+  const section = review ? 0 : (options.section ?? Number(els.sectionSelect.value));
   const queueResult = Array.isArray(options?.wordIds)
-    ? buildExactTrainingQueue(options.wordIds, options.notice, options.preserveOrder)
+    ? buildExactTrainingQueue(options.wordIds, options.notice, options.preserveOrder, section)
     : buildQueue();
   const { queue, rotationKey, rotationState } = queueResult;
   if (!queue.length) {
@@ -921,6 +1098,10 @@ async function startSession(options = {}) {
     sourceWords: [...queue],
     total: queue.length,
     grade: els.stageSelect.value,
+    section,
+    selection: review ? "" : (options.selection ?? studyLabel()),
+    studyKey: buildDailyTaskKey(),
+    reviewLabel: options.reviewLabel,
     practiceMode,
     current: null,
     mode: "enToZhChoice",
@@ -966,6 +1147,10 @@ function nextWord() {
   if (!session.current) return finishSession();
 
   setTrainingSessionState("playing");
+  els.unknownBtn.hidden = false;
+  els.unknownBtn.disabled = true;
+  els.skipBtn.hidden = false;
+  els.skipBtn.disabled = false;
   const isSevenDayCheck = session.current.fixedMode !== "customChoice"
     && isSevenDayEligible(getRecord(session.current.id));
   session.mode = resolvePracticeMode(session.current, session.practiceMode);
@@ -975,7 +1160,8 @@ function nextWord() {
   els.word.textContent = isAudioPrompt ? "听发音" : (word.promptText || (isPromptChinese ? word.zh : word.en));
   els.word.hidden = false;
   const taskLabel = isSevenDayCheck ? "七日检测" : word.promptLabel;
-  setTrainingTag(taskLabel || "");
+  const textbook = window.WORD_SNAP_BUILTIN_MANIFEST.stages[word.grade];
+  setTrainingTag(taskLabel || (word.book && textbook?.books ? textbookUnitLabel(textbook, word.unit) : session.selection || ""));
   setTrainingHint(hintForMode(session.mode, word));
   els.audioPromptBtn.hidden = !isAudioPrompt;
   els.audioPromptBtn.disabled = isAudioPrompt;
@@ -1022,6 +1208,7 @@ function waitForPaint() {
 }
 
 function setTrainingChoicesEnabled(enabled) {
+  els.unknownBtn.disabled = !enabled;
   [...els.choices.children].forEach((button) => {
     button.disabled = !enabled;
   });
@@ -1198,7 +1385,7 @@ function selectRankedDistractors(answer, count, mode, pool, externalUsedKeys = n
 
 function getStructuredDistractors(answer, count, mode) {
   const gradePool = getGradeWordPool(answer.grade);
-  const fallbackPool = uniqueById([...getEligibleWords(), ...state.words]);
+  const fallbackPool = uniqueById([...getEligibleWords(), ...state.words.filter((word) => !word.archived)]);
   const sharedUsedKeys = new Set([choiceDisplayKey(answer, mode)]);
   const sharedUsedChoices = [answer];
   const primary = selectRankedDistractors(answer, count, mode, gradePool.length ? gradePool : fallbackPool, sharedUsedKeys, sharedUsedChoices);
@@ -1331,6 +1518,8 @@ async function answer(value, button) {
   session.answered = true;
   session.timingReady = false;
   setTrainingSessionState("answered");
+  els.unknownBtn.hidden = true;
+  els.unknownBtn.disabled = true;
   els.skipBtn.hidden = true;
   els.skipBtn.disabled = true;
   pronunciationPlayer.stop();
@@ -1356,9 +1545,10 @@ async function answer(value, button) {
   if (!isCorrect) showWordbookExplanation(word);
   await recordAnswer(word, isCorrect, isFast, isSlow);
   await syncDailyTaskFromTraining(word, isCorrect, session);
-  await recordDailyActivity("train", session.grade);
+  await recordDailyActivity("train", session.kind === "weak" ? word.grade : session.grade);
   await completePersistentRotationItem(session.rotationKey, word.id);
-  await maybeCelebrateFullStage(session.grade);
+  if (session.kind === "weak") await maybeCelebrateFullStage(word.grade);
+  else await maybeCelebrateFullStage(session.grade);
   renderAllDebounced();
   updateProgress();
   if (isCorrect) {
@@ -1421,6 +1611,15 @@ async function recordAnswer(word, isCorrect, isFast, isSlow) {
   record.wrong += isCorrect ? 0 : 1;
   record.fast += isFast ? 1 : 0;
   record.slow += isSlow ? 1 : 0;
+  const day = getDailyDateKey(now);
+  if (record.daily?.date !== day) record.daily = { date: day, seen: 0, correct: 0, wrong: 0 };
+  record.daily.seen += 1;
+  if (isCorrect) record.daily.correct += 1;
+  else {
+    record.lastWrongAt = now;
+    record.daily.wrong += 1;
+  }
+  if (isSlow) record.lastSlowAt = now;
   record.lastSeenAt = now;
   const delta = isCorrect ? (isFast ? 18 : 8) : -24;
   record.mastery = Math.max(0, Math.min(100, Math.round((record.mastery || 0) + delta)));
@@ -1435,9 +1634,12 @@ async function skipWord() {
   session.answered = true;
   session.timingReady = false;
   setTrainingSessionState("answered");
+  els.unknownBtn.hidden = true;
+  els.unknownBtn.disabled = true;
   els.skipBtn.hidden = true;
   els.skipBtn.disabled = true;
-  window.speechSynthesis?.cancel();
+  pronunciationPlayer.stop();
+  session.skipped = (session.skipped || 0) + 1;
   clearInterval(session.timerId);
   const word = session.current;
   els.timer.textContent = "已跳过";
@@ -1462,6 +1664,10 @@ async function finishSession() {
   const dailyCompleted = session.kind === "daily" && dailyRemaining === 0;
   state.lastReport = {
     grade: session.grade,
+    section: session.section,
+    selection: session.selection,
+    reviewLabel: session.reviewLabel,
+    skipped: session.skipped || 0,
     total: session.total,
     correct: session.correct,
     fast: session.fast,
@@ -1531,7 +1737,7 @@ function showSessionCompleteModal(report) {
   const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
   datetimeEl.textContent = `${dateStr} ${timeStr}`;
 
-  const grade = report.grade || els.stageSelect?.value || "未知阶段";
+  const grade = reportLabel(report) || els.stageSelect?.value || "未知阶段";
   const totalSeconds = report.totalSeconds || 0;
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
@@ -1564,7 +1770,7 @@ function showSessionCompleteModal(report) {
   againBtn.onclick = () => {
     if (!report.wrongWordIds?.length) return;
     closeModal();
-    startSession({ wordIds: report.wrongWordIds, grade: report.grade, notice: "仅练本轮新增错词。" });
+    retrySession(report);
   };
   nextBtn.onclick = () => { closeModal(); els.trainingScope.value = "smart"; startSession(); };
 
@@ -1574,9 +1780,10 @@ function showSessionCompleteModal(report) {
 function updateProgress() {
   const session = state.session;
   if (!session) return;
-  const currentNo = session.current && !session.answered ? Math.min(session.done + 1, session.total) : session.done;
+  const processed = session.done + (session.skipped || 0);
+  const currentNo = session.current && !session.answered ? Math.min(processed + 1, session.total) : processed;
   els.progressText.textContent = `题号 ${currentNo}/${session.total}`;
-  els.progressBar.style.width = `${Math.round((session.done / session.total) * 100)}%`;
+  els.progressBar.style.width = `${Math.round((processed / session.total) * 100)}%`;
 }
 
 let renderAllTimer = 0;
@@ -1590,6 +1797,102 @@ function getActiveView() {
     if (el.classList.contains("active")) return name;
   }
   return "train";
+}
+
+const WEAK_PAGE_SIZE = 30;
+const WEAK_LABELS = { today: "今日错词", wrong: "累计错词", slow: "慢词" };
+
+function filteredWeakWords() {
+  const query = els.weakSearch.value.trim().toLowerCase();
+  const grade = els.weakStage.value;
+  const filter = state.weakFilter;
+  const today = getDailyDateKey();
+  const rows = [];
+  for (const word of state.words) {
+    const record = state.records.get(word.id);
+    if (!record || (grade && word.grade !== grade)) continue;
+    if (query && ![word.en, word.zh].some((text) => text.toLowerCase().includes(query))) continue;
+    const todayWrong = record.daily?.date === today ? record.daily.wrong : 0;
+    const count = filter === "slow" ? record.slow : filter === "today" ? todayWrong : record.wrong;
+    if (!count) continue;
+    const time = filter === "slow" ? record.lastSlowAt : record.lastWrongAt;
+    rows.push({ word, record, count, time: time || 0 });
+  }
+  const sort = els.weakSort.value;
+  return rows.sort((a, b) => {
+    if (sort === "alphabet") return a.word.en.localeCompare(b.word.en, "en");
+    const recent = b.time - a.time;
+    const frequency = b.count - a.count;
+    return sort === "count" ? frequency || recent : recent || frequency;
+  });
+}
+
+function renderWeakList() {
+  const filter = state.weakFilter;
+  const rows = filteredWeakWords();
+  const pages = Math.ceil(rows.length / WEAK_PAGE_SIZE);
+  state.weakPage = Math.max(0, Math.min(state.weakPage, pages - 1));
+  const start = state.weakPage * WEAK_PAGE_SIZE;
+  els.weakFilterBtns.forEach((button) => {
+    const active = button.dataset.weakFilter === filter;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  els.trainWeakBtn.disabled = !rows.length;
+  els.trainWeakBtn.textContent = rows.length ? `练习这 ${rows.length} 个词` : "练习筛选结果";
+  document.querySelector("#weakSummary").textContent = `${WEAK_LABELS[filter]} · ${rows.length} 词`;
+  document.querySelector("#weakPages").hidden = pages < 2;
+  document.querySelector("#weakPage").textContent = `${state.weakPage + 1} / ${pages}`;
+  els.weakPrev.disabled = !start;
+  els.weakNext.disabled = state.weakPage + 1 >= pages;
+  if (!rows.length) {
+    const empty = els.weakSearch.value || els.weakStage.value ? "没有符合筛选条件的单词。"
+      : filter === "today" ? "今天还没有错词。以前的记录在「累计错词」里。" : `还没有${WEAK_LABELS[filter]}。`;
+    els.weakList.innerHTML = `<p class="status-text">${empty}</p>`;
+    return;
+  }
+  els.weakList.innerHTML = rows.slice(start, start + WEAK_PAGE_SIZE).map(({ word, record, count, time }) => {
+    const stamp = time ? (getDailyDateKey(time) === getDailyDateKey() ? "今天" : getDailyDateKey(time)) + " " + formatClockTime(time) : "早期记录 · 日期未知";
+    const countText = filter === "slow" ? `慢 ${count} 次` : filter === "today" ? `今日错 ${count} 次 · 累计 ${record.wrong} 次` : `累计错 ${count} 次`;
+    const units = word.unitSenses ? Object.keys(word.unitSenses) : word.unit ? [word.unit] : [];
+    const textbook = window.WORD_SNAP_BUILTIN_MANIFEST.stages[word.grade];
+    const source = word.archived ? "旧版" : word.book && textbook?.books ? textbookUnitLabel(textbook, word.unit) :
+      word.listOrders ? "List " + Object.keys(word.listOrders).join("/") :
+      units.length ? "Unit " + units.join("/") : word.sourceType === "custom" ? "自定义" : "";
+    return `<div class="word-chip">
+      <span>${escapeHtml([stageLabel(word.grade), source].filter(Boolean).join(" · "))}</span>
+      <strong>${escapeHtml(word.en)}</strong>
+      <p>${escapeHtml(word.zh)}</p>
+      <div><b>${escapeHtml(countText)}</b><span>${escapeHtml(stamp)}</span></div>
+    </div>`;
+  }).join("");
+}
+
+function resetWeakPage() {
+  state.weakPage = 0;
+  renderWeakList();
+}
+
+function changeWeakPage(by) {
+  state.weakPage += by;
+  renderWeakList();
+  els.views.wrong.scrollIntoView({ block: "start" });
+}
+
+function mergeBackupRecord(local, incoming) {
+  if (!local) return incoming;
+  const merged = { ...(incoming.lastSeenAt > local.lastSeenAt ? incoming : local) };
+  for (const field of ["wrong", "correct", "slow", "fast", "lastWrongAt", "lastSlowAt"]) {
+    merged[field] = Math.max(local[field] || 0, incoming[field] || 0);
+  }
+  merged.seen = Math.max(local.seen || 0, incoming.seen || 0, merged.correct + merged.wrong);
+  const daily = [local.daily, incoming.daily].filter((day) => day?.date === getDailyDateKey());
+  if (daily.length) {
+    const wrong = Math.max(...daily.map((day) => day.wrong || 0));
+    const correct = Math.max(...daily.map((day) => day.correct || 0));
+    merged.daily = { date: getDailyDateKey(), wrong, correct, seen: wrong + correct };
+  }
+  return merged;
 }
 
 function moduleContext() {
@@ -1625,12 +1928,17 @@ function moduleContext() {
     prepareRotationBatch,
     persistRotationState,
     completePersistentRotationItem,
-    renderWeakListFn: () => decksModule.renderWeakList(moduleContext())
+    percent,
+    archiveWord,
+    mergeBackupRecord,
+    stageLabel,
+    getDailyDateKey
   };
 }
 
 function renderAll() {
   const active = getActiveView();
+  renderStudyOptions();
   const ctx = moduleContext();
   renderStats();
   renderDailyProgress();
@@ -1645,11 +1953,11 @@ function renderAll() {
     quizModule.renderQuizWrongList(state, els);
   }
   if (active === "decks") {
-    decksModule.renderDecks(state, els);
+    decksModule.renderDecks(state, els, stageLabel);
     renderWordbook();
   }
   if (active === "wrong") {
-    decksModule.renderWeakList(ctx);
+    renderWeakList();
   }
   if (active === "report") {
     decksModule.renderReport(ctx);
@@ -1676,6 +1984,14 @@ function renderStats() {
   els.weakCount.textContent = weakCount;
 }
 
+function retrySession(report) {
+  const { grade, reviewLabel, selection, section } = report;
+  startSession({
+    wordIds: report.wrongWordIds, grade, reviewLabel, selection, section,
+    sessionKind: reviewLabel ? "weak" : "retry", notice: "仅练本轮新增错词。"
+  });
+}
+
 function renderSessionReport() {
   const report = state.lastReport;
   if (!report) return;
@@ -1695,7 +2011,7 @@ function renderSessionReport() {
   `;
   document.querySelector("#againWeakBtn").addEventListener("click", () => {
     if (!report.wrongWordIds?.length) return;
-    startSession({ wordIds: report.wrongWordIds, grade: report.grade, notice: "仅练本轮新增错词。" });
+    retrySession(report);
   });
   document.querySelector("#nextSessionBtn").addEventListener("click", () => {
     els.trainingScope.value = "smart";
@@ -1724,25 +2040,62 @@ function bindEvents() {
   [els.deckFilter, els.sessionSize, els.trainingScope].forEach((el) => el.addEventListener("change", renderAll));
   els.stageSelect.addEventListener("change", async () => {
     const stage = els.stageSelect.value;
+    els.startDailyTaskBtn.disabled = true;
+    els.startDueReviewBtn.disabled = true;
+    els.startBtn.disabled = true;
     try {
       await ensureStageLoaded(stage);
       await loadState();
     } catch (error) {
       els.progressText.textContent = stageLoadMessage(stage, true);
+    } finally {
+      if (els.stageSelect.value === stage) els.startBtn.disabled = false;
     }
   });
+  els.sectionSelect.addEventListener("change", saveStudyOptions);
+  els.orderButtons.forEach((button) => button.addEventListener("click", () => {
+    setStudyOrder(button.dataset.order);
+    saveStudyOptions();
+  }));
   els.startBtn.addEventListener("click", startSession);
   els.startDailyTaskBtn.addEventListener("click", startDailyTask);
   els.startDueReviewBtn.addEventListener("click", startDueReview);
+  els.unknownBtn.addEventListener("click", () => answer(null, null));
   els.skipBtn.addEventListener("click", skipWord);
   els.trainContinueBtn.addEventListener("click", nextWord);
   els.audioPromptBtn.addEventListener("click", replayAudioPrompt);
+
+  STAGES.forEach((stage) => els.weakStage.add(new Option(stageLabel(stage), stage)));
+  els.weakStage.addEventListener("change", resetWeakPage);
+  els.weakSort.addEventListener("change", resetWeakPage);
+  els.weakSearch.addEventListener("input", resetWeakPage);
+  els.weakPrev.addEventListener("click", () => changeWeakPage(-1));
+  els.weakNext.addEventListener("click", () => changeWeakPage(1));
+  els.weakFilterBtns.forEach((button) => {
+    button.addEventListener("click", () => {
+      state.weakFilter = button.dataset.weakFilter;
+      resetWeakPage();
+    });
+  });
+  els.trainWeakBtn.addEventListener("click", () => {
+    const rows = filteredWeakWords();
+    if (!rows.length) return resetWeakPage();
+    const grade = els.weakStage.value;
+    const reviewLabel = [stageLabel(grade), WEAK_LABELS[state.weakFilter]].filter(Boolean).join(" · ");
+    switchView("train");
+    startSession({
+      wordIds: rows.map(({ word }) => word.id), sessionKind: "weak",
+      reviewLabel, notice: reviewLabel, preserveOrder: true
+    });
+  });
 
   decksModule.bindDecksEvents(ctx);
   battleModule.bindBattleEvents(ctx);
   quizModule.bindQuizEvents(ctx);
 
   document.addEventListener("keydown", (event) => {
+    if (document.querySelector("#offlineDialog")?.open) return;
+    if (event.target.matches("input, textarea, select, [contenteditable]")) return;
     if (els.views.train.classList.contains("active") && state.session && !state.session.answered) {
       if (["enToZhChoice", "zhToEnChoice", "audioToZhChoice", "customChoice"].includes(state.session.mode)) {
         const key = event.key.toUpperCase();
@@ -1795,6 +2148,10 @@ window.WordSnapInspector = {
     return {
       activeView: getActiveView(),
       stage: els.stageSelect.value,
+      section: els.sectionSelect.value,
+      ordered: isOrdered(),
+      weakFilter: state.weakFilter,
+      offline: document.getElementById("offlineBadge")?.dataset.state || "idle",
       totalWords: Number(els.totalWords.textContent || 0),
       sessionState: els.views.train?.dataset.sessionState || "idle",
       battleState: els.views.battle?.dataset.battleState || "idle",
@@ -1821,6 +2178,7 @@ async function init() {
       clearAllTimers();
       return;
     }
+    if (getActiveView() === "wrong") renderWeakList();
     if (!document.querySelector("#learningFlow").hidden && !state.viewedCompletion) resumeLearningFlow();
     if (state.session?.mode === "audioToZhChoice" && !state.session.answered && !state.session.timingReady) {
       showAudioRecovery({ status: "blocked" });

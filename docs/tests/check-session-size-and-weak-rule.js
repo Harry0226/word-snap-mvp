@@ -17,7 +17,7 @@ assert(app.includes('["50", "50 词"]'), "dynamic training sizes should include 
 assert(app.includes("function updateSessionSizeOptions"), "session size options should be dynamic");
 assert(app.includes("function buildExactTrainingQueue"), "result retry should support an exact session-only queue");
 assert(app.includes("wrongWordIds: wrongWords.map((word) => word.id)"), "the report should retain only this session's wrong word ids");
-assert(app.includes('startSession({ wordIds: report.wrongWordIds, grade: report.grade, notice: "仅练本轮新增错词。" })'), "retry should use this session's wrong word ids and grade instead of the historical wrong-word scope");
+assert(app.includes("wordIds: report.wrongWordIds, grade, reviewLabel, selection, section") && app.includes("retrySession(report)"), "retry should retain the exact wrong ids and original selection");
 
 assert(app.includes("const SLOW_PICK_LIMIT = 3500;"), "slow word threshold should be 3.5 seconds");
 assert(app.includes("const isSlow = isCorrect && elapsed > SLOW_PICK_LIMIT;"), "slow words should use the 3.5 second threshold");

@@ -107,8 +107,8 @@
     await loadState();
   }
 
-  async function exportData(state) {
-    const payload = { version: 2, exportedAt: new Date().toISOString(), words: state.words, records: [...state.records.values()] };
+  async function exportData(state, storage) {
+    const payload = { version: 2, exportedAt: new Date().toISOString(), words: await storage.getAll(state.db, "words"), records: [...state.records.values()] };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -119,22 +119,32 @@
   }
 
   async function importData(file, ctx) {
-    const { state, els, putBatch, loadState } = ctx;
+    const { state, els, putBatch, loadState, ensureStageLoaded, STAGES, storage, archiveWord, mergeBackupRecord } = ctx;
+    const getAll = (store) => storage.getAll(state.db, store);
     const data = JSON.parse(await file.text());
     const words = Array.isArray(data.words) ? data.words : [];
     const records = Array.isArray(data.records) ? data.records : [];
-    const existingIds = new Set(state.words.map((w) => w.id));
-    const conflictCount = words.filter((w) => existingIds.has(w.id)).length;
-    if (conflictCount > 0 && !confirm(`导入的词库中有 ${conflictCount} 个词与已有词库 ID 重复，将被覆盖。确定继续？`)) return;
-    await putBatch("words", words);
-    await putBatch("records", records);
+    // 导入旧备份时沿用新版词义与分组，只恢复缺少的历史词。旧快照不能覆盖更新的答题记录。
+    const stages = new Set(words.filter((word) => word.sourceType === "builtin" && STAGES.includes(word.grade))
+      .map((word) => word.grade));
+    await Promise.all([...stages].map(ensureStageLoaded));
+    const existing = new Map((await getAll("words")).map((word) => [word.id, word]));
+    const conflictCount = words.filter((word) => word.sourceType === "custom" && existing.get(word.id)?.sourceType === "custom").length;
+    if (conflictCount && !confirm(`有 ${conflictCount} 个自定义词会被覆盖，确定继续？`)) return;
+    const imported = words.filter((word) => existing.get(word.id)?.sourceType !== "builtin")
+      .map((word) => word.sourceType === "builtin" ? archiveWord(word) : word);
+    await putBatch("words", imported);
+    const current = new Map((await getAll("records")).map((record) => [record.wordId, record]));
+    const restored = records.map((record) => mergeBackupRecord(current.get(record.wordId), record));
+    await putBatch("records", restored);
     await loadState();
-    setImportStatus(els, `已导入 ${words.length} 个词、${records.length} 条记录。${conflictCount > 0 ? `（覆盖 ${conflictCount} 条）` : ""}`);
+    setImportStatus(els, `已导入 ${imported.length} 个词、合并 ${records.length} 条练习记录。`);
   }
 
-  function renderDecks(state, els) {
+  function renderDecks(state, els, stageLabel) {
     const groups = new Map();
     state.words.forEach((word) => {
+      if (word.archived) return;
       const key = `${word.sourceType}|${word.source}|${word.grade}`;
       if (!groups.has(key)) groups.set(key, { ...word, count: 0 });
       groups.get(key).count += 1;
@@ -147,7 +157,7 @@
       <div class="deck-card">
         <div class="deck-card-main">
           <strong>${escapeHtml(deck.source)}</strong>
-          <span class="meta">${escapeHtml(deck.grade)}</span>
+          <span class="meta">${escapeHtml(stageLabel(deck.grade))}</span>
         </div>
         <div class="deck-card-aside">
           <span class="deck-count">${deck.count} 词</span>
@@ -157,38 +167,10 @@
     `).join("");
   }
 
-  function renderWeakList(ctx) {
-    const { state, els, isWrongWord, isSlowWord, priorityScore, getRecord } = ctx;
-    els.weakFilterBtns.forEach((button) => {
-      button.classList.toggle("active", button.dataset.weakFilter === state.weakFilter);
-    });
-    const isTarget = state.weakFilter === "slow" ? isSlowWord : isWrongWord;
-    const label = state.weakFilter === "slow" ? "慢词" : "错词";
-    const words = state.words.filter(isTarget).sort((a, b) => priorityScore(b) - priorityScore(a)).slice(0, 120);
-    if (!words.length) {
-      els.weakList.innerHTML = `<p class='empty-state'>暂无${label}</p>`;
-      return;
-    }
-    els.weakList.innerHTML = words.map((word) => {
-      const record = getRecord(word.id);
-      const countText = state.weakFilter === "slow" ? `慢 ${record.slow}` : `错 ${record.wrong}`;
-      return `<div class="word-chip">
-        <div class="word-chip-head">
-          <strong>${escapeHtml(word.en)}</strong>
-          <span class="word-chip-badge">${countText}</span>
-        </div>
-        <span class="word-chip-zh">${escapeHtml(word.zh)}</span>
-        <span class="word-chip-meta">${escapeHtml(word.grade)} · 掌握 ${record.mastery}%</span>
-      </div>`;
-    }).join("");
-  }
-
   function renderReport(ctx) {
-    const { state, els, STAGES, stageMatches, priorityScore, percent } = ctx;
+    const { state, els, STAGES, stageMatches, priorityScore, percent, getDailyDateKey, stageLabel } = ctx;
     const now = Date.now();
-    const todayStart = new Date();
-    todayStart.setHours(0, 0, 0, 0);
-    const todayTs = todayStart.getTime();
+    const today = getDailyDateKey();
     const stageStats = new Map();
     STAGES.forEach((stage) => stageStats.set(stage, { stage, total: 0, practiced: 0, mastered: 0 }));
     let due = 0;
@@ -210,9 +192,9 @@
         if (record.nextReviewAt <= now) due += 1;
         seenWords.push(word);
       }
-      if (record.lastSeenAt >= todayTs) {
-        todaySeen += record.seen;
-        todayCorrect += record.correct;
+      if (record.daily?.date === today) {
+        todaySeen += record.daily.seen;
+        todayCorrect += record.daily.correct;
       }
     }
     const byStage = [...stageStats.values()].filter((item) => item.total > 0);
@@ -235,7 +217,7 @@
           const pct = item.total ? Math.round((item.practiced / item.total) * 100) : 0;
           return `<div class="report-stage-row">
             <div class="report-stage-info">
-              <strong>${escapeHtml(item.stage)}</strong>
+              <strong>${escapeHtml(stageLabel(item.stage))}</strong>
               <span>${item.practiced}/${item.total} 已练 · ${item.mastered} 已掌握</span>
             </div>
             <div class="report-stage-bar"><div style="width:${pct}%"></div></div>
@@ -249,7 +231,7 @@
   }
 
   function bindDecksEvents(ctx) {
-    const { state, els, storage, loadState, switchView, startSession, resetStreak, renderWeakListFn } = ctx;
+    const { state, els, storage, loadState, resetStreak } = ctx;
     els.parseTextBtn.addEventListener("click", () => {
       state.reviewRows = parseWordsFromText(els.textImport.value);
       if (!state.reviewRows.length) state.reviewRows = [{ en: "", zh: "", pos: "", notes: "" }];
@@ -281,23 +263,12 @@
       await resetStreak("train", els.stageSelect.value);
       await loadState();
     });
-    els.exportBtn.addEventListener("click", () => exportData(state));
+    els.exportBtn.addEventListener("click", () => exportData(state, storage));
     els.importJson.addEventListener("change", () => {
       const file = els.importJson.files?.[0];
-      if (file) importData(file, ctx);
+      if (file) importData(file, ctx).catch(() => setImportStatus(els, "导入失败，请检查备份文件。"));
     });
-    els.weakFilterBtns.forEach((button) => {
-      button.addEventListener("click", () => {
-        state.weakFilter = button.dataset.weakFilter;
-        renderWeakListFn();
-      });
-    });
-    els.trainWeakBtn.addEventListener("click", () => {
-      switchView("train");
-      els.trainingScope.value = state.weakFilter === "slow" ? "slow" : "wrong";
-      els.sessionSize.value = "all";
-      startSession();
-    });
+
   }
 
   return {
@@ -311,7 +282,6 @@
     exportData,
     importData,
     renderDecks,
-    renderWeakList,
     renderReport,
     bindDecksEvents
   };
