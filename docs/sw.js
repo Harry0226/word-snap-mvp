@@ -57,17 +57,25 @@ async function broadcast() {
   }
 }
 
-async function download(signal, notify) {
+async function download(signal, notify, singleBatch = false) {
   const cache = await caches.open(audioName);
-  for (const id of ids) {
-    if (signal.aborted) return;
+  const saved = new Set((await cache.keys()).map(request => request.url));
+  const missing = ids.filter(id => !saved.has(packUrl(id)));
+  // Keep each foreground request short even when a complete download takes minutes.
+  const batch = singleBatch ? missing.slice(0, 3) : missing;
+  async function savePack(id) {
     const key = packUrl(id);
-    if (await cache.match(key)) continue;
     const response = await verified(key, packs[id].hash, signal);
+    if (signal.aborted) return;
     await cache.put(key, response);
     if (notify) await broadcast();
   }
-  if (!signal.aborted) await cache.put(completeKey, new Response(version));
+  for (let i = 0; i < batch.length && !signal.aborted; i += 3) {
+    const results = await Promise.allSettled(batch.slice(i, i + 3).map(savePack));
+    const failed = results.find(result => result.status === "rejected");
+    if (failed) throw failed.reason;
+  }
+  if (!signal.aborted && batch.length === missing.length) await cache.put(completeKey, new Response(version));
 }
 
 self.addEventListener("install", event => {
@@ -103,7 +111,9 @@ self.addEventListener("message", event => {
       break;
     case "offline:pause":
       controller?.abort();
+      if (!job) event.waitUntil(broadcast());
       break;
+    case "offline:batch":
     case "offline:download":
       if (!job) {
         controller = new AbortController();
@@ -111,7 +121,7 @@ self.addEventListener("message", event => {
         job = (async () => {
           await broadcast();
           await cacheShell();
-          await download(controller.signal, true);
+          await download(controller.signal, true, event.data.type === "offline:batch");
         })().catch(error => {
           if (controller.signal.aborted) return;
           lastError = error.name === "QuotaExceededError" ? "space" : "network";

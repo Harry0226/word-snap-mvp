@@ -16,6 +16,14 @@
   const send = type => (navigator.serviceWorker?.controller || registration?.active)?.postMessage({ type });
   const status = () => send("offline:status");
   const ready = () => info?.shellReady && info.loaded === info.total;
+  let downloading = false;
+  let heartbeat;
+  function setDownloading(active) {
+    downloading = active;
+    clearInterval(heartbeat);
+    // Mobile browsers may discard an idle worker between packages.
+    if (active) heartbeat = setInterval(status, 15000);
+  }
 
   function installUI() {
     el("installEntry").hidden = installed;
@@ -37,7 +45,7 @@
     const waiting = registration?.waiting && navigator.serviceWorker.controller;
     text("connectionState", (online ? "已联网" : "当前离线") + (installed ? " · 桌面应用" : " · 浏览器"));
     const done = ready();
-    const busy = info?.busy;
+    const busy = info?.busy || downloading;
     const percent = info ? Math.floor(100 * info.loaded / info.total) : 0;
     const partial = info?.loaded > 0;
     const error = failure || (info?.error === "space" ? "设备空间不足，请释放空间后重试。"
@@ -113,10 +121,14 @@
   el("offlineEntry").addEventListener("click", open);
   el("offlineClose").addEventListener("click", () => el("offlineDialog").close());
   el("offlineDownload").addEventListener("click", () => {
-    if (info.busy) return send("offline:pause");
+    if (downloading || info.busy) {
+      setDownloading(false);
+      return send("offline:pause");
+    }
     navigator.storage?.persist?.().catch(() => {});
+    setDownloading(true);
     el("offlineDownload").disabled = true;
-    send("offline:download");
+    send("offline:batch");
   });
 
   function watch(worker) {
@@ -179,6 +191,10 @@
       if (event.data?.type !== "offline:status" || event.source !== navigator.serviceWorker.controller) return;
       info = event.data;
       failure = "";
+      if (downloading && !info.busy) {
+        if (info.error || ready() || !navigator.onLine) setDownloading(false);
+        else send("offline:batch");
+      }
       if (el("versionStatus").textContent === "正在缓存词库…") text("versionStatus", "");
       render();
     });
