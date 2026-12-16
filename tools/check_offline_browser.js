@@ -21,6 +21,10 @@ const server = http.createServer((req, res) => {
     res.destroy();
     return;
   }
+  if (url.pathname === prefix + "index.html") {
+    res.writeHead(308, { Location: prefix + url.search }).end();
+    return;
+  }
   if (!url.pathname.startsWith(prefix) || !full.startsWith(root + path.sep) || !fs.existsSync(full)) {
     res.writeHead(404).end();
     return;
@@ -68,6 +72,10 @@ async function run() {
     await page.goto(url);
     try {
       await loaded();
+      assert.equal(await ev(async () => {
+        const cached = await caches.match(new URL("./index.html", location.href));
+        return cached.redirected;
+      }), false, "cached start page must support offline navigation without redirects");
       assert.equal(requests.length, 0);
       await shot("home");
       await click("#offlineEntry");

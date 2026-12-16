@@ -33,7 +33,9 @@ async function cacheShell() {
     while (files.length) {
       const path = files.shift();
       if (existing.has(url(path))) continue;
-      const response = await verified(url(path) + "?offline=" + version, shell[path]);
+      // Cloudflare redirects /index.html to /. Redirected responses cannot serve offline navigations.
+      const source = path === "index.html" ? base : url(path);
+      const response = await verified(source + "?offline=" + version, shell[path]);
       await cache.put(url(path), response);
     }
   }
