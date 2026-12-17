@@ -87,7 +87,8 @@ async function run() {
       assert.equal(requests.length, 0);
       assert.equal(await page.locator("#apkEntry").isVisible(), !ios);
       if (!ios) {
-        assert.equal(await ev(() => apkEntry.href), url + "downloads/word-snap.apk");
+        assert.match(await ev(() => apkEntry.href), /\/downloads\/word-snap\.apk\?v=\d+\.\d+$/);
+        assert.equal(await ev(() => apkEntry.href === apkDownload.href), true);
         assert.equal(await ev(async () => Boolean(await caches.match(apkEntry.href))), false);
       }
       await shot("home");

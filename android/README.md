@@ -11,7 +11,9 @@ Use JDK 17, Android SDK platform 35 and Build Tools 35, Node.js, zip, and ffmpeg
 with libopus. Set ANDROID_HOME, JAVA_HOME and put build-tools, JDK bin and ffmpeg
 on PATH. For a release, increment versionCode and versionName in AndroidManifest.xml.
 The APK always embeds a snapshot of docs, including the current voice files. It
-does not update itself from the web.
+does not update itself from the web. Before releasing a new build, update the
+two versioned APK URLs, download names and labels in docs/index.html, the
+attachment name in docs/_headers and the version label in docs/offline.js.
 
 1. Run npm run build:offline.
 2. Run npm run build:android -- --publish-file and then npm run sync.

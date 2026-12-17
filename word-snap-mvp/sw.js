@@ -11,18 +11,20 @@ const completeKey = url("offline-audio/installed");
 const ids = Object.keys(packs);
 const total = ids.reduce((sum, id) => sum + packs[id].bytes, 0);
 
+async function matchesHash(response, hash) {
+  const buffer = await response.clone().arrayBuffer();
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", buffer));
+  return Array.from(digest, b => b.toString(16).padStart(2, "0")).join("") === hash;
+}
+
 async function verified(url, hash) {
   const response = await fetch(url, { cache: "no-store" });
   if (!response.ok) throw new Error("HTTP " + response.status);
-  const buffer = await response.clone().arrayBuffer();
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", buffer));
-  if (Array.from(digest, b => b.toString(16).padStart(2, "0")).join("") !== hash) {
-    throw new Error("integrity");
-  }
+  if (!await matchesHash(response, hash)) throw new Error("integrity");
   return response;
 }
 
-async function cacheShell() {
+async function cacheShell(previous) {
   const cache = await caches.open(shellName);
   const files = Object.keys(shell);
   const existing = new Set((await cache.keys()).map(r => r.url));
@@ -30,6 +32,12 @@ async function cacheShell() {
     while (files.length) {
       const path = files.shift();
       if (existing.has(url(path))) continue;
+      // Keep unchanged textbooks and the dictionary local even on a slow connection.
+      const cached = previous && await previous.match(url(path));
+      if (cached?.ok && !cached.redirected && await matchesHash(cached, shell[path])) {
+        await cache.put(url(path), cached);
+        continue;
+      }
       // Cloudflare redirects /index.html to /. Redirected responses cannot serve offline navigations.
       const source = path === "index.html" ? base : url(path);
       const response = await verified(source + "?offline=" + version, shell[path]);
@@ -66,10 +74,17 @@ async function upgradeAudio(cache) {
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
-    await cacheShell();
+    const oldName = (await caches.keys()).find(name => name.startsWith(prefix + "shell:") && name !== shellName);
+    const previous = oldName && await caches.open(oldName);
+    await cacheShell(previous);
     // A failed upgrade must leave the installed app and its pronunciation pack usable.
     const cache = await caches.open(audioName);
     if (await cache.match(completeKey)) await upgradeAudio(cache);
+    // Pre-reader clients cannot surface the new entry. Switch on their next navigation
+    // without reloading a running lesson. Later releases still use explicit activation.
+    if (previous && await previous.match(url("index.html")) && !await previous.match(url("guided-reading.js"))) {
+      await self.skipWaiting();
+    }
   })());
 });
 

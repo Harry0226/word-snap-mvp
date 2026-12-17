@@ -24,7 +24,16 @@ const apk = fs.readFileSync("downloads/word-snap.apk");
 assert.equal(apk.readUInt32LE(0), 0x04034b50);
 assert(apk.includes(Buffer.from("APK Sig Block 42")));
 assert(apk.length < 25 * 1024 * 1024);
-assert.equal((fs.readFileSync("index.html", "utf8").match(/href="\.\/downloads\/word-snap\.apk" download/g) || []).length, 2);
+const html = fs.readFileSync("index.html", "utf8");
+const manifestXml = fs.readFileSync("../android/AndroidManifest.xml", "utf8");
+const androidVersion = manifestXml.match(/android:versionName="([^"]+)"/)[1];
+assert.equal(html.split(`href="./downloads/word-snap.apk?v=${androidVersion}" download="word-snap-${androidVersion}.apk"`).length, 3);
+assert(fs.readFileSync("_headers", "utf8").includes(`filename="word-snap-${androidVersion}.apk"`));
+// A web deployment must not quietly keep offering an older embedded app.
+for (const file of ["index.html", "app.js", "guided-reading.js", "guided-reading.css", "offline.js", "pronunciation-audio.js"]) {
+  const packaged = execFileSync("unzip", ["-p", "downloads/word-snap.apk", "assets/" + file]);
+  assert(packaged.equals(fs.readFileSync(file)), "Stale APK: " + file + ". Rebuild the signed Android release.");
+}
 const files = new Set();
 for (const id of Object.keys(packs)) {
   const bytes = fs.readFileSync("offline-audio/" + id + ".bin");

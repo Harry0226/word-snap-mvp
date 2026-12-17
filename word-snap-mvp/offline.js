@@ -16,7 +16,7 @@
     el("offlineBadge").dataset.state = "ready";
     label("offlineEntry", "学习数据备份");
     icon("offlineEntry", "upload");
-    text("connectionState", "安卓离线版 · 已内置词库与发音");
+    text("connectionState", "安卓离线版 1.1 · 已内置词库与发音");
     el("offlineEntry").addEventListener("click", () => el("offlineDialog").showModal());
     el("offlineClose").addEventListener("click", () => el("offlineDialog").close());
     return;
@@ -176,7 +176,7 @@
     if (android) {
       text("installHeading", "安卓应用");
       text("installAction", "添加网页版");
-      hint = "已含全部词库和英式发音，无需再下载离线包。网页记录可通过下方备份迁移。";
+      hint = "已含全部词库和英式发音。更新安卓版请直接覆盖安装，无需卸载。网页记录可通过下方备份迁移。";
       if (embedded) hint += "如无法下载，请用系统浏览器打开。";
     }
     text("installHint", hint);
@@ -195,8 +195,8 @@
     el("offlineBadge").dataset.state = error ? "error" : busy ? "busy" : done ? "ready" : "";
     text("offlineBadge", busy ? "下载中 " + percent + "%" : waiting ? "有新版本" : done ? "离线就绪"
       : error ? "未完成" : partial ? "已暂停 " + percent + "%" : info?.shellReady ? "词库已缓存" : "正在准备");
-    label("offlineEntry", busy ? "查看进度" : done || waiting ? "离线管理" : partial ? "继续下载" : android ? "网页离线包" : "下载离线包");
-    icon("offlineEntry", done ? "circle-check" : "cloud-download");
+    label("offlineEntry", busy ? "查看进度" : waiting ? "应用更新" : done ? "离线管理" : partial ? "继续下载" : android ? "网页离线包" : "下载离线包");
+    icon("offlineEntry", waiting ? "refresh-cw" : done ? "circle-check" : "cloud-download");
     for (const id of ["railProgress", "offlineProgress"]) {
       el(id).max = info?.total || 1;
       el(id).value = loaded;
@@ -262,7 +262,10 @@
     if (prompt) install();
   });
   el("installAction").addEventListener("click", install);
-  el("offlineEntry").addEventListener("click", open);
+  el("offlineEntry").addEventListener("click", () => {
+    if (registration?.waiting && navigator.serviceWorker.controller && !downloading() && applyUpdate()) return;
+    open();
+  });
   el("offlineClose").addEventListener("click", () => el("offlineDialog").close());
   el("offlineDownload").addEventListener("click", () => {
     if (downloading()) return pause();
@@ -321,13 +324,15 @@
     render();
   }
 
-  el("updateAction").addEventListener("click", () => {
+  function applyUpdate() {
     if (!registration?.waiting) return checkUpdate(true);
     if (!confirm("将刷新本页并启用新版，未完成的训练会中断。现在更新吗？")) return;
     applying = true;
     render();
     registration.waiting.postMessage({ type: "offline:activate" });
-  });
+    return true;
+  }
+  el("updateAction").addEventListener("click", applyUpdate);
   installUI();
   if (supported) {
     navigator.serviceWorker.addEventListener("message", event => {
