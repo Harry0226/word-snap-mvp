@@ -15,10 +15,11 @@
   <title>代老师带你秒懂词 - 分层刷词训练</title>
   <link rel="stylesheet" href="./styles.css?v=20261216-release1">
   <link rel="stylesheet" href="./offline.css?v=20261216-android1">
+  <link rel="stylesheet" href="./guided-reading.css?v=20261217-guide1">
   <link rel="preload" href="./audio/unlock.mp3" as="audio" type="audio/mpeg">
   <script defer src="./word-data/builtin-manifest.js?v=20261216-g10-books-v1"></script>
   <script defer src="./pronunciation-audio-config.js?v=20261216-g10-books-v1"></script>
-  <script defer src="./pronunciation-audio.js?v=20261216-android1"></script>
+  <script defer src="./pronunciation-audio.js?v=20261217-guide1"></script>
   <script defer src="./asset-loader.js?v=20260715-session-choice-fix"></script>
   <script defer src="./rotation-queue.js?v=20261216-final-review-v1"></script>
   <script defer src="./choice-distractors.js?v=20260724-summer-merge"></script>
@@ -27,14 +28,15 @@
   <script defer src="./daily-learning.js?v=20261216-final-review-v1"></script>
   <script defer src="./word-data/wordbook.js?v=20261022-v1"></script>
   <script defer src="./word-data/listening-bank.js?v=20261022-v1"></script>
-  <script defer src="./utils.js?v=20261125-clean-v1"></script>
+  <script defer src="./utils.js?v=20261217-guide1"></script>
   <script defer src="./storage.js?v=20261216-release1"></script>
   <script defer src="./decks.js?v=20261216-android1"></script>
   <script defer src="./battle.js?v=20261216-release1"></script>
   <script defer src="./quiz.js?v=20261216-release1"></script>
   <script defer src="./learning-flow.js?v=20261216-release1"></script>
   <script defer src="./quiz-availability.js?v=20261216-pwa1"></script>
-  <script defer src="./app.js?v=20261216-release1"></script>
+  <script defer src="./guided-reading.js?v=20261217-guide1"></script>
+  <script defer src="./app.js?v=20261217-guide1"></script>
   <script defer src="./backup.js?v=20261216-android1"></script>
   <script defer src="./offline.js?v=20261216-android1"></script>
 </head>
@@ -75,6 +77,11 @@
           <div class="daily-task-actions">
             <button id="startDailyTaskBtn" type="button">开始今日任务</button>
             <button id="startDueReviewBtn" type="button" class="secondary">复习到期词</button>
+            <button id="readBtn" type="button" aria-haspopup="dialog" aria-controls="readerDialog" disabled>
+              <img src="./assets/icons/headphones.svg" alt="" width="22" height="22">
+              <span>单词带读<small id="readSource"></small></span>
+              <img src="./assets/icons/chevron-right.svg" alt="" width="18" height="18">
+            </button>
           </div>
         </section>
 
@@ -460,6 +467,66 @@
     <button type="button" data-mobile-view="decks">单词书</button>
     <button type="button" data-mobile-view="quiz">刷题</button>
   </div>
+
+  <dialog id="readerDialog" aria-labelledby="readerTitle" data-state="closed">
+    <div class="reader-head">
+      <h2 id="readerTitle"><img src="./assets/icons/headphones.svg" alt="">单词带读</h2>
+      <button type="button" id="readClose" aria-label="关闭带读" title="关闭带读"><img src="./assets/icons/x.svg" alt=""></button>
+    </div>
+    <div class="reader-source">
+      <select id="readStage" aria-label="带读词库"></select>
+      <select id="readSection" aria-label="带读范围"></select>
+    </div>
+    <div class="reader-options">
+      <div class="segmented" role="group" aria-label="带读顺序">
+        <button type="button" class="secondary active" id="readOrdered" aria-pressed="true">正序</button>
+        <button type="button" class="secondary" id="readShuffle" aria-pressed="false">乱序</button>
+      </div>
+      <label><input type="checkbox" id="readWrong">只听错词 <span id="readWrongCount"></span></label>
+    </div>
+    <div class="reader-display">
+      <div class="reader-status" role="status">
+        <span class="reader-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="readStatus"></span>
+      </div>
+      <div id="readWord" lang="en-GB"></div>
+      <div id="readIpa" lang="en-GB"></div>
+      <button type="button" id="readMeaning" aria-label="隐藏释义" title="隐藏释义">
+        <span id="readDefinition"></span><img src="./assets/icons/eye.svg" alt="">
+      </button>
+    </div>
+    <p id="readNotice" hidden></p>
+    <div class="reader-progress">
+      <input type="range" id="readSeek" min="1" max="1" value="1" aria-label="跳转单词">
+      <output for="readSeek" id="readCount"></output>
+    </div>
+    <div class="reader-transport">
+      <button type="button" id="readStart" title="从头播放" aria-label="从头播放"><img src="./assets/icons/rotate-ccw.svg" alt=""></button>
+      <button type="button" id="readPrev" title="上一个词" aria-label="上一个词"><img src="./assets/icons/skip-back.svg" alt=""></button>
+      <button type="button" id="readPlay" title="开始带读" aria-label="开始带读" autofocus><img src="./assets/icons/play.svg" alt=""></button>
+      <button type="button" id="readNext" title="下一个词" aria-label="下一个词"><img src="./assets/icons/skip-forward.svg" alt=""></button>
+      <button type="button" id="readReplay" title="重听当前词" aria-label="重听当前词"><img src="./assets/icons/repeat-1.svg" alt=""></button>
+    </div>
+    <div class="reader-settings">
+      <label>语速
+        <select id="readSpeed">
+          <option value="0.75">0.75 倍</option><option value="0.9">0.9 倍</option>
+          <option value="1" selected>正常</option><option value="1.2">1.2 倍</option><option value="1.5">1.5 倍</option>
+        </select>
+      </label>
+      <label>每词朗读
+        <select id="readTimes">
+          <option value="1">1 遍</option><option value="2">2 遍</option><option value="3">3 遍</option>
+        </select>
+      </label>
+      <label>跟读停顿
+        <select id="readGap">
+          <option value="auto">智能</option><option value="0">连听</option><option value="1">1 秒</option>
+          <option value="2">2 秒</option><option value="3">3 秒</option><option value="5">5 秒</option>
+        </select>
+      </label>
+    </div>
+  </dialog>
 
   <dialog id="offlineDialog" aria-labelledby="offlineTitle">
     <header class="offline-head">

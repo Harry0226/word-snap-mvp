@@ -55,6 +55,7 @@
 
     stop() {
       this.playToken += 1;
+      this.cancelCurrent?.();
       this.audio.pause();
       try {
         this.audio.currentTime = 0;
@@ -79,10 +80,11 @@
       }
     }
 
-    playWord(word) {
+    playWord(word, rate = 1) {
       const src = sourceForWord(word);
       if (!src) return Promise.resolve({ status: "missing" });
       const token = ++this.playToken;
+      this.cancelCurrent?.();
       this.audio.pause();
       this.audio.src = src;
       this.audio.preload = "auto";
@@ -93,6 +95,7 @@
         const finish = (status, error) => {
           if (settled) return;
           settled = true;
+          this.cancelCurrent = null;
           clearTimeout(timeoutId);
           this.audio.removeEventListener("ended", handleEnded);
           this.audio.removeEventListener("error", handleError);
@@ -105,10 +108,12 @@
         const handleEnded = () => finish("played");
         const handleError = () => finish("failed", this.audio.error || new Error("Audio load failed"));
         const timeoutId = setTimeout(() => finish("failed", new Error("Audio playback timed out")), 10000);
+        this.cancelCurrent = () => finish("cancelled");
         this.audio.addEventListener("ended", handleEnded, { once: true });
         this.audio.addEventListener("error", handleError, { once: true });
 
         try {
+          this.audio.playbackRate = rate;
           const attempt = this.audio.play();
           if (attempt && typeof attempt.catch === "function") {
             attempt.catch((error) => {

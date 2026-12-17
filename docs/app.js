@@ -205,6 +205,11 @@ const els = {
 const pronunciationPlayer = new window.WordSnapPronunciationAudio.PronunciationAudioPlayer(
   els.pronunciationAudio
 );
+const guidedReader = window.WordSnapReader.create({
+  player: pronunciationPlayer, storageKey: DB_NAME + ":reader:v1",
+  stageSelect: els.stageSelect, sectionSelect: els.sectionSelect, filter: els.deckFilter,
+  populateSections, readStudyOptions, stageLabel, isWrongWord, bookEntry, loadReaderWords
+});
 
 // Thin storage wrappers preserving clean signatures for sibling modules and tests.
 function tx(storeName, mode = "readonly") { return storage.storeTx(state.db, storeName, mode); }
@@ -216,6 +221,7 @@ function remove(storeName, key) { return storage.remove(state.db, storeName, key
 function clearStore(storeName) { return storage.clearStore(state.db, storeName); }
 
 function setTrainingSessionState(sessionState) {
+  guidedReader.setTrainingActive(sessionState === "playing" || sessionState === "answered");
   if (els.views.train) els.views.train.dataset.sessionState = sessionState;
   if (els.trainerPanel) els.trainerPanel.dataset.sessionState = sessionState;
 }
@@ -553,7 +559,7 @@ function textbookUnitLabel(entry, unit) {
   return `${book} · Unit ${(unit - 1) % UNITS_PER_BOOK + 1}`;
 }
 
-function addBookSections(entry) {
+function addBookSections(entry, select) {
   entry.books.forEach((book, index) => {
     const start = index * UNITS_PER_BOOK;
     const counts = entry.unitCounts.slice(start, start + UNITS_PER_BOOK);
@@ -566,8 +572,22 @@ function addBookSections(entry) {
       const unit = start + i + 1;
       group.append(new Option(`${textbookUnitLabel(entry, unit)} · ${count} 词`, unit));
     });
-    els.sectionSelect.append(group);
+    select.append(group);
   });
+}
+
+function populateSections(select, grade, custom) {
+  const entry = window.WORD_SNAP_BUILTIN_MANIFEST.stages[grade];
+  const { topics, unitCounts, books } = entry || {};
+  const sections = !custom && (topics || unitCounts);
+  const allLabel = books ? `两册全部 · ${entry.count} 词` : topics ? "全部 List" : "全部单元";
+  select.replaceChildren(new Option(allLabel, ""));
+  if (sections && books) addBookSections(entry, select);
+  else if (sections) sections.forEach((item, index) => {
+    const label = topics ? `List ${index + 1} · ${item}` : `Unit ${index + 1} · ${item} 词`;
+    select.add(new Option(label, index + 1));
+  });
+  return Boolean(sections);
 }
 
 function renderStudyOptions() {
@@ -576,20 +596,13 @@ function renderStudyOptions() {
   if (els.sectionSelect.dataset.key === key) return;
   els.sectionSelect.dataset.key = key;
   const entry = window.WORD_SNAP_BUILTIN_MANIFEST.stages[grade];
-  const { topics, unitCounts, books } = entry || {};
+  const { topics, books } = entry || {};
   const custom = els.deckFilter.value === "custom";
-  const sections = !custom && (topics || unitCounts);
+  const sections = populateSections(els.sectionSelect, grade, custom);
   const sortable = !custom && (topics || books || grade === "初中688高频词");
   document.querySelector("#studyOptions").hidden = !sections && !sortable;
   document.querySelector("#sectionField").hidden = !sections;
   document.querySelector("#sectionCaption").textContent = books ? "教材与单元" : topics ? "主题列表" : "复习单元";
-  const allLabel = books ? `两册全部 · ${entry.count} 词` : topics ? "全部 List" : "全部单元";
-  els.sectionSelect.replaceChildren(new Option(allLabel, ""));
-  if (sections && books) addBookSections(entry);
-  else if (sections) sections.forEach((item, index) => {
-    const label = topics ? `List ${index + 1} · ${item}` : `Unit ${index + 1} · ${item} 词`;
-    els.sectionSelect.add(new Option(label, index + 1));
-  });
   els.orderField.hidden = !sortable;
   const saved = readStudyOptions(grade);
   if (sections && saved?.section && [...els.sectionSelect.options].some((o) => o.value === saved.section)) {
@@ -653,15 +666,34 @@ function wordInSection(word, section) {
   return word.unit === section ? word : null;
 }
 
-function getEligibleWords() {
-  const stage = els.stageSelect.value;
-  const filter = els.deckFilter.value;
-  const section = Number(els.sectionSelect.value);
-  const eligible = state.words.filter((word) => {
+function selectWords(words, stage, filter, section) {
+  const eligible = words.filter((word) => {
     const sourceOk = filter === "all" || (filter === "builtin" && word.sourceType === "builtin") || (filter === "custom" && word.sourceType === "custom");
     return sourceOk && stageMatches(word, stage);
   });
-  const selected = section ? eligible.map((word) => wordInSection(word, section)).filter(Boolean) : eligible;
+  return section ? eligible.map((word) => wordInSection(word, section)).filter(Boolean) : eligible;
+}
+
+async function loadReaderWords(stage, filter, section) {
+  await ensureStageLoaded(stage);
+  const rows = await getWordsByStage(stage);
+  const selected = selectWords(rows, stage, filter, section);
+  if (!selected.some((word) => word.sourceType === "custom")) return { words: selected, skipped: 0 };
+
+  // Imported terms borrow an existing recording only when the pronunciation key matches.
+  await prepareWordbookStages();
+  const { normalizeAudioTerm } = window.WordSnapPronunciationAudio;
+  const terms = new Set(state.words.filter((word) => word.sourceType === "builtin")
+    .map((word) => normalizeAudioTerm(word.en)));
+  const words = selected.flatMap((word) => {
+    if (word.sourceType === "builtin") return [word];
+    return terms.has(normalizeAudioTerm(word.en)) ? [{ ...word, sourceType: "builtin" }] : [];
+  });
+  return { words, skipped: selected.length - words.length };
+}
+
+function getEligibleWords() {
+  const selected = selectWords(state.words, els.stageSelect.value, els.deckFilter.value, Number(els.sectionSelect.value));
   if (isOrdered()) selected.sort((a, b) => (a.order || Infinity) - (b.order || Infinity));
   return selected;
 }
@@ -1966,6 +1998,7 @@ function renderAll() {
 
 function renderStats() {
   const eligible = getEligibleWords();
+  guidedReader.updateEntry();
   const realTotal = eligible.length;
   let seen = 0, correct = 0, fast = 0, weakCount = 0;
   for (const word of eligible) {
@@ -2094,7 +2127,7 @@ function bindEvents() {
   quizModule.bindQuizEvents(ctx);
 
   document.addEventListener("keydown", (event) => {
-    if (document.querySelector("#offlineDialog")?.open) return;
+    if (document.querySelector("#offlineDialog[open], #readerDialog[open]")) return;
     if (event.target.matches("input, textarea, select, [contenteditable]")) return;
     if (els.views.train.classList.contains("active") && state.session && !state.session.answered) {
       if (["enToZhChoice", "zhToEnChoice", "audioToZhChoice", "customChoice"].includes(state.session.mode)) {
@@ -2152,6 +2185,7 @@ window.WordSnapInspector = {
       ordered: isOrdered(),
       weakFilter: state.weakFilter,
       offline: document.getElementById("offlineBadge")?.dataset.state || "idle",
+      reading: guidedReader.snapshot(),
       totalWords: Number(els.totalWords.textContent || 0),
       sessionState: els.views.train?.dataset.sessionState || "idle",
       battleState: els.views.battle?.dataset.battleState || "idle",
@@ -2166,13 +2200,15 @@ async function init() {
   setTrainingSessionState("idle");
   bindEvents();
   window.addEventListener("pagehide", () => {
+    guidedReader.pause();
     if (!document.querySelector("#learningFlow").hidden && !state.viewedCompletion) pauseLearningFlow();
   });
   document.addEventListener("WeixinJSBridgeReady", () => {
-    if (els.practiceMode.value === "audioToZhChoice") pronunciationPlayer.prime();
+    if (!document.querySelector("#readerDialog").open && els.practiceMode.value === "audioToZhChoice") pronunciationPlayer.prime();
   }, { once: true });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
+      guidedReader.pause();
       if (!document.querySelector("#learningFlow").hidden && !state.viewedCompletion) pauseLearningFlow();
       document.querySelector("#flowAudio")?.pause();
       clearAllTimers();

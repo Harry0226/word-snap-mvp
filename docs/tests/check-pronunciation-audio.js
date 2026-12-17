@@ -123,6 +123,19 @@ const blockedAudio = {
 };
 
 (async () => {
+  const sample = { en: "brand", sourceType: "builtin" };
+  const first = player.playWord(sample, 0.75);
+  assert.strictEqual(fakeAudio.playbackRate, 0.75);
+  const second = player.playWord(sample, 1.2);
+  assert.strictEqual((await first).status, "cancelled");
+  assert.strictEqual(listeners.size, 2);
+  player.stop();
+  assert.strictEqual((await second).status, "cancelled");
+  assert.strictEqual(listeners.size, 0, "stopping reading must remove pending playback handlers");
+  const training = player.playWord(sample);
+  assert.strictEqual(fakeAudio.playbackRate, 1, "reading speed must not leak into training");
+  listeners.get("ended")();
+  assert.strictEqual((await training).status, "played");
   const blockedPlayer = new audio.PronunciationAudioPlayer(blockedAudio);
   const result = await blockedPlayer.playWord({ en: "brand", sourceType: "builtin" });
   assert.strictEqual(result.status, "blocked", "autoplay denial should become a recoverable UI state");
