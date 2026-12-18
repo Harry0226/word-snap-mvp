@@ -75,6 +75,7 @@
     if (data.streaks.some(s => s.checkInDates && !Array.isArray(s.checkInDates))) return false;
     if (data.quizWrongAnswers.some(q => !Number.isFinite(q.wrongCount))) return false;
     for (const { key, value } of data.meta) {
+      if (key === "companion:v1" && !window.WordSnapBuddy?.valid(value)) return false;
       if (key.startsWith("builtin")) return false;
       if (key.startsWith("dailyTask:") && !Array.isArray(value?.wordIds)) return false;
       if (key.startsWith("studyOptions:") && typeof value?.section !== "string") return false;

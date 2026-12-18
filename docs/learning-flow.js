@@ -343,6 +343,18 @@ function renderLearningFlow(show = false) {
       <div class="flow-summary-weekly"><strong>本周打卡 ${Math.min(count, 5)}/5 天</strong><p>完成 5 天完整打卡即可获得每周奖励</p></div>
       <p class="flow-summary-reminder">可截图发给代老师或学长学姐</p></div>`;
     footer.innerHTML = '<button type="button" id="flowFinish">返回训练</button>';
+    if (window.WordSnapBuddy) {
+      const visit = document.createElement("button");
+      visit.type = "button";
+      visit.className = "secondary";
+      visit.id = "flowBuddy";
+      visit.textContent = "伙伴岛 · 今日 +" + window.WordSnapBuddy.snapshot().earned + " 金币";
+      visit.onclick = () => {
+        footer.querySelector("#flowFinish").click();
+        switchView("buddy");
+      };
+      footer.append(visit);
+    }
     footer.querySelector("#flowFinish").addEventListener("click", async () => {
       overlay.hidden = true;
       if (state.viewedCompletion) state.viewedCompletion = null;

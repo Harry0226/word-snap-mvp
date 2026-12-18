@@ -30,7 +30,12 @@ const androidVersion = manifestXml.match(/android:versionName="([^"]+)"/)[1];
 assert.equal(html.split(`href="./downloads/word-snap.apk?v=${androidVersion}" download="word-snap-${androidVersion}.apk"`).length, 3);
 assert(fs.readFileSync("_headers", "utf8").includes(`filename="word-snap-${androidVersion}.apk"`));
 // A web deployment must not quietly keep offering an older embedded app.
-for (const file of ["index.html", "app.js", "guided-reading.js", "guided-reading.css", "offline.js", "pronunciation-audio.js"]) {
+const characters=Object.keys(shell).filter(f=>f.startsWith("assets/islanders/") && f.endsWith(".png"));
+assert.equal(characters.length,9);
+for (const file of ["index.html", "app.js", "guided-reading.js", "guided-reading.css", "offline.js", "pronunciation-audio.js",
+  ...characters, "assets/islanders/outlines.js", "islanders.js",
+  "buddy.js", "buddy.css", "buddy-scene.js", "vendor/three-0.160.1.min.js", "vendor/three.LICENSE"]) {
+  assert(shell[file], file);
   const packaged = execFileSync("unzip", ["-p", "downloads/word-snap.apk", "assets/" + file]);
   assert(packaged.equals(fs.readFileSync(file)), "Stale APK: " + file + ". Rebuild the signed Android release.");
 }

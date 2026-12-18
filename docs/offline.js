@@ -16,7 +16,7 @@
     el("offlineBadge").dataset.state = "ready";
     label("offlineEntry", "学习数据备份");
     icon("offlineEntry", "upload");
-    text("connectionState", "安卓离线版 1.1 · 已内置词库与发音");
+    text("connectionState", "安卓离线版 1.4 · 已内置词库与发音");
     el("offlineEntry").addEventListener("click", () => el("offlineDialog").showModal());
     el("offlineClose").addEventListener("click", () => el("offlineDialog").close());
     return;

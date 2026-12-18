@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="cc.loc.teacherdai.wordsnap" android:versionCode="2" android:versionName="1.1">
+    package="cc.loc.teacherdai.wordsnap" android:versionCode="5" android:versionName="1.4">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
     <application android:label="秒懂词" android:icon="@drawable/app_icon"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"

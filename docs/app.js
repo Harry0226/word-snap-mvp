@@ -86,6 +86,7 @@ const els = {
   mobileMoreMenu: document.querySelector("#mobileMoreMenu"),
   views: {
     train: document.querySelector("#view-train"),
+    buddy: document.querySelector("#view-buddy"),
     battle: document.querySelector("#view-battle"),
     decks: document.querySelector("#view-decks"),
     wrong: document.querySelector("#view-wrong"),
@@ -503,6 +504,7 @@ async function loadState() {
   state.learningCompletions = new Map(meta.filter((entry) => entry.key?.startsWith("learningCompletion:v1:") && entry.value)
     .map((entry) => [entry.key.slice("learningCompletion:v1:".length), entry.value]));
   state.learningFlow = meta.find((entry) => entry.key === "learningFlow:v1")?.value || null;
+  window.WordSnapBuddy?.init(state.db, meta, getDailyDateKey, switchView);
   if (PAUSED_STAGES.has(state.learningFlow?.report?.grade)) state.learningFlow = null;
   if (state.learningFlow && state.learningFlow.version !== 2 && state.learningFlow.phase !== "done") {
     const flow = state.learningFlow;
@@ -526,6 +528,7 @@ async function loadState() {
 }
 
 function switchView(view) {
+  if (view !== "buddy" && location.hash === "#buddy") history.replaceState(null, "", location.pathname + location.search);
   document.body.dataset.activeView = view;
   els.tabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.view === view));
   els.mobileViewButtons.forEach((button) => {
@@ -533,6 +536,7 @@ function switchView(view) {
   });
   els.mobileMoreButton?.classList.toggle("active", ["battle", "decks", "quiz"].includes(view));
   Object.entries(els.views).forEach(([name, el]) => el.classList.toggle("active", name === view));
+  window.WordSnapBuddy?.visit(view === "buddy");
   if (els.mobileMoreMenu?.matches(":popover-open")) els.mobileMoreMenu.hidePopover();
   renderAll();
   if (view === "quiz") quizModule.updateQuizSizeOptions(moduleContext());
@@ -1658,6 +1662,7 @@ async function recordAnswer(word, isCorrect, isFast, isSlow) {
   Object.assign(record, learningResult);
   state.records.set(word.id, record);
   await put("records", record);
+  if (isCorrect) window.WordSnapBuddy?.reward(word.en, day);
 }
 
 async function skipWord() {
@@ -2067,6 +2072,7 @@ function bindEvents() {
     els.resumeFlowBtn.hidden = !state.learningFlow || state.learningFlow.phase === "done";
   });
   els.tabs.forEach((tab) => tab.addEventListener("click", () => switchView(tab.dataset.view)));
+  document.getElementById("buddyEntry").addEventListener("click", () => switchView("buddy"));
   els.mobileViewButtons.forEach((button) => {
     button.addEventListener("click", () => switchView(button.dataset.mobileView));
   });
@@ -2186,6 +2192,7 @@ window.WordSnapInspector = {
       weakFilter: state.weakFilter,
       offline: document.getElementById("offlineBadge")?.dataset.state || "idle",
       reading: guidedReader.snapshot(),
+      buddy: window.WordSnapBuddy?.snapshot(),
       totalWords: Number(els.totalWords.textContent || 0),
       sessionState: els.views.train?.dataset.sessionState || "idle",
       battleState: els.views.battle?.dataset.battleState || "idle",
@@ -2226,6 +2233,7 @@ async function init() {
     await ensureStageLoaded(els.stageSelect.value);
     await loadState();
     if (state.learningFlow && state.learningFlow.phase !== "done") renderLearningFlow(true);
+    else if (location.hash === "#buddy") switchView("buddy");
   } catch (error) {
     setTrainingFeedback(`初始化失败：${error.message || error}`);
   }

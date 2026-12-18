@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./styles.css?v=20261216-release1">
   <link rel="stylesheet" href="./offline.css?v=20261216-android1">
   <link rel="stylesheet" href="./guided-reading.css?v=20261217-guide1">
+  <link rel="stylesheet" href="./buddy.css?v=20261218-f1">
   <link rel="preload" href="./audio/unlock.mp3" as="audio" type="audio/mpeg">
   <script defer src="./word-data/builtin-manifest.js?v=20261216-g10-books-v1"></script>
   <script defer src="./pronunciation-audio-config.js?v=20261216-g10-books-v1"></script>
@@ -33,12 +34,13 @@
   <script defer src="./decks.js?v=20261216-android1"></script>
   <script defer src="./battle.js?v=20261216-release1"></script>
   <script defer src="./quiz.js?v=20261216-release1"></script>
-  <script defer src="./learning-flow.js?v=20261216-release1"></script>
+  <script defer src="./learning-flow.js?v=20261218-b1"></script>
   <script defer src="./quiz-availability.js?v=20261216-pwa1"></script>
   <script defer src="./guided-reading.js?v=20261217-guide1"></script>
-  <script defer src="./app.js?v=20261217-guide1"></script>
-  <script defer src="./backup.js?v=20261216-android1"></script>
-  <script defer src="./offline.js?v=20261217-android11"></script>
+  <script defer src="./buddy.js?v=20261218-f1"></script>
+  <script defer src="./app.js?v=20261218-b1"></script>
+  <script defer src="./backup.js?v=20261218-b1"></script>
+  <script defer src="./offline.js?v=20261218-android14"></script>
 </head>
 <body data-active-view="train">
   <div class="launch-screen" aria-hidden="true">
@@ -53,6 +55,7 @@
       </div>
       <nav class="tabs" aria-label="主导航">
         <button class="tab active" type="button" data-view="train"><img src="./assets/icons/book-open.svg" alt="" width="16" height="16">训练</button>
+        <button class="tab" type="button" data-view="buddy"><img src="./assets/icons/sparkles.svg" alt="" width="16" height="16">伙伴岛</button>
         <button class="tab" type="button" data-view="battle"><img src="./assets/icons/swords.svg" alt="" width="16" height="16">对战</button>
         <button class="tab" type="button" data-view="decks"><img src="./assets/icons/library.svg" alt="" width="16" height="16">单词书</button>
         <button class="tab" type="button" data-view="wrong"><img src="./assets/icons/bookmark.svg" alt="" width="16" height="16">错词</button>
@@ -82,6 +85,10 @@
               <span>单词带读<small id="readSource"></small></span>
               <img src="./assets/icons/chevron-right.svg" alt="" width="18" height="18">
             </button>
+            <button type="button" id="buddyEntry" class="secondary">
+              <img src="./assets/icons/sparkles.svg" width="18" alt="">伙伴岛
+              <span id="buddyBalance"></span><img src="./assets/icons/chevron-right.svg" width="16" alt="">
+            </button>
           </div>
         </section>
 
@@ -92,7 +99,7 @@
           </div>
           <progress id="railProgress" hidden aria-label="离线下载进度"></progress>
           <div class="offline-actions">
-            <a class="file-button apk-link" id="apkEntry" href="./downloads/word-snap.apk?v=1.1" download="word-snap-1.1.apk" hidden><img src="./assets/icons/download.svg" alt="">安卓下载 1.1</a>
+            <a class="file-button apk-link" id="apkEntry" href="./downloads/word-snap.apk?v=1.4" download="word-snap-1.4.apk" hidden><img src="./assets/icons/download.svg" alt="">安卓下载 1.4</a>
             <button id="installEntry" type="button" aria-haspopup="dialog" class="secondary"><img src="./assets/icons/smartphone.svg" alt=""><span>安装到手机</span></button>
             <button id="offlineEntry" type="button" aria-haspopup="dialog" class="secondary"><img src="./assets/icons/cloud-download.svg" alt=""><span>下载离线包</span></button>
           </div>
@@ -223,6 +230,24 @@
 
         <div id="sessionReport" class="surface session-report" hidden></div>
       </div>
+    </section>
+
+    <section id="view-buddy" class="view" data-state="closed" aria-label="伙伴岛">
+      <div id="island">
+        <div id="buddyScene" aria-label="伙伴岛 3D 场景"></div>
+        <div class="island-head">
+          <div><h2>伙伴岛</h2><span id="islandDate"></span></div>
+          <button id="buddyWallet" type="button" title="金币明细" aria-label="金币明细"></button>
+        </div>
+        <div id="buddyControls"></div>
+        <div id="buddyMessage" role="status" hidden></div>
+        <div id="buddyLoad" role="status">正在准备伙伴岛…</div>
+      </div>
+      <div id="buddyStudio">
+        <div id="buddyTabs" role="group" aria-label="伙伴日常"></div>
+        <div id="buddyPanel"></div>
+      </div>
+      <dialog id="buddyDialog" aria-labelledby="buddyDialogTitle"></dialog>
     </section>
 
     <section id="view-battle" class="view" data-battle-state="idle">
@@ -459,6 +484,7 @@
   <nav class="mobile-nav" aria-label="移动端主导航">
     <button class="mobile-nav-item active" type="button" data-mobile-view="train"><img src="./assets/icons/book-open.svg" alt="" width="20" height="20">训练</button>
     <button class="mobile-nav-item" type="button" data-mobile-view="wrong"><img src="./assets/icons/bookmark.svg" alt="" width="20" height="20">错词</button>
+    <button class="mobile-nav-item" type="button" data-mobile-view="buddy"><img src="./assets/icons/sparkles.svg" alt="" width="20" height="20">伙伴岛</button>
     <button class="mobile-nav-item" type="button" data-mobile-view="report"><img src="./assets/icons/chart-no-axes-combined.svg" alt="" width="20" height="20">报告</button>
     <button class="mobile-nav-item" type="button" data-mobile-more popovertarget="mobileMoreMenu"><img src="./assets/icons/ellipsis.svg" alt="" width="20" height="20">更多</button>
   </nav>
@@ -540,7 +566,7 @@
         <button id="installAction" type="button" class="secondary" hidden>安装</button>
       </div>
       <p id="installHint"></p>
-      <a class="file-button apk-link" id="apkDownload" href="./downloads/word-snap.apk?v=1.1" download="word-snap-1.1.apk" hidden><img src="./assets/icons/download.svg" alt="">下载安卓版 1.1 · 含单词带读</a>
+      <a class="file-button apk-link" id="apkDownload" href="./downloads/word-snap.apk?v=1.4" download="word-snap-1.4.apk" hidden><img src="./assets/icons/download.svg" alt="">下载安卓版 1.4 · 伙伴岛与单词带读</a>
     </section>
     <section class="offline-part" id="downloadPart">
       <div class="offline-strip">

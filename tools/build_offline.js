@@ -20,6 +20,11 @@ const ctx = { window: {} };
 vm.runInNewContext(read("word-data/builtin-manifest.js").toString(), ctx);
 const manifest = ctx.window.WORD_SNAP_BUILTIN_MANIFEST;
 const files = new Set(["index.html", "assets/teacher-approval.png"]);
+for (const file of ["vendor/three-0.160.1.min.js", "vendor/three.LICENSE", "buddy-scene.js"]) files.add(file);
+files.add("islanders.js");
+for (const file of fs.readdirSync(path.join(root,"assets/islanders"))) {
+  if (file === "outlines.js" || file.endsWith(".png")) files.add("assets/islanders/"+file);
+}
 for (const [, file] of read("index.html").toString().matchAll(/(?:src|href)="\.\/([^"?]+)/g)) {
   if (!file.startsWith("downloads/")) files.add(file);
 }
