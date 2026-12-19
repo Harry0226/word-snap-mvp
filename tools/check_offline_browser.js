@@ -85,6 +85,12 @@ async function run() {
         return cached.redirected;
       }), false, "cached start page must support offline navigation without redirects");
       assert.equal(requests.length, 0);
+      assert(await page.locator("#releaseNotice").isVisible());
+      assert(await ev(() => releaseTitle.textContent.endsWith(new URL(apkEntry.href).searchParams.get("v"))));
+      assert.equal(await page.locator("#releaseDownload").isVisible(), !ios);
+      if (!ios) assert(await ev(() => releaseDownload.href === apkEntry.href && releaseDownload.download === apkEntry.download));
+      await click("#releaseDismiss");
+      assert(await page.locator("#releaseNotice").isHidden());
       assert.equal(await page.locator("#apkEntry").isVisible(), !ios);
       if (!ios) {
         assert.match(await ev(() => apkEntry.href), /\/downloads\/word-snap\.apk\?v=\d+\.\d+$/);
@@ -225,12 +231,15 @@ async function run() {
       update = true;
       await click("#updateAction");
       await wait(() => updateAction.textContent.includes("应用更新"));
+      assert.equal(await ev(() => WordSnapInspector.getSnapshot().update), "available");
+      await click("#offlineClose");
       const changed = page.waitForEvent("domcontentloaded");
-      await click("#updateAction");
+      await click("#appUpdateOpen");
       await changed;
       await loaded();
       await wait(() => offlineBadge.textContent === "离线就绪");
       assert.equal(await ev(() => state.records.size), 2);
+      assert(await page.locator("#releaseNotice").isHidden());
       assert.equal(requests.filter(f => f.endsWith("0.bin")).length, 1);
       console.log("updated without re-downloading unchanged audio");
       assert.deepEqual(errors, []);

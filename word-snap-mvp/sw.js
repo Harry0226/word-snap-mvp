@@ -80,9 +80,9 @@ self.addEventListener("install", event => {
     // A failed upgrade must leave the installed app and its pronunciation pack usable.
     const cache = await caches.open(audioName);
     if (await cache.match(completeKey)) await upgradeAudio(cache);
-    // Pre-reader clients cannot surface the new entry. Switch on their next navigation
+    // Pre-listening clients cannot surface the release banner. Switch on their next navigation
     // without reloading a running lesson. Later releases still use explicit activation.
-    if (previous && await previous.match(url("index.html")) && !await previous.match(url("guided-reading.js"))) {
+    if (previous && await previous.match(url("index.html")) && !await previous.match(url("listening.js"))) {
       await self.skipWaiting();
     }
   })());

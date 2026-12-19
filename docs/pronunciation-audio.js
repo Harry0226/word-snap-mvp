@@ -80,8 +80,7 @@
       }
     }
 
-    playWord(word, rate = 1) {
-      const src = sourceForWord(word);
+    playWord(word, rate = 1, src = sourceForWord(word)) {
       if (!src) return Promise.resolve({ status: "missing" });
       const token = ++this.playToken;
       this.cancelCurrent?.();

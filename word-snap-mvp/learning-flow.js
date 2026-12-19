@@ -348,7 +348,9 @@ function renderLearningFlow(show = false) {
       visit.type = "button";
       visit.className = "secondary";
       visit.id = "flowBuddy";
-      visit.textContent = "伙伴岛 · 今日 +" + window.WordSnapBuddy.snapshot().earned + " 金币";
+      const { earned, penalties } = window.WordSnapBuddy.snapshot();
+      const net = earned - penalties;
+      visit.textContent = "伙伴岛 · 今日 " + (net >= 0 ? "+" : "") + net + " 金币";
       visit.onclick = () => {
         footer.querySelector("#flowFinish").click();
         switchView("buddy");

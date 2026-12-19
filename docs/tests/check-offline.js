@@ -27,6 +27,12 @@ assert(apk.length < 25 * 1024 * 1024);
 const html = fs.readFileSync("index.html", "utf8");
 const manifestXml = fs.readFileSync("../android/AndroidManifest.xml", "utf8");
 const androidVersion = manifestXml.match(/android:versionName="([^"]+)"/)[1];
+const release = JSON.parse(fs.readFileSync("downloads/android-version.json", "utf8"));
+assert.deepEqual(release, {
+  versionCode: Number(manifestXml.match(/android:versionCode="(\d+)"/)[1]),
+  versionName: androidVersion, size: apk.length,
+  sha256: require("node:crypto").createHash("sha256").update(apk).digest("hex")
+});
 assert.equal(html.split(`href="./downloads/word-snap.apk?v=${androidVersion}" download="word-snap-${androidVersion}.apk"`).length, 3);
 assert(fs.readFileSync("_headers", "utf8").includes(`filename="word-snap-${androidVersion}.apk"`));
 // A web deployment must not quietly keep offering an older embedded app.
@@ -34,7 +40,7 @@ const characters=Object.keys(shell).filter(f=>f.startsWith("assets/islanders/") 
 assert.equal(characters.length,9);
 for (const file of ["index.html", "app.js", "guided-reading.js", "guided-reading.css", "offline.js", "pronunciation-audio.js",
   ...characters, "assets/islanders/outlines.js", "islanders.js",
-  "buddy.js", "buddy.css", "buddy-scene.js", "vendor/three-0.160.1.min.js", "vendor/three.LICENSE"]) {
+  "buddy.js", "buddy.css", "buddy-scene.js", "offline.css", "learning-flow.js", "listening.js", "vendor/three-0.160.1.min.js", "vendor/three.LICENSE"]) {
   assert(shell[file], file);
   const packaged = execFileSync("unzip", ["-p", "downloads/word-snap.apk", "assets/" + file]);
   assert(packaged.equals(fs.readFileSync(file)), "Stale APK: " + file + ". Rebuild the signed Android release.");

@@ -1579,7 +1579,11 @@ async function answer(value, button) {
   setTrainingFeedback(session.lastAnswerFeedback);
   revealContextSentence(word);
   if (!isCorrect) showWordbookExplanation(word);
-  await recordAnswer(word, isCorrect, isFast, isSlow);
+  const cost = await recordAnswer(word, isCorrect, isFast, isSlow, value !== null);
+  if (cost && state.session === session) {
+    session.lastAnswerFeedback += " · 扣 " + cost + " 金币";
+    setTrainingFeedback(session.lastAnswerFeedback);
+  }
   await syncDailyTaskFromTraining(word, isCorrect, session);
   await recordDailyActivity("train", session.kind === "weak" ? word.grade : session.grade);
   await completePersistentRotationItem(session.rotationKey, word.id);
@@ -1633,7 +1637,7 @@ function feedbackText(word, isCorrect, isFast, isSlow, elapsed) {
   return `正确 · ${seconds} 秒`;
 }
 
-async function recordAnswer(word, isCorrect, isFast, isSlow) {
+async function recordAnswer(word, isCorrect, isFast, isSlow, picked) {
   const record = getRecord(word.id);
   const now = Date.now();
   const learningResult = applyLearningResult(record, {
@@ -1662,7 +1666,7 @@ async function recordAnswer(word, isCorrect, isFast, isSlow) {
   Object.assign(record, learningResult);
   state.records.set(word.id, record);
   await put("records", record);
-  if (isCorrect) window.WordSnapBuddy?.reward(word.en, day);
+  if (isCorrect || picked) return window.WordSnapBuddy?.reward(word.en, day, isCorrect);
 }
 
 async function skipWord() {
@@ -2191,6 +2195,8 @@ window.WordSnapInspector = {
       ordered: isOrdered(),
       weakFilter: state.weakFilter,
       offline: document.getElementById("offlineBadge")?.dataset.state || "idle",
+      update: document.getElementById("appUpdatePart")?.dataset.state ||
+        document.getElementById("appUpdateBar")?.dataset.state || "idle",
       reading: guidedReader.snapshot(),
       buddy: window.WordSnapBuddy?.snapshot(),
       totalWords: Number(els.totalWords.textContent || 0),
@@ -2215,10 +2221,10 @@ async function init() {
   }, { once: true });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
-      guidedReader.pause();
+      if (!guidedReader.backgroundActive()) guidedReader.pause();
       if (!document.querySelector("#learningFlow").hidden && !state.viewedCompletion) pauseLearningFlow();
       document.querySelector("#flowAudio")?.pause();
-      clearAllTimers();
+      if (!guidedReader.backgroundActive()) clearAllTimers();
       return;
     }
     if (getActiveView() === "wrong") renderWeakList();

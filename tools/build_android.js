@@ -64,7 +64,8 @@ try {
   run("aapt2", ["link", "-I", platform, "--manifest", path.join(root, "android/AndroidManifest.xml"),
     "-A", "assets", "-o", "unsigned.apk", "resources.zip"], work);
   run("javac", ["--release", "8", "-encoding", "UTF-8", "-classpath", platform, "-d", "classes",
-    path.join(root, "android/MainActivity.java")], work);
+    ...fs.readdirSync(path.join(root, "android")).filter(f => f.endsWith(".java"))
+      .map(f => path.join(root, "android", f))], work);
   run("jar", ["cf", "classes.jar", "-C", "classes", "."], work);
   run("d8", ["--release", "--min-api", "26", "--lib", platform, "--output", ".", "classes.jar"], work);
   run("zip", ["-q", "unsigned.apk", "classes.dex"], work);
@@ -75,8 +76,16 @@ try {
   if (fs.statSync(output).size > 25 * 1024 * 1024) throw new Error("APK exceeds the Pages file size limit");
   console.log(output, fileHash(output));
   if (process.argv.includes("--publish-file")) {
+    const manifest = fs.readFileSync(path.join(root, "android/AndroidManifest.xml"), "utf8");
+    const release = {
+      versionCode: Number(manifest.match(/android:versionCode="(\d+)"/)[1]),
+      versionName: manifest.match(/android:versionName="([\d.]+)"/)[1],
+      size: fs.statSync(output).size,
+      sha256: fileHash(output)
+    };
     mkdir(path.join(docs, "downloads"));
     fs.copyFileSync(output, path.join(docs, "downloads/word-snap.apk"));
+    fs.writeFileSync(path.join(docs, "downloads/android-version.json"), JSON.stringify(release, null, 2) + "\n");
   }
 } finally {
   fs.rmSync(work, { recursive: true, force: true });

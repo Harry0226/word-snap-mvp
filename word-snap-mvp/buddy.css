@@ -119,7 +119,7 @@ body[data-active-view=buddy] .app-header { width:min(1160px,calc(100% - 48px)); 
 }
 #buddyTabs {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   margin-bottom:26px;
   padding-bottom:10px;
   gap:4px;

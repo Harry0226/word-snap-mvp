@@ -31,7 +31,8 @@
   const motions = [["wave", "招手", "hand", 1], ["jump", "欢呼", "party-popper", 1],
     ["dance", "跳舞", "sparkles", 2], ["love", "比心", "heart", 3]];
   const initial = () => ({
-    version: 2, who: null, aliases: people.map(()=>""), coins: 0, xp: 0, outfits: people.map(()=>"base"),
+    version: 3, who: null, aliases: people.map(()=>""), coins: 0, xp: 0, outfits: people.map(()=>"base"),
+    penalties: 0,
     owned: ["base"], date: "", words: [], earned: 0, visits: 0, ledger: []
   });
   const level = xp => 1 + Math.floor(xp / 100);
@@ -39,7 +40,8 @@
     const list = a => Array.isArray(a) && a.every(x => typeof x === "string");
     if (!v || !list(v.aliases)) return false;
     const count = v.aliases.length;
-    if (v.version === 2 ? count !== people.length : v.version !== undefined || ![4,13].includes(count)) return false;
+    if (v.version === undefined ? ![4,13].includes(count) : ![2,3].includes(v.version) || count !== people.length) return false;
+    if (v.version === 3 && (!Number.isSafeInteger(v.penalties) || v.penalties < 0)) return false;
     return (v.who === null || (Number.isInteger(v.who) && v.who >= 0 && v.who < count))
       && [v.coins, v.xp, v.earned, v.visits].every(x => Number.isSafeInteger(x) && x >= 0)
       && typeof v.date === "string" && list(v.words)
@@ -47,23 +49,28 @@
       && list(v.outfits) && v.outfits.length === v.aliases.length && v.outfits.every(id => v.owned.includes(id))
       && Array.isArray(v.ledger) && v.ledger.every(l => typeof l?.day === "string" && typeof l.what === "string" && Number.isSafeInteger(l.amount));
   }
-  function expand(v) {
+  function expand(v, day) {
     if (!v) return initial();
     if (!valid(v)) throw Error("伙伴存档格式错误");
-    // Old selections were free previews. Never spend a student's coins on migration.
-    if (v.version !== 2) {
+    if (v.version === undefined) {
       const clean = initial();
-      return { ...v, version: 2, who: null,
+      return { ...v, version: 3, penalties: 0, who: null,
         aliases: v.aliases.length === 13 ? v.aliases.slice(4) : clean.aliases,
         outfits: v.outfits.length === 13 ? v.outfits.slice(4) : clean.outfits };
     }
-    return v;
+    if (v.version === 3) return v;
+    // In 1.4 every selected partner cost 300. Refund once, even if the ledger rolled over.
+    const migrated = { ...v, ledger: v.ledger.slice(), version: 3, penalties: 0 };
+    daily(migrated, day || v.date);
+    if (v.who !== null) pay(migrated, price, "首次选择返还");
+    return migrated;
   }
   function daily(s, day) {
     if (s.date < day) {
       s.date = day;
       s.words = [];
       s.earned = 0;
+      s.penalties = 0;
     }
   }
   function pay(s, amount, what) {
@@ -88,9 +95,19 @@
       if (bonus) pay(s, bonus, s.words.length + " 词奖励");
       return true;
     }
+    if (type === "mistake") {
+      if (!s.coins || s.date !== day) return false;
+      const cost = Math.min(2, s.coins);
+      s.penalties += cost;
+      pay(s,-cost,"刷词选错");
+      return true;
+    }
     if (type === "unlock") {
-      if (s.who !== null || !Number.isInteger(id) || !people[id] || s.coins < price) return false;
-      pay(s, -price, "解锁" + people[id][0]);
+      if (action.who !== s.who || !Number.isInteger(id) || !people[id] || id === s.who) return false;
+      if (s.who !== null) {
+        if (s.coins < price) return false;
+        pay(s, -price, "更换为" + people[id][0]);
+      }
       s.who = id;
       return true;
     }
@@ -139,20 +156,23 @@
   // Read-modify-write in a single transaction, including when two tabs are open.
   function transact(action) {
     return new Promise((resolve, reject) => {
-      const tx = db.transaction("meta", action ? "readwrite" : "readonly");
+      const tx = db.transaction("meta", "readwrite");
       const store = tx.objectStore("meta");
       const get = store.get(KEY);
-      let value, changed;
+      let value, changed, cost = 0;
       get.onsuccess = () => {
-        value = expand(get.result?.value);
+        const saved = get.result?.value;
+        value = expand(saved, today());
         daily(value, today());
+        const before = value.coins;
         changed = action && update(value, action, action.day || today());
-        if (changed) store.put({ key: KEY, value });
+        if (action?.type === "mistake") cost = before-value.coins;
+        if (changed || (saved && saved.version !== 3)) store.put({ key: KEY, value });
       };
       tx.oncomplete = () => {
         s = value;
         balance();
-        resolve(changed);
+        resolve(action?.type === "mistake" ? cost : changed);
       };
       tx.onabort = () => reject(tx.error);
     });
@@ -167,15 +187,17 @@
     today = date;
     go = switchView;
     const saved = meta.find(m => m.key === KEY)?.value;
-    s = valid(saved) ? expand(saved) : initial();
+    s = valid(saved) ? expand(saved, today()) : initial();
+    if (valid(saved) && saved.version !== 3) transact().catch(() => { $("buddyBalance").textContent = "金币未保存"; });
     daily(s, today());
     balance();
     if (view.classList.contains("active")) visit(true);
   }
-  function reward(word, day) {
+  function reward(word, day, correct = true) {
     if (!db) return;
-    transact({ type: "learn", id: word, day }).then(changed => {
+    return transact({ type: correct ? "learn" : "mistake", id: word, day }).then(changed => {
       if (changed && active) render();
+      return correct ? 0 : changed;
     }).catch(() => { $("buddyBalance").textContent = "金币未保存"; });
   }
   function message(text) {
@@ -248,32 +270,38 @@
     return src ? '<img class="b-photo" alt="" src="' + src + '">' : '<span class="b-photo"></span>';
   }
   function friends() {
-    const short = Math.max(0,price-s.coins);
-    return '<div class="b-row"><h3>选择学习伙伴</h3><span class="b-price">每位 ' + money(price) + '</span></div>' +
+    const first = s.who === null;
+    const short = first ? 0 : Math.max(0,price-s.coins);
+    return '<div class="b-row"><h3>' + (first ? '选择学习伙伴' : '更换学习伙伴') +
+      '</h3><span class="b-price">' + (first ? '首次免费' : '每次 ' + money(price)) + '</span></div>' +
       '<div class="b-friends b-nine">' + people.map(([name, job, line, color], i) =>
         button("preview:" + i, thumb("person", i) + '<b>' + name + '</b><small>' + job + '</small>' +
           (focus === i ? '<i>' + icon("check") + '</i>' : ""), "b-friend",
         'style="--tint:' + color + '" aria-pressed="' + (i === focus) + '"')).join("") + '</div>' +
-      '<div class="b-pick"><p class="b-note">只能选择一位伙伴，解锁后不能更换</p>' +
-      (short ? button("train", "还差 " + short + " 金币，去刷词" + icon("arrow-right"), "b-main")
-        : button("choose", "解锁" + people[focus][0] + " " + money(price), "b-main", scene ? "" : "disabled")) + "</div>";
+      '<div class="b-pick"><p class="b-note">每次更换需 300 金币，换回原伙伴也一样</p>' +
+      (focus === s.who ? button("tab:home", "返回当前伙伴", "b-main")
+        : short ? button("train", "还差 " + short + " 金币，去刷词" + icon("arrow-right"), "b-main")
+        : button("choose", first ? "免费选择" + people[focus][0] : "换成" + people[focus][0] + " " + money(price), "b-main", scene ? "" : "disabled")) + "</div>";
   }
   function confirmPartner() {
-    if (s.who !== null || s.coins < price || !scene) return;
+    const first = s.who === null;
+    const cost = first ? 0 : price;
+    if (focus === s.who || s.coins < cost || !scene) return;
     const name = people[focus][0];
-    dialog("确认解锁" + name + "？", '<div class="b-confirm">' + thumb("person",focus) +
-      '<div>' + money(price) + '<p>解锁后还剩 ' + (s.coins-price) + ' 金币</p></div></div>' +
-      '<p>只能选择一位学习伙伴。确认后不能更换，但可以改昵称和换装。</p>',
-      button("unlock:"+focus, "确认解锁" + name, "b-main") + button("close", "再想想", "b-cancel"));
+    dialog((first ? "选择" : "换成") + name + "？", '<div class="b-confirm">' + thumb("person",focus) +
+      '<div>' + (first ? "首次免费" : money(cost)) + '<p>剩余 ' + (s.coins-cost) + ' 金币</p></div></div>' +
+      '<p>之后每次更换伙伴，包括换回原伙伴，都需要 300 金币。默契值和已购衣服会保留。</p>',
+      button("unlock:"+focus, first ? "确认免费选择" : "确认更换", "b-main") + button("close", "再想想", "b-cancel"));
+    modal.dataset.from = String(s.who);
   }
   function home() {
     const n = s.words.length;
-    return '<div class="b-row"><h3>今日收获</h3><span>已获 ' + money(s.earned) + '</span></div>' +
+    return '<div class="b-row"><h3>今日收获</h3><span>获得 ' + money(s.earned) + ' · 扣除 ' + money(s.penalties) + '</span></div>' +
       '<div class="b-metrics"><div><strong>' + n + '</strong> 词</div><span>累计学习 ' + s.visits + ' 天</span></div>' +
       '<div class="b-tasks">' + steps.map(([goal, bonus]) => '<div class="b-task ' + (n >= goal ? "met" : "") + '">' +
         '<span>答对 ' + goal + ' 词</span><progress max="' + goal + '" value="' + Math.min(goal, n) + '"></progress>' +
         (n >= goal ? icon("check") + '已领' : '+' + money(bonus)) + '</div>').join("") + '</div>' +
-      '<p class="b-note">每个词每天首次答对 +1 金币 · +1 默契</p>' +
+      '<p class="b-note">每日每词首次答对 +1 金币、+1 默契，选错 −2 金币</p>' +
       button("train", '去刷词' + icon("arrow-right"), "b-main") +
       '<h4>互动</h4><div class="b-actions">' + motions.map(([id, label, glyph, min]) => {
         const locked = level(s.xp) < min;
@@ -301,13 +329,8 @@
     if (!active) return;
     view.dataset.state = scene ? "ready" : "loading";
     if (s.who === null) tab = "friends";
-    else {
-      if (tab === "friends") {
-        tab = "home";
-        if (modal.querySelector('[data-b^="unlock:"]')) modal.close();
-      }
-      focus = s.who;
-    }
+    else if (tab !== "friends") focus = s.who;
+    if (modal.open && modal.querySelector('[data-b^="unlock:"]') && modal.dataset.from !== String(s.who)) modal.close();
     view.dataset.tab = tab;
     view.dataset.selected = s.who ?? "";
     const i = tab === "friends" ? focus : s.who;
@@ -323,7 +346,7 @@
         '</span><div class="b-xp"><progress max="100" value="' + s.xp % 100 + '"></progress>' + s.xp % 100 + ' / 100</div>') +
       '</div>' + (preview ? tool("next", "chevron-right", "下一位伙伴") : "");
     $("buddyTabs").hidden = s.who === null;
-    $("buddyTabs").innerHTML = [["home", "日常", "heart"], ["food", "小食铺", "cooking-pot"], ["dress", "衣橱", "shirt"]]
+    $("buddyTabs").innerHTML = [["home", "日常", "heart"], ["food", "小食铺", "cooking-pot"], ["dress", "衣橱", "shirt"], ["friends","换伙伴","users-round"]]
       .map(([id, name, glyph]) => button("tab:" + id, icon(glyph) + name, "", 'aria-pressed="' + (tab === id) + '"')).join("");
     $("buddyPanel").innerHTML = ({ home, friends, food: snacks, dress: wardrobe })[tab]();
   }
@@ -333,7 +356,7 @@
     modal.showModal();
   }
   function wallet() {
-    dialog("我的金币", '<div class="b-wallet">' + money(s.coins) + '</div><p>每个英文词当天首次答对得 1 金币。累计答对 20、50、100 个不同词，分别再得 5、10、25 金币。</p>' +
+    dialog("我的金币", '<div class="b-wallet">' + money(s.coins) + '</div><p>每个英文词当天首次答对得 1 金币。累计答对 20、50、100 个不同词，分别再得 5、10、25 金币。刷词每选错一次扣 2 金币，最低扣至 0。「不会」和跳过不扣。</p>' +
       '<h4>最近收支</h4><div class="b-log">' + (s.ledger.map(l => '<div><span>' + esc(l.day.slice(5)) + '</span>' + esc(l.what) +
       '<b>' + (l.amount > 0 ? "+" : "") + Number(l.amount) + '</b></div>').join("") || '暂无收支') + '</div>', '');
   }
@@ -346,7 +369,7 @@
       button(!canSpend ? "train" : (eat ? "feed:" : "purchase:") + id, canSpend ? (eat ? "兑换并喂食" : "确认兑换") : "去刷词赚金币", "b-main"));
   }
   function act(id) {
-    if (!active || !scene || s.who === null) return;
+    if (!active || !scene || s.who === null || tab === "friends") return;
     scene.play(id);
     message(id === "wave" ? people[s.who][2] :
       id === "pat" ? "收到你的鼓励啦！" : id === "jump" ? "击掌！" : id === "love" ? "今天也有好好努力呢！" : "");
@@ -360,7 +383,7 @@
       modal.close();
       if (!changed) {
         tab = s.who === null ? "friends" : "home";
-        message(type === "unlock" && s.who !== null ? "已解锁" + people[s.who][0] : "余额或伙伴已变化，请重新确认");
+        message("余额或伙伴已变化，请重新确认");
       } else done();
       render();
       if (level(s.xp) > before) message("默契升级 · Lv." + level(s.xp));
@@ -388,13 +411,13 @@
       case "close": modal.close(); break;
       case "tab": changeTab(id); break;
       case "prev": case "next": case "preview": {
-        if (s.who !== null) break;
+        if (tab !== "friends") break;
         focus = id ? Number(id) : (focus + (op === "next" ? 1 : -1) + people.length) % people.length;
         message(""); render(); scene?.play("wave"); break;
       }
       case "choose": confirmPartner(); break;
       case "unlock":
-        if (modal.open && Number(id) === focus) commit("unlock", focus, () => {
+        if (modal.open && modal.dataset.from === String(s.who) && Number(id) === focus) commit("unlock", focus, () => {
           changeTab("home"); message("今天也一起加油吧！"); scene?.play("jump");
         });
         break;
@@ -420,7 +443,7 @@
   });
   root.WordSnapBuddy = { init, visit, reward, valid, snapshot: () => ({
     ...view.dataset, name: s.who === null ? "" : alias(s.who), balance: s.coins, today: s.words.length,
-    earned: s.earned, xp: s.xp, level: level(s.xp), outfit: s.outfits[s.who], owned: [...s.owned],
+    earned: s.earned, penalties: s.penalties, xp: s.xp, level: level(s.xp), outfit: s.outfits[s.who], owned: [...s.owned],
     preview: focus, price, motion: scene?.motion()
   }) };
 })(typeof window === "undefined" ? globalThis : window);

@@ -17,23 +17,46 @@ for (let i=2;i<=259;i++) {
   if(i===100) assert.equal(s.earned,140);
 }
 assert.equal(s.coins,299);
+assert(play("unlock",1));
 assert(!play("unlock",0));
-assert.equal(s.who,null);
+assert.equal(s.who,1);
 assert(play("learn","word260"));
 assert.equal(s.coins,300);
 for(const id of [-1,9,0.5,"0"]) assert(!play("unlock",id));
 for(let id=0;id<9;id++) {
-  const exact = structuredClone(s);
-  assert(update(exact,{type:"unlock",id},day));
+  const exact = initial();
+  assert(update(exact,{type:"unlock",id,who:null},day));
   assert.equal(exact.coins,0);
   assert.equal(exact.who,id);
-  assert.equal(exact.ledger[0].amount,-300);
   assert(valid(exact));
-  exact.coins=900;
-  for(let other=0;other<9;other++) assert(!update(exact,{type:"unlock",id:other},day));
-  assert.equal(exact.coins,900);
-  assert.equal(exact.who,id);
+  exact.coins=600;
+  const other=(id+1)%9;
+  assert(!update(exact,{type:"unlock",id:other,who:null},day));
+  assert(!update(exact,{type:"unlock",id,who:id},day));
+  assert(update(exact,{type:"unlock",id:other,who:id},day));
+  assert.equal(exact.coins,300);
+  assert(update(exact,{type:"unlock",id,who:other},day));
+  assert.equal(exact.coins,0);
+  assert.equal(exact.ledger[0].amount,-300);
 }
+const wallet={...initial(),coins:5};
+for (const balance of [3,1,0]) {
+  assert(update(wallet,{type:"mistake"},day));
+  assert.equal(wallet.coins,balance);
+}
+assert(!update(wallet,{type:"mistake"},day));
+assert.equal(wallet.penalties,5);
+assert(update(wallet,{type:"learn",id:"make"},"2026-12-19"));
+assert.equal(wallet.penalties,0);
+assert.equal(wallet.coins,1);
+const old={...s,version:2,who:0,coins:9};
+delete old.penalties;
+const migrated=expand(old,day);
+assert.equal(migrated.coins,309);
+assert.equal(migrated.who,0);
+assert.equal(expand(migrated,day).coins,309);
+assert.equal(expand({...old,who:null},day).coins,9);
+assert(!valid({...migrated,penalties:-1}));
 assert(play("unlock",0));
 assert.equal(s.earned,300);
 assert(play("name","夏天"));
@@ -74,7 +97,7 @@ for (const count of [4,13]) {
   assert.equal(current.aliases.length,9);
   assert.equal(current.aliases[8],count===4?"":"夏天");
   assert.equal(current.outfits[8],count===4?"base":"jacket");
-  assert(update(current,{type:"unlock",id:8},"2026-12-19"));
-  assert.equal(current.coins,120);
+  assert(update(current,{type:"unlock",id:8,who:null},"2026-12-19"));
+  assert.equal(current.coins,420);
 }
-console.log("Partner island: single paid unlock, two legacy formats, rewards, daily rollover and purchases passed");
+console.log("Partner island: free first pick, paid switches, migration, wrong picks, rewards and purchases passed");

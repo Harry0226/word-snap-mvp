@@ -61,7 +61,7 @@ async function run() {
         await startSession({wordIds:[getEligibleWords()[0].id]});
       });
       await wait(() => state.session?.timingReady);
-      await ev(() => answer(state.session.current, [...els.choices.children].find(b => b.dataset.correct==="true")));
+      await ev(() => [...els.choices.children].find(b => b.dataset.choiceId === state.session.current.id).click());
       await wait(() => document.querySelector("#flowBuddy") && state.session === null);
     };
     await once();
@@ -98,6 +98,13 @@ async function run() {
     }
     await click("next");
     assert.equal((await read()).preview,0);
+    await click("choose");
+    assert.match(await page.textContent("#buddyDialog"),/首次免费/);
+    await click("unlock:0");
+    await wait(()=>WordSnapInspector.getSnapshot().buddy.selected==="0");
+    assert.equal((await read()).balance,1);
+    await click("tab:friends");
+    await click("preview:1");
     assert.match(await page.textContent("#buddyPanel"),/还差 299 金币/);
     assert.equal(await page.locator('[data-b="choose"]').count(),0);
     await click("train");
@@ -109,9 +116,10 @@ async function run() {
       await put("meta",record);
     });
     await open();
+    await click("tab:friends");
     await click("preview:1");
     await click("choose");
-    assert.match(await page.textContent("#buddyDialog"),/不能更换/);
+    assert.match(await page.textContent("#buddyDialog"),/300 金币/);
     await shot("front-confirm");
     await page.click("#buddyDialog .b-cancel");
     assert.equal((await read()).balance,341);
@@ -119,7 +127,8 @@ async function run() {
     await click("unlock:1");
     await wait(()=>WordSnapInspector.getSnapshot().buddy.balance===41);
     assert.equal((await read()).selected,"1");
-    assert.equal(await page.locator('.b-friend,[data-b="next"],[data-b="turn"],[data-b="tab:friends"]').count(),0);
+    assert.equal(await page.locator('.b-friend,[data-b="next"],[data-b="turn"]').count(),0);
+    assert.equal(await page.locator('[data-b="tab:friends"]').count(),1);
     await wait(()=>WordSnapInspector.getSnapshot().buddy.motion==="idle");
     const scene = await page.locator("#buddyScene canvas").boundingBox();
     const touch = y => page.touchscreen.tap(scene.x+scene.width/2,scene.y+scene.height*y);
@@ -190,8 +199,19 @@ async function run() {
     assert.equal((await read()).selected,"1");
     assert.equal((await read()).name,"风铃");
     assert.equal((await read()).outfit,"jacket");
+    await click("train");
+    await ev(async () => {
+      els.practiceMode.value = "enToZhChoice";
+      await startSession({wordIds:[getEligibleWords()[0].id]});
+    });
+    await wait(() => state.session?.timingReady);
+    await ev(() => [...els.choices.children].find(b => b.dataset.choiceId !== state.session.current.id &&
+      b.dataset.choiceEnglish !== normalizeEnglishWord(state.session.current.en)).click());
+    await wait(() => WordSnapInspector.getSnapshot().buddy.balance === 0);
+    await wait(() => state.session?.lastAnswerFeedback.includes("扣 2 金币"));
+    assert.equal((await read()).penalties,2);
     assert.deepEqual(errors, []);
-    console.log("Training, settlement, front-only interactions, paid unlock, wardrobe, food, backup restore, duplicate credit and offline reload passed.");
+    console.log("Training, settlement, free choice, paid switch, wardrobe, food, backup restore, duplicate credit, offline reload and penalty passed.");
   } finally { await browser.close(); }
 }
 run().catch(error=>{console.error(error);process.exitCode=1;});

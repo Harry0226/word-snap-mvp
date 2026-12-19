@@ -24,6 +24,8 @@ public final class MainActivity extends Activity {
     private static final int PICK = 1, SAVE = 2;
     private static final String ORIGIN = "https://appassets.androidplatform.net/";
     private WebView web;
+    private AppUpdates updates;
+    private ListeningService.Bridge listening;
     private ValueCallback<Uri[]> chooser;
     private String pendingJson;
 
@@ -52,8 +54,12 @@ public final class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
+        settings.setBlockNetworkLoads(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
         web.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView view, String url) {
+                if (url.startsWith(ORIGIN)) updates.pageReady();
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return !request.getUrl().toString().equals(ORIGIN + "index.html");
             }
@@ -89,10 +95,20 @@ public final class MainActivity extends Activity {
             }
         });
         web.addJavascriptInterface(new Backup(), "WordSnapAndroid");
+        updates = new AppUpdates(this, web);
+        web.addJavascriptInterface(updates, "WordSnapUpdates");
+        listening = new ListeningService.Bridge(this, web);
+        web.addJavascriptInterface(listening, "WordSnapListening");
+        if (UpdateJob.ACTION.equals(getIntent().getAction())) updates.open();
         web.loadUrl(ORIGIN + "index.html");
     }
 
-    // All browser resources are APK assets. No network or filesystem permissions.
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (UpdateJob.ACTION.equals(intent.getAction())) updates.open();
+    }
+
+    // Only the native updater uses the network. The WebView still runs entirely from APK assets.
     private WebResourceResponse asset(String path, String range) throws IOException {
         String type = "application/octet-stream";
         if (path.endsWith(".html")) type = "text/html";
@@ -185,6 +201,6 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onPause() { web.onPause(); super.onPause(); }
-    @Override protected void onResume() { super.onResume(); web.onResume(); }
-    @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
+    @Override protected void onResume() { super.onResume(); web.onResume(); updates.resume(); }
+    @Override protected void onDestroy() { listening.release(); web.destroy(); super.onDestroy(); }
 }

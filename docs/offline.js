@@ -14,13 +14,87 @@
     el("installEntry").hidden = el("installPart").hidden = el("downloadPart").hidden = true;
     text("offlineBadge", "离线就绪");
     el("offlineBadge").dataset.state = "ready";
-    label("offlineEntry", "学习数据备份");
-    icon("offlineEntry", "upload");
-    text("connectionState", "安卓离线版 1.4 · 已内置词库与发音");
-    el("offlineEntry").addEventListener("click", () => el("offlineDialog").showModal());
+    const updates = window.WordSnapUpdates;
+    const openPanel = () => {
+      if (!el("offlineDialog").open) el("offlineDialog").showModal();
+      el("offlineDialog").scrollTop = 0;
+    };
+    label("offlineEntry", "应用更新与备份");
+    icon("offlineEntry", "refresh-cw");
+    text("offlineTitle", "应用更新与备份");
+    text("connectionState", "已内置词库与发音");
+    el("offlineEntry").addEventListener("click", openPanel);
     el("offlineClose").addEventListener("click", () => el("offlineDialog").close());
+    if (!updates) return;
+    el("appUpdatePart").hidden = false;
+    el("appUpdateOpen").addEventListener("click", openPanel);
+    el("appUpdateNotify").addEventListener("click", () => updates.notifications());
+    el("appUpdateCheck").addEventListener("click", () => updates.check());
+    const refresh = () => {
+      const state = el("appUpdatePart").dataset.state;
+      if (!document.hidden && navigator.onLine && (state === "current" || state === "offline")) updates.check();
+    };
+    window.addEventListener("online", refresh);
+    setInterval(refresh, 30 * 60 * 1000);
+    el("appUpdateAction").addEventListener("click", () => {
+      if (el("appUpdatePart").dataset.state === "ready") updates.install();
+      else updates.download();
+    });
+    window.wordSnapUpdate = (state, current, next, size, percent, canInstall, alerts, show) => {
+      const ready = state === "ready", busy = state === "downloading", checking = state === "checking";
+      const status = {
+        checking: "正在检查更新…",
+        current: "已是最新版本。联网打开时会自动检查更新。",
+        offline: "暂时无法检查更新，仍可离线学习。请联网后重试。",
+        available: "下载后由系统确认安装，保留学习记录。建议使用无线网络。",
+        downloading: percent < 100 ? "正在下载 " + percent + "% · " + mb(size) : "正在验证安装包…",
+        failed: "下载或校验失败，原版本未受影响。请检查网络和剩余空间后重试。",
+        ready: canInstall ? "安装包已验证。安装会重启应用，请先完成本轮练习。"
+          : "安装包已验证。请在系统设置中允许秒懂词安装应用，然后返回这里继续。"
+      };
+      el("appUpdatePart").dataset.state = state;
+      text("connectionState", "安卓离线版 " + current + " · 已内置词库与发音");
+      text("appUpdateTitle", next ? "新版 " + next : "版本更新");
+      text("appUpdateInfo", status[state]);
+      el("appUpdateInfo").dataset.error = state === "failed";
+      el("appUpdateProgress").hidden = !busy;
+      el("appUpdateProgress").value = percent;
+      el("appUpdateCheck").disabled = busy || checking;
+      el("appUpdateAction").hidden = !next || busy || checking;
+      text("appUpdateAction", ready ? canInstall ? "安装更新" : "前往授权安装" :
+        state === "failed" ? "重新下载" : "下载更新 · " + mb(size));
+      text("appUpdateAlerts", alerts ? "已开启新版通知" : "后台发现新版时通知我");
+      text("appUpdateNotify", alerts ? "通知设置" : "开启通知");
+      el("appUpdateBar").hidden = !next;
+      text("appUpdateLabel", "秒懂词 " + next + (ready ? " 待安装" : busy ? " · " + percent + "%" : " 可更新"));
+      text("offlineBadge", next ? ready ? "待安装" : "有新版本" : "离线就绪");
+      if (show) openPanel();
+    };
     return;
   }
+  function showRelease() {
+    const link = el("apkEntry");
+    const version = new URL(link.href).searchParams.get("v");
+    const key = "word-snap:release:" + location.pathname.replace(/index\.html$/, "");
+    try { if (localStorage.getItem(key) === version) return; } catch { /* Private tab */ }
+    text("releaseTitle", "安卓版 App 已更新至 " + version);
+    if (ios) {
+      text("releaseSummary", "网页版也已支持「磨耳朵」，可连续听英文和中文释义。");
+    } else if (embedded && android) {
+      text("releaseSummary", "新增英汉磨耳朵和锁屏播放。请用系统浏览器打开，直接覆盖安装。");
+    } else {
+      const download = el("releaseDownload");
+      download.href = link.href;
+      download.download = link.download;
+      download.hidden = false;
+    }
+    el("releaseNotice").hidden = false;
+    el("releaseDismiss").addEventListener("click", () => {
+      el("releaseNotice").hidden = true;
+      try { localStorage.setItem(key, version); } catch { /* Dismiss for this page only. */ }
+    });
+  }
+  showRelease();
   const supported = isSecureContext && "serviceWorker" in navigator && "caches" in window &&
     /^https?:$/.test(location.protocol);
   let installed = standalone.matches || Boolean(navigator.standalone);
@@ -176,7 +250,7 @@
     if (android) {
       text("installHeading", "安卓应用");
       text("installAction", "添加网页版");
-      hint = "已含全部词库和英式发音。更新安卓版请直接覆盖安装，无需卸载。网页记录可通过下方备份迁移。";
+      hint = "已含全部词库和英式发音。1.4 及更早版本请直接覆盖安装一次，不要卸载。之后可在应用内更新。网页记录可通过下方备份迁移。";
       if (embedded) hint += "如无法下载，请用系统浏览器打开。";
     }
     text("installHint", hint);
@@ -187,6 +261,10 @@
     const waiting = registration?.waiting && navigator.serviceWorker?.controller;
     text("connectionState", (online ? "已联网" : "当前离线") + (installed ? " · 桌面应用" : " · 浏览器"));
     const busy = downloading();
+    el("appUpdateBar").hidden = !waiting || busy || applying;
+    text("appUpdateLabel", "秒懂词新版已就绪");
+    text("appUpdateOpen", "应用更新");
+    el("appUpdateBar").dataset.state = waiting ? "available" : "idle";
     const done = ready() && !busy;
     const loaded = (info?.loaded || 0) + transferred;
     const percent = done ? 100 : info ? Math.min(99, Math.floor(100 * loaded / info.total)) : 0;
@@ -310,7 +388,9 @@
     }
   }
 
+  let lastCheck = Date.now();
   async function checkUpdate(manual = false) {
+    lastCheck = Date.now();
     if (!registration) return register();
     if (registration.installing || registration.waiting) return render();
     if (manual) text("versionStatus", "正在检查更新…");
@@ -333,6 +413,7 @@
     return true;
   }
   el("updateAction").addEventListener("click", applyUpdate);
+  el("appUpdateOpen").addEventListener("click", applyUpdate);
   installUI();
   if (supported) {
     navigator.serviceWorker.addEventListener("message", event => {
@@ -353,7 +434,14 @@
       else render();
     });
     window.addEventListener("pageshow", status);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) status(); });
+    const refresh = () => {
+      if (document.hidden || !navigator.onLine || downloading() || applying) return;
+      if (Date.now() - lastCheck >= 5 * 60 * 1000) checkUpdate();
+    };
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) { status(); refresh(); }
+    });
+    setInterval(refresh, 30 * 60 * 1000);
     register();
   } else {
     failure = "当前环境不支持离线缓存，在线训练和学习备份仍可使用。";

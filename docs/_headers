@@ -36,5 +36,8 @@
 
 /downloads/word-snap.apk
   Content-Type: application/vnd.android.package-archive
-  Content-Disposition: attachment; filename="word-snap-1.4.apk"
+  Content-Disposition: attachment; filename="word-snap-1.6.apk"
   Cache-Control: public, max-age=0, must-revalidate
+
+/downloads/android-version.json
+  Cache-Control: no-store
