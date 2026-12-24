@@ -1,16 +1,18 @@
 # Word Snap for Android
 
 This application runs only packaged assets on a fixed local HTTPS origin in Android
-System WebView. The native updater uses the network, and the system speech engine
+System WebView. The native updater and uncached Bai recordings use the network. The system speech engine
 may need to download Mandarin voice data before its first playback. The browser,
 PWA and APK have independent databases. The full JSON backup in the offline panel
 is the transfer format. A restore replaces the local records after confirmation.
 
 ## Listening
 
-The app reads English from packaged Ogg recordings. For Chinese, install a
-Mandarin voice in Android text-to-speech settings for offline playback. The
-foreground media service owns the bilingual playlist, handles headset pause,
+The official pack reads English from packaged Ogg recordings. For Chinese,
+install a Mandarin voice in Android text-to-speech settings for offline playback.
+The optional 柏老师 pack uses recorded MP3s for both languages, including
+on the lock screen. A group needs both recordings for each word to be selectable.
+The foreground media service owns the bilingual playlist, handles headset pause,
 audio focus and the sleep deadline, and stops when the player closes. Verify
 screen-off playback and airplane mode after preparing the device voice.
 
@@ -31,7 +33,7 @@ The home-screen web app continues to update separately via its service worker.
 Use JDK 17, Android SDK platform 35 and Build Tools 35, Node.js, zip, and ffmpeg
 with libopus. Set ANDROID_HOME, JAVA_HOME and put build-tools, JDK bin and ffmpeg
 on PATH. For a release, increment versionCode and versionName in AndroidManifest.xml.
-The APK always embeds a snapshot of docs, including the current voice files.
+Both APKs embed the current app shell and all official English recordings.
 Before releasing a new build, update the
 two versioned APK URLs, download names and labels in docs/index.html, the
 attachment name in docs/_headers. The installed version is read from Android.
@@ -46,6 +48,26 @@ attachment name in docs/_headers. The installed version is read from Android.
 5. Publish both directories, including downloads/word-snap.apk and its generated
    downloads/android-version.json together. Never reuse a published versionCode.
    Check both hosts for a matching SHA-256 and test the in-app upgrade flow.
+
+## 柏老师 voice pack in 1.7
+
+The standard upgrade includes the English and Chinese sample, the full catalog
+and SHA-256 checksums for every clip. For the first playback of each recording,
+the native loader requests the MP3 from the production site, falls back to
+GitHub Pages if needed, verifies the bytes and stores them in private app
+storage. WebView and the background listening service share these recordings.
+Version 1.6 will only install an APK up to 25 MiB served directly from the
+original download path. Keep the update metadata and standard APK together.
+
+Run `npm run build:android -- --bai` for a separate fully offline edition.
+It has the same ID, version code and signing certificate. Distribute the large
+`output/android/word-snap-bai.apk` as a separate release asset. Its build checks
+the packaged recordings against the source bytes.
+
+For the persistent data test run `node tools/check_bai_upgrade.js docs/downloads/word-snap.apk`
+with Playwright available. It loads the real 1.6 and current APK web assets on
+the Android WebView origin, with an isolated Chrome user profile. A device test
+also needs to check audio, app updates and lock screen controls.
 
 ## Signing
 

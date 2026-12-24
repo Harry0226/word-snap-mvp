@@ -12,6 +12,7 @@
     ["阿力", "力量教练", "每天练一点，记忆力也能变强。", "#d7e9f5"]
   ];
   const price = 300;
+  const voicePrice = 5000;
   const food = [
     ["apple", "脆甜苹果", 8, 12, "#ffebde"],
     ["rice", "海苔饭团", 15, 25, "#e7f2e8"],
@@ -32,7 +33,7 @@
     ["dance", "跳舞", "sparkles", 2], ["love", "比心", "heart", 3]];
   const initial = () => ({
     version: 3, who: null, aliases: people.map(()=>""), coins: 0, xp: 0, outfits: people.map(()=>"base"),
-    penalties: 0,
+    penalties: 0, baiVoiceOwned: false, voiceId: "official",
     owned: ["base"], date: "", words: [], earned: 0, visits: 0, ledger: []
   });
   const level = xp => 1 + Math.floor(xp / 100);
@@ -42,6 +43,10 @@
     const count = v.aliases.length;
     if (v.version === undefined ? ![4,13].includes(count) : ![2,3].includes(v.version) || count !== people.length) return false;
     if (v.version === 3 && (!Number.isSafeInteger(v.penalties) || v.penalties < 0)) return false;
+    // Older companion backups have neither voice field.
+    if (v.baiVoiceOwned !== undefined || v.voiceId !== undefined) {
+      if (typeof v.baiVoiceOwned !== "boolean" || !(v.voiceId === "official" || (v.voiceId === "bai" && v.baiVoiceOwned))) return false;
+    }
     return (v.who === null || (Number.isInteger(v.who) && v.who >= 0 && v.who < count))
       && [v.coins, v.xp, v.earned, v.visits].every(x => Number.isSafeInteger(x) && x >= 0)
       && typeof v.date === "string" && list(v.words)
@@ -100,6 +105,17 @@
       const cost = Math.min(2, s.coins);
       s.penalties += cost;
       pay(s,-cost,"刷词选错");
+      return true;
+    }
+    if (type === "voice") {
+      if (id !== "official" && id !== "bai") return false;
+      if (id === "bai" && !s.baiVoiceOwned) {
+        if (action.redeem !== true || !action.available || s.coins < voicePrice) return false;
+        pay(s, -voicePrice, "柏老师语音包");
+        s.baiVoiceOwned = true;
+      }
+      if ((s.voiceId || "official") === id) return false;
+      s.voiceId = id;
       return true;
     }
     if (type === "unlock") {
@@ -178,8 +194,21 @@
     });
   }
   function balance() {
+    view.dataset.baiVoiceOwned = String(!!s.baiVoiceOwned);
     $("buddyBalance").innerHTML = s.who === null && !s.coins ? "选择伙伴" : money(s.coins);
     $("buddyWallet").innerHTML = money(s.coins) + icon("info");
+  }
+  function voiceState() {
+    return { owned: !!s.baiVoiceOwned, selected: s.voiceId || "official", price: voicePrice, balance: s.coins };
+  }
+  async function refreshVoice() {
+    await transact();
+    return voiceState();
+  }
+  async function selectVoice(id, redeem = false, words = []) {
+    const available = id === "bai" && words.length > 0 && root.WordSnapBai?.ready(words);
+    await transact({ type: "voice", id, redeem, available });
+    return voiceState();
   }
   function init(database, meta, date, switchView) {
     if (db) return;
@@ -441,9 +470,9 @@
     if (document.hidden) scene?.pause();
     else { scene?.resume(); refresh().catch(() => message("读取进度失败")); }
   });
-  root.WordSnapBuddy = { init, visit, reward, valid, snapshot: () => ({
+  root.WordSnapBuddy = { init, visit, reward, valid, voiceState, refreshVoice, selectVoice, snapshot: () => ({
     ...view.dataset, name: s.who === null ? "" : alias(s.who), balance: s.coins, today: s.words.length,
     earned: s.earned, penalties: s.penalties, xp: s.xp, level: level(s.xp), outfit: s.outfits[s.who], owned: [...s.owned],
-    preview: focus, price, motion: scene?.motion()
+    preview: focus, price, motion: scene?.motion(), voice: voiceState()
   }) };
 })(typeof window === "undefined" ? globalThis : window);

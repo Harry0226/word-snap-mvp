@@ -19,6 +19,12 @@ function emit(file, bytes) {
 const ctx = { window: {} };
 vm.runInNewContext(read("word-data/builtin-manifest.js").toString(), ctx);
 const manifest = ctx.window.WORD_SNAP_BUILTIN_MANIFEST;
+// file:// cannot fetch JSON. Only a local direct-open session requests this script.
+// The online browser and the APK use the live JSON catalog instead.
+if (!check && fs.existsSync(path.join(root, "audio/bai-v1/catalog.json"))) {
+  const data = JSON.parse(read("audio/bai-v1/catalog.json"));
+  emit("audio/bai-v1/catalog.js", "window.WORD_SNAP_BAI_CATALOG = " + JSON.stringify(data) + ";\n");
+}
 const files = new Set(["index.html", "assets/teacher-approval.png"]);
 for (const file of ["vendor/three-0.160.1.min.js", "vendor/three.LICENSE", "buddy-scene.js"]) files.add(file);
 files.add("islanders.js");

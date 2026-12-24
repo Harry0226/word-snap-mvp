@@ -5,3 +5,7 @@
 *.p12
 *.apk.idsig
 /output/
+/node_modules/
+/.wrangler/
+/.ruff_cache/
+__pycache__/

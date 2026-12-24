@@ -4,7 +4,12 @@ const crypto = require("crypto");
 
 const projectRoot = path.resolve(__dirname, "..");
 const sourceRoot = path.join(projectRoot, "docs");
-const mirrorRoot = path.join(projectRoot, "word-snap-mvp");
+const mirrorRoot = process.env.WORD_SNAP_MIRROR
+  ? path.resolve(process.env.WORD_SNAP_MIRROR)
+  : path.join(projectRoot, "word-snap-mvp");
+if (mirrorRoot === sourceRoot || mirrorRoot.startsWith(sourceRoot + path.sep)) {
+  throw new Error("镜像目录不能位于 docs 内。");
+}
 const checkOnly = process.argv.includes("--check");
 const ignoredTopLevel = new Set([".wrangler"]);
 
@@ -14,6 +19,7 @@ function walkFiles(root, relative = "") {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     if (!relative && ignoredTopLevel.has(entry.name)) return [];
     const child = path.join(relative, entry.name);
+    if (child.startsWith("audio/bai-v1/") && !/\/(?:catalog\.js(?:on)?|[0-9a-f]{16}\.mp3)$/.test(child) && !entry.isDirectory()) return [];
     return entry.isDirectory() ? walkFiles(root, child) : [child];
   });
 }

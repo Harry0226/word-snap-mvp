@@ -21,6 +21,10 @@
   Cache-Control: public, max-age=31536000, immutable
   Content-Type: audio/mpeg
 
+/audio/bai-v1/catalog.json
+  Cache-Control: no-cache
+  Content-Type: application/json
+
 /sw.js
   Cache-Control: no-cache
 
@@ -36,7 +40,7 @@
 
 /downloads/word-snap.apk
   Content-Type: application/vnd.android.package-archive
-  Content-Disposition: attachment; filename="word-snap-1.6.apk"
+  Content-Disposition: attachment; filename="word-snap-1.7.apk"
   Cache-Control: public, max-age=0, must-revalidate
 
 /downloads/android-version.json

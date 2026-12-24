@@ -108,7 +108,8 @@ public final class MainActivity extends Activity {
         if (UpdateJob.ACTION.equals(intent.getAction())) updates.open();
     }
 
-    // Only the native updater uses the network. The WebView still runs entirely from APK assets.
+    // The WebView keeps its original appassets origin. Only the native audio loader
+    // may fetch checksum-pinned MP3 files from outside the APK.
     private WebResourceResponse asset(String path, String range) throws IOException {
         String type = "application/octet-stream";
         if (path.endsWith(".html")) type = "text/html";
@@ -117,9 +118,12 @@ public final class MainActivity extends Activity {
         else if (path.endsWith(".png")) type = "image/png";
         else if (path.endsWith(".svg")) type = "image/svg+xml";
         else if (path.endsWith(".webmanifest")) type = "application/manifest+json";
+        else if (path.endsWith(".json")) type = "application/json";
         else if (path.endsWith(".mp3")) type = "audio/mpeg";
         else if (path.endsWith(".ogg")) type = "audio/ogg";
-        InputStream input = getAssets().open(path);
+        InputStream input = BaiAudio.isClip(path)
+                ? new ByteArrayInputStream(BaiAudio.read(getApplicationContext(), path))
+                : getAssets().open(path);
         if (!type.startsWith("audio/")) {
             return new WebResourceResponse(type, type.equals("image/png") ? null : "utf-8", input);
         }
@@ -152,6 +156,10 @@ public final class MainActivity extends Activity {
     }
 
     public final class Backup {
+        @JavascriptInterface public boolean baiBundled() {
+            return BaiAudio.bundled(getApplicationContext());
+        }
+
         @JavascriptInterface public void saveJson(String json, boolean fullBackup) {
             runOnUiThread(() -> {
                 if (pendingJson != null || json == null || isFinishing() || isDestroyed()) return;

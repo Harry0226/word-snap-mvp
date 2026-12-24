@@ -22,7 +22,8 @@
     label("offlineEntry", "应用更新与备份");
     icon("offlineEntry", "refresh-cw");
     text("offlineTitle", "应用更新与备份");
-    text("connectionState", "已内置词库与发音");
+    const audioStatus = window.WordSnapAndroid.baiBundled?.() === false ? "官方发音已内置，柏老师录音首次播放需联网" : "已内置词库与发音";
+    text("connectionState", audioStatus);
     el("offlineEntry").addEventListener("click", openPanel);
     el("offlineClose").addEventListener("click", () => el("offlineDialog").close());
     if (!updates) return;
@@ -53,7 +54,7 @@
           : "安装包已验证。请在系统设置中允许秒懂词安装应用，然后返回这里继续。"
       };
       el("appUpdatePart").dataset.state = state;
-      text("connectionState", "安卓离线版 " + current + " · 已内置词库与发音");
+      text("connectionState", "安卓离线版 " + current + " · " + audioStatus);
       text("appUpdateTitle", next ? "新版 " + next : "版本更新");
       text("appUpdateInfo", status[state]);
       el("appUpdateInfo").dataset.error = state === "failed";
@@ -79,9 +80,9 @@
     try { if (localStorage.getItem(key) === version) return; } catch { /* Private tab */ }
     text("releaseTitle", "安卓版 App 已更新至 " + version);
     if (ios) {
-      text("releaseSummary", "网页版也已支持「磨耳朵」，可连续听英文和中文释义。");
+      text("releaseSummary", "单词带读和磨耳朵新增柏老师中英语音包，可免费试听。");
     } else if (embedded && android) {
-      text("releaseSummary", "新增英汉磨耳朵和锁屏播放。请用系统浏览器打开，直接覆盖安装。");
+      text("releaseSummary", "请用系统浏览器打开并覆盖安装，保留学习记录和金币。不要卸载旧版。");
     } else {
       const download = el("releaseDownload");
       download.href = link.href;

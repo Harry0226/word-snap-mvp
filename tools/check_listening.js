@@ -39,7 +39,7 @@ async function test() {
     assert.deepEqual(await page.evaluate(() => spoken.slice(0, 2)), [["make", "制作", "zh-CN"], ["around", "周围", "zh-CN"]]);
     await click("readPlay");
     assert.equal((await snapshot()).state, "paused");
-    assert.deepEqual(await page.evaluate(() => Array.from(readVoice.options, o => o.text)), ["官方"]);
+    assert.deepEqual(await page.evaluate(() => Array.from(readVoice.options, o => [o.value, o.text])), [["official", "官方"], ["bai", "柏老师"]]);
     await click("readClose");
     await click("readBtn");
     await wait(() => readerDialog.dataset.state === "ready");

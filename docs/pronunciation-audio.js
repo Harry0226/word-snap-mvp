@@ -106,7 +106,10 @@
         };
         const handleEnded = () => finish("played");
         const handleError = () => finish("failed", this.audio.error || new Error("Audio load failed"));
-        const timeoutId = setTimeout(() => finish("failed", new Error("Audio playback timed out")), 10000);
+        const timeoutId = setTimeout(() => {
+          this.audio.pause();
+          finish("failed", new Error("Audio playback timed out"));
+        }, src.startsWith("./audio/bai-v1/") ? 30000 : 10000);
         this.cancelCurrent = () => finish("cancelled");
         this.audio.addEventListener("ended", handleEnded, { once: true });
         this.audio.addEventListener("error", handleError, { once: true });
@@ -125,22 +128,18 @@
       });
     }
 
-    prefetch(words, limit = 4) {
-      const sources = (words || [])
-        .map(sourceForWord)
-        .filter(Boolean)
-        .filter((source) => {
-          if (this.prefetched.has(source)) return false;
-          this.prefetched.add(source);
-          return true;
-        })
-        .slice(0, limit);
-      sources.forEach((source) => {
-        if (typeof fetch !== "function") return;
-        fetch(source, { cache: "force-cache", credentials: "same-origin" }).catch(() => {
-          this.prefetched.delete(source);
-        });
-      });
+    prefetch(words, limit = 4, source = sourceForWord) {
+      if (typeof fetch !== "function") return;
+      for (const word of words || []) {
+        if (limit <= 0) break;
+        const url = source(word);
+        if (!url || this.prefetched.has(url)) continue;
+        this.prefetched.add(url);
+        limit--;
+        fetch(url, { cache: "force-cache", credentials: "same-origin" }).then(response => {
+          if (!response.ok) this.prefetched.delete(url);
+        }).catch(() => this.prefetched.delete(url));
+      }
     }
   }
 

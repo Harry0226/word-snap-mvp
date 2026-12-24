@@ -14,6 +14,9 @@ import android.webkit.WebView;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 // The WebView can be suspended on screen lock. Keep the queue, timing and both voices
 // in the foreground service until the user stops listening or the playlist finishes.
@@ -78,8 +81,10 @@ public final class ListeningService extends Service {
     private int token, index, round, repeats, gap, serial;
     private long deadline;
     private float speed;
-    private boolean loop, once, ended, voiceReady, retried;
+    private boolean loop, once, ended, voiceReady, retried, recorded;
     private MediaPlayer player;
+    private final ExecutorService playbackIO = Executors.newFixedThreadPool(3);
+    private Future<?> loading, prefetch;
     private MediaSession media;
     private AudioFocusRequest focus;
     private TextToSpeech voice;
@@ -132,7 +137,9 @@ public final class ListeningService extends Service {
         speed = (float)Math.max(.75, Math.min(1.5, options.optDouble("speed", 1)));
         loop = options.optBoolean("loop");
         once = options.optBoolean("once");
-        if (rows == null || rows.optJSONArray(index) == null || !"official".equals(options.optString("voice"))) {
+        String pack = options.optString("voice");
+        recorded = "bai".equals(pack);
+        if (rows == null || rows.optJSONArray(index) == null || !(recorded || "official".equals(pack))) {
             finish("error");
             return START_NOT_STICKY;
         }
@@ -144,6 +151,11 @@ public final class ListeningService extends Service {
                 return START_NOT_STICKY;
             }
             if (deadline > 0) main.postDelayed(() -> finish("sleep"), Math.max(0, deadline - System.currentTimeMillis()));
+            if (recorded) {
+                voiceReady = true;
+                play();
+                return START_NOT_STICKY;
+            }
             int request = serial;
             main.postDelayed(timeout, 15000);
             voice = new TextToSpeech(this, status -> main.post(() -> prepareVoice(request, status)));
@@ -224,28 +236,85 @@ public final class ListeningService extends Service {
         if (bridge != null) bridge.send(token, phase, index, round);
     }
 
-    private void play() {
+    private void play() { playClip(false); }
+
+    private void playClip(boolean chinese) {
         if (ended) return;
         if (deadline > 0 && System.currentTimeMillis() >= deadline) { finish("sleep"); return; }
         int request = ++serial;
-        String src = rows.optJSONArray(index).optString(0);
-        if (!src.matches("[.]/audio/en-gb-v1/[a-f0-9]{16}[.]ogg")) { finish("error"); return; }
+        JSONArray row = rows.optJSONArray(index);
+        String src = row == null ? "" : row.optString(chinese ? 1 : 0);
+        String pattern = recorded
+                ? "[.]/audio/bai-v1/" + (chinese ? "zh" : "en") + "/[a-f0-9]{16}[.]mp3"
+                : "[.]/audio/en-gb-v1/[a-f0-9]{16}[.]ogg";
+        if (!src.matches(pattern)) { finish("error"); return; }
         wake.acquire(90000);
-        try (AssetFileDescriptor file = getAssets().openFd(src.substring(2))) {
-            send("en");
-            updateNotification();
+        if (!chinese) updateNotification();
+        if (!recorded) {
+            prepare(request, false, src.substring(2), null);
+            return;
+        }
+
+        send("preparing");
+        Context context = getApplicationContext();
+        loading = playbackIO.submit(() -> {
+            try {
+                byte[] bytes = BaiAudio.read(context, src.substring(2));
+                main.post(() -> prepare(request, chinese, null, bytes));
+            } catch (Exception ex) {
+                main.post(() -> { if (active(request)) finish("error"); });
+            }
+        });
+        // While English plays fetch its translation, then the next English clip.
+        // A prefetch failure is retried on demand and never changes the voice.
+        int next = index;
+        if (chinese && round >= repeats) next = index + 1 < rows.length() ? index + 1 : (loop ? 0 : -1);
+        JSONArray nextRow = next < 0 || (once && chinese) ? null : rows.optJSONArray(next);
+        if (nextRow != null) {
+            String ahead = nextRow.optString(chinese ? 0 : 1);
+            if (ahead.startsWith("./") && BaiAudio.isClip(ahead.substring(2))) {
+                prefetch = playbackIO.submit(() -> {
+                    try { BaiAudio.read(context, ahead.substring(2)); } catch (Exception ignored) { }
+                });
+            }
+        }
+    }
+
+    private boolean active(int request) {
+        return !ended && serial == request && bridge != null && owner == bridge
+                && token == bridge.token && !bridge.closed;
+    }
+
+    private void prepare(int request, boolean chinese, String asset, byte[] bytes) {
+        if (!active(request)) return;
+        if (deadline > 0 && System.currentTimeMillis() >= deadline) { finish("sleep"); return; }
+        try {
             player = new MediaPlayer();
             player.setAudioAttributes(AUDIO);
-            player.setDataSource(file.getFileDescriptor(), file.getStartOffset(), file.getLength());
-            player.setOnErrorListener((mp, what, extra) -> { if (request == serial) finish("error"); return true; });
+            if (bytes != null) {
+                player.setDataSource(BaiAudio.source(bytes));
+            } else {
+                try (AssetFileDescriptor file = getAssets().openFd(asset)) {
+                    player.setDataSource(file.getFileDescriptor(), file.getStartOffset(), file.getLength());
+                }
+            }
+            player.setOnErrorListener((mp, what, extra) -> { if (active(request)) finish("error"); return true; });
             player.setOnCompletionListener(mp -> {
-                if (request != serial || ended) return;
+                if (!active(request) || mp != player) return;
                 releasePlayer();
-                speak(request);
+                if (chinese) afterChinese(String.valueOf(request));
+                else if (recorded) playClip(true);
+                else speak(request);
             });
-            player.prepare();
-            player.setPlaybackParams(player.getPlaybackParams().setSpeed(speed));
-            player.start();
+            player.setOnPreparedListener(mp -> {
+                if (!active(request) || mp != player) return;
+                try {
+                    send(chinese ? "zh" : "en");
+                    mp.setPlaybackParams(mp.getPlaybackParams().setSpeed(speed));
+                    mp.start();
+                } catch (RuntimeException ex) { finish("error"); }
+            });
+            player.prepareAsync();
         } catch (Exception ex) { finish("error"); }
     }
 
@@ -272,7 +341,7 @@ public final class ListeningService extends Service {
         serial++;
         main.removeCallbacks(timeout);
         releasePlayer();
-        voice.stop();
+        if (voice != null) voice.stop();
         index = Math.min(rows.length() - 1, Math.max(0, index + amount));
         round = 1;
         play();
@@ -286,13 +355,18 @@ public final class ListeningService extends Service {
     }
 
     private void releasePlayer() {
+        // A shared download can still populate the cache. Its callback cannot
+        // start a player once this request's serial number has changed.
+        if (loading != null) loading.cancel(false);
+        if (prefetch != null) prefetch.cancel(false);
+        loading = prefetch = null;
         if (player != null) player.release();
         player = null;
     }
 
     private void reset() {
         ended = true;
-        retried = voiceReady = false;
+        retried = voiceReady = recorded = false;
         serial++;
         main.removeCallbacksAndMessages(null);
         releasePlayer();
@@ -302,6 +376,7 @@ public final class ListeningService extends Service {
 
     @Override public void onDestroy() {
         reset();
+        playbackIO.shutdown();
         unregisterReceiver(unplug);
         getSystemService(AudioManager.class).abandonAudioFocusRequest(focus);
         media.release();

@@ -15,12 +15,13 @@
   <title>代老师带你秒懂词 - 分层刷词训练</title>
   <link rel="stylesheet" href="./styles.css?v=20261216-release1">
   <link rel="stylesheet" href="./offline.css?v=20261220-release16">
-  <link rel="stylesheet" href="./guided-reading.css?v=20261220-1">
+  <link rel="stylesheet" href="./guided-reading.css?v=20261224-release17">
   <link rel="stylesheet" href="./buddy.css?v=20261219-f2">
   <link rel="preload" href="./audio/unlock.mp3" as="audio" type="audio/mpeg">
   <script defer src="./word-data/builtin-manifest.js?v=20261216-g10-books-v1"></script>
   <script defer src="./pronunciation-audio-config.js?v=20261216-g10-books-v1"></script>
-  <script defer src="./pronunciation-audio.js?v=20261220-1"></script>
+  <script defer src="./pronunciation-audio.js?v=20261224-release17"></script>
+  <script defer src="./bai-voice.js?v=20261224-release17"></script>
   <script defer src="./asset-loader.js?v=20260715-session-choice-fix"></script>
   <script defer src="./rotation-queue.js?v=20261216-final-review-v1"></script>
   <script defer src="./choice-distractors.js?v=20260724-summer-merge"></script>
@@ -36,12 +37,12 @@
   <script defer src="./quiz.js?v=20261216-release1"></script>
   <script defer src="./learning-flow.js?v=20261219-b2"></script>
   <script defer src="./quiz-availability.js?v=20261216-pwa1"></script>
-  <script defer src="./listening.js?v=20261220-1"></script>
-  <script defer src="./guided-reading.js?v=20261220-1"></script>
-  <script defer src="./buddy.js?v=20261219-f2"></script>
+  <script defer src="./listening.js?v=20261224-release17"></script>
+  <script defer src="./guided-reading.js?v=20261224-release17"></script>
+  <script defer src="./buddy.js?v=20261224-release17"></script>
   <script defer src="./app.js?v=20261220-1"></script>
   <script defer src="./backup.js?v=20261218-b1"></script>
-  <script defer src="./offline.js?v=20261220-release16"></script>
+  <script defer src="./offline.js?v=20261224-release17"></script>
 </head>
 <body data-active-view="train">
   <div class="launch-screen" aria-hidden="true">
@@ -69,7 +70,7 @@
       <img src="./assets/icons/smartphone.svg" alt="" width="22" height="22">
       <div>
         <strong id="releaseTitle"></strong>
-        <span id="releaseSummary">新增英汉磨耳朵、锁屏播放和应用内更新。旧版请直接覆盖安装，不要卸载。</span>
+        <span id="releaseSummary">单词带读和磨耳朵新增柏老师语音包。安卓请直接覆盖安装，保留学习记录和金币，不要卸载。</span>
       </div>
       <a id="releaseDownload" class="file-button apk-link" hidden><img src="./assets/icons/download.svg" alt="">下载新版</a>
       <button id="releaseDismiss" class="secondary" type="button" title="关闭本次更新提示" aria-label="关闭本次更新提示"><img src="./assets/icons/x.svg" alt="" width="18" height="18"></button>
@@ -115,7 +116,7 @@
           </div>
           <progress id="railProgress" hidden aria-label="离线下载进度"></progress>
           <div class="offline-actions">
-            <a class="file-button apk-link" id="apkEntry" href="./downloads/word-snap.apk?v=1.6" download="word-snap-1.6.apk" hidden><img src="./assets/icons/download.svg" alt="">安卓下载 1.6</a>
+            <a class="file-button apk-link" id="apkEntry" href="./downloads/word-snap.apk?v=1.7" download="word-snap-1.7.apk" hidden><img src="./assets/icons/download.svg" alt="">安卓下载 1.7</a>
             <button id="installEntry" type="button" aria-haspopup="dialog" class="secondary"><img src="./assets/icons/smartphone.svg" alt=""><span>安装到手机</span></button>
             <button id="offlineEntry" type="button" aria-haspopup="dialog" class="secondary"><img src="./assets/icons/cloud-download.svg" alt=""><span>下载离线包</span></button>
           </div>
@@ -572,17 +573,35 @@
         </select>
       </label>
     </div>
-    <div id="readBilingual" class="reader-settings" hidden>
+    <div class="reader-settings reader-voices">
       <label>语音包<select id="readVoice"></select></label>
-      <label>定时停止
-        <select id="readSleep">
-          <option value="0">关闭</option><option value="10">10 分钟</option>
-          <option value="20">20 分钟</option><option value="30">30 分钟</option>
-          <option value="45">45 分钟</option><option value="60">60 分钟</option>
-        </select>
-      </label>
-      <label class="reader-loop"><input type="checkbox" id="readLoop">循环播放</label>
+      <div id="readBilingual" hidden>
+        <label>定时停止
+          <select id="readSleep">
+            <option value="0">关闭</option><option value="10">10 分钟</option>
+            <option value="20">20 分钟</option><option value="30">30 分钟</option>
+            <option value="45">45 分钟</option><option value="60">60 分钟</option>
+          </select>
+        </label>
+        <label class="reader-loop"><input type="checkbox" id="readLoop">循环播放</label>
+      </div>
+      <button type="button" id="readOffer" class="secondary" aria-haspopup="dialog">
+        <img src="./assets/icons/audio-lines.svg" width="18" alt=""><span id="readOfferLabel"></span>
+      </button>
     </div>
+    <dialog id="readPackDialog" aria-labelledby="readPackTitle" aria-describedby="readPackInfo">
+      <h2 id="readPackTitle">柏老师语音包</h2>
+      <p id="readPackInfo">用柏老师的 AI 合成声音朗读英文和中文。兑换一次，单词带读和磨耳朵都能用。</p>
+      <button type="button" id="readSample" class="secondary" disabled>
+        <img src="./assets/icons/play.svg" width="17" alt=""><span id="readSampleLabel">免费试听</span>
+      </button>
+      <p id="readAvailability" role="status"></p>
+      <p id="readWallet"></p>
+      <div class="reader-confirm">
+        <button type="button" id="readCancel" class="secondary" autofocus>取消</button>
+        <button type="button" id="readRedeem" disabled>确认兑换</button>
+      </div>
+    </dialog>
   </dialog>
 
   <dialog id="offlineDialog" aria-labelledby="offlineTitle">
@@ -610,7 +629,7 @@
         <button id="installAction" type="button" class="secondary" hidden>安装</button>
       </div>
       <p id="installHint"></p>
-      <a class="file-button apk-link" id="apkDownload" href="./downloads/word-snap.apk?v=1.6" download="word-snap-1.6.apk" hidden><img src="./assets/icons/download.svg" alt="">下载安卓版 1.6 · 英汉磨耳朵</a>
+      <a class="file-button apk-link" id="apkDownload" href="./downloads/word-snap.apk?v=1.7" download="word-snap-1.7.apk" hidden><img src="./assets/icons/download.svg" alt="">下载安卓版 1.7 · 保留学习记录和金币</a>
     </section>
     <section class="offline-part" id="downloadPart">
       <div class="offline-strip">

@@ -162,10 +162,49 @@ async function serve(request, file, audio) {
   return fetch(request);
 }
 
+// Recorded pairs are optional. Keep only requested clips, separate from the
+// official install. Cache full responses so subsequent Range probes work offline.
+async function serveBai(request, path) {
+  const catalog = path.endsWith(".json");
+  const key = url(path);
+  const cache = await caches.open(prefix + "bai-v1").catch(() => null);
+  let cached = await cache?.match(key);
+  if (catalog || !cached) {
+    try {
+      const live = await fetch(key, { cache: catalog ? "no-store" : "default" });
+      if (live.status !== 200) return live;
+      if (catalog) {
+        const data = await live.clone().json();
+        if (data.version !== 1 || !Array.isArray(data.en) || !Array.isArray(data.zh)) throw Error("catalog");
+      } else if (live.headers.get("Content-Type")?.includes("text/html")) {
+        return new Response(null, { status: 404 });
+      }
+      if (cache) await cache.put(key, live.clone()).catch(() => {});
+      cached = live;
+    } catch (error) {
+      if (!cached) throw error;
+      // A saved catalog by itself cannot prove that a whole lesson is playable.
+      const data = await cached.json();
+      const saved = new Set((await cache.keys()).map(request => request.url));
+      for (const lang of ["en", "zh"]) {
+        data[lang] = data[lang].filter(id => saved.has(url("audio/bai-v1/" + lang + "/" + id + ".mp3")));
+      }
+      return new Response(JSON.stringify({ ...data, cachedOnly: true }), {
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+  }
+  return catalog ? cached : audioResponse(await cached.arrayBuffer(), request.headers.get("range"));
+}
+
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET" || !request.url.startsWith(base)) return;
   const path = request.url.slice(base.length).split("?")[0] || "index.html";
+  if (/^audio\/bai-v1\/(?:catalog\.json|(?:en|zh)\/[0-9a-f]{16}\.mp3)$/.test(path)) {
+    event.respondWith(serveBai(request, path));
+    return;
+  }
   const audio = /^audio\/en-gb-v1\/([0-9a-f]{16}\.mp3)$/.exec(path);
   if (!audio && !Object.hasOwn(shell, path)) return;
   event.respondWith(serve(request, path, audio));

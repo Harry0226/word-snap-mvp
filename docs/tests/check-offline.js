@@ -35,10 +35,19 @@ assert.deepEqual(release, {
 });
 assert.equal(html.split(`href="./downloads/word-snap.apk?v=${androidVersion}" download="word-snap-${androidVersion}.apk"`).length, 3);
 assert(fs.readFileSync("_headers", "utf8").includes(`filename="word-snap-${androidVersion}.apk"`));
-// A web deployment must not quietly keep offering an older embedded app.
+// Verify that the in-app upgrade contains a trusted digest for every Bai recording.
+const bai = require("../../tools/android_bai");
+const packagedAsset = file => execFileSync("unzip", ["-p", "downloads/word-snap.apk", "assets/" + file],
+  { maxBuffer: 4 * 1024 * 1024 });
+const catalog = JSON.parse(fs.readFileSync("audio/bai-v1/catalog.json"));
+assert.deepEqual(JSON.parse(packagedAsset("audio/bai-v1/catalog.json")), catalog);
+assert.equal(packagedAsset("audio/bai-v1/checksums.json").toString(), bai.checksums(catalog));
+for (const file of bai.sampleFiles(catalog)) assert(packagedAsset(file).equals(fs.readFileSync(file)));
+assert.equal(release.versionCode >= 8, true);
+assert(manifestXml.includes('package="cc.loc.teacherdai.wordsnap"'));
 const characters=Object.keys(shell).filter(f=>f.startsWith("assets/islanders/") && f.endsWith(".png"));
 assert.equal(characters.length,9);
-for (const file of ["index.html", "app.js", "guided-reading.js", "guided-reading.css", "offline.js", "pronunciation-audio.js",
+for (const file of ["index.html", "app.js", "guided-reading.js", "guided-reading.css", "offline.js", "pronunciation-audio.js", "bai-voice.js",
   ...characters, "assets/islanders/outlines.js", "islanders.js",
   "buddy.js", "buddy.css", "buddy-scene.js", "offline.css", "learning-flow.js", "listening.js", "vendor/three-0.160.1.min.js", "vendor/three.LICENSE"]) {
   assert(shell[file], file);

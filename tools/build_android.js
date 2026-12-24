@@ -5,6 +5,10 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const vm = require("node:vm");
+const bai = require("./android_bai");
+const includeBai = process.argv.includes("--bai");
+const publish = process.argv.includes("--publish-file");
+if (publish && includeBai) throw new Error("The offline bundle exceeds the in-app update limit. Remove --publish-file.");
 
 const root = path.resolve(__dirname, "..");
 const docs = path.join(root, "docs");
@@ -33,7 +37,7 @@ const ctx = { self: {} };
 vm.runInNewContext(fs.readFileSync(path.join(docs, "offline-build.js"), "utf8"), ctx);
 const { shell, clips } = ctx.self.OFFLINE_BUILD;
 const work = fs.mkdtempSync(path.join(os.tmpdir(), "word-snap-apk-"));
-const output = path.join(root, "output/android/word-snap.apk");
+const output = includeBai ? bai.apk : path.join(root, "output/android/word-snap.apk");
 try {
   for (const file of [...Object.keys(shell), "vendor/ts-fsrs.LICENSE",
     "word-data/CONTEXT_SENTENCES_LICENSE.md", "word-data/LISTENING_BANK_LICENSE.md"]) {
@@ -41,6 +45,7 @@ try {
     mkdir(path.dirname(dest));
     fs.copyFileSync(path.join(docs, file), dest);
   }
+  bai.stageRecordings(path.join(work, "assets"), includeBai);
   const voice = "audio/en-gb-v1";
   const audio = fs.readdirSync(path.join(docs, voice)).filter(name => name.endsWith(".mp3"));
   if (audio.length !== clips) throw new Error("Incomplete pronunciation sources");
@@ -62,7 +67,7 @@ try {
   fs.copyFileSync(path.join(docs, "assets/app-192.png"), path.join(work, "res/drawable-nodpi/app_icon.png"));
   run("aapt2", ["compile", "--dir", "res", "-o", "resources.zip"], work);
   run("aapt2", ["link", "-I", platform, "--manifest", path.join(root, "android/AndroidManifest.xml"),
-    "-A", "assets", "-o", "unsigned.apk", "resources.zip"], work);
+    "-A", "assets", "-0", "mp3", "-o", "unsigned.apk", "resources.zip"], work);
   run("javac", ["--release", "8", "-encoding", "UTF-8", "-classpath", platform, "-d", "classes",
     ...fs.readdirSync(path.join(root, "android")).filter(f => f.endsWith(".java"))
       .map(f => path.join(root, "android", f))], work);
@@ -73,9 +78,20 @@ try {
   run("apksigner", ["sign", "--ks", key, "--ks-pass", "file:" + password, "--v4-signing-enabled", "false",
     "--out", output, "aligned.apk"], work);
   run("apksigner", ["verify", "--verbose", "--print-certs", output]);
-  if (fs.statSync(output).size > 25 * 1024 * 1024) throw new Error("APK exceeds the Pages file size limit");
-  console.log(output, fileHash(output));
-  if (process.argv.includes("--publish-file")) {
+  const cert = execFileSync("apksigner", ["verify", "--print-certs", output], { encoding: "utf8" });
+  if (!cert.includes("certificate SHA-256 digest: 79342eadcb6981cd313f20ce12fa7cf57c819ab8cc2cdb84b7ea6dc51786f0ab"))
+    throw new Error("APK signer does not match the installed app");
+  const app = execFileSync("aapt", ["dump", "badging", output], { encoding: "utf8" });
+  if (!app.startsWith("package: name='cc.loc.teacherdai.wordsnap' ")) throw new Error("Wrong Android package");
+  if (includeBai) {
+    const snapshot = bai.verifyApk(shell);
+    fs.writeFileSync(bai.preview, JSON.stringify(snapshot, null, 2) + "\n");
+    console.log(output, snapshot.sha256);
+  } else {
+    if (fs.statSync(output).size > 25 * 1024 * 1024) throw new Error("APK exceeds the Pages file size limit");
+    console.log(output, fileHash(output));
+  }
+  if (publish) {
     const manifest = fs.readFileSync(path.join(root, "android/AndroidManifest.xml"), "utf8");
     const release = {
       versionCode: Number(manifest.match(/android:versionCode="(\d+)"/)[1]),
@@ -83,9 +99,12 @@ try {
       size: fs.statSync(output).size,
       sha256: fileHash(output)
     };
+    const releaseFile = path.join(docs, "downloads/android-version.json");
+    if (fs.existsSync(releaseFile) && release.versionCode <= JSON.parse(fs.readFileSync(releaseFile)).versionCode)
+      throw new Error("Increment Android versionCode before publishing. Existing download left untouched.");
     mkdir(path.join(docs, "downloads"));
     fs.copyFileSync(output, path.join(docs, "downloads/word-snap.apk"));
-    fs.writeFileSync(path.join(docs, "downloads/android-version.json"), JSON.stringify(release, null, 2) + "\n");
+    fs.writeFileSync(releaseFile, JSON.stringify(release, null, 2) + "\n");
   }
 } finally {
   fs.rmSync(work, { recursive: true, force: true });
