@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#fafbfa">
   <meta name="description" content="代老师带你秒懂词 - 中小学英语词汇分层刷词训练">
   <title>代老师带你秒懂词 - 分层刷词训练</title>
-  <link rel="stylesheet" href="./styles.css?v=20261228-fsrs1">
+  <link rel="stylesheet" href="./styles.css?v=20261229-final2">
   <link rel="stylesheet" href="./offline.css?v=20261220-release16">
   <link rel="stylesheet" href="./guided-reading.css?v=20261224-release17">
   <link rel="stylesheet" href="./buddy.css?v=20261219-f2">
@@ -26,6 +26,7 @@
   <script defer src="./rotation-queue.js?v=20261216-final-review-v1"></script>
   <script defer src="./choice-distractors.js?v=20260724-summer-merge"></script>
   <script defer src="./daily-streaks.js?v=20261022-daily100-v1"></script>
+  <script defer src="./final-review.js?v=20261229-final2"></script>
   <script defer src="./vendor/ts-fsrs.umd.js?v=5.4.1"></script>
   <script defer src="./daily-learning.js?v=20261228-fsrs1"></script>
   <script defer src="./word-data/wordbook.js?v=20261022-v1"></script>
@@ -41,7 +42,7 @@
   <script defer src="./listening.js?v=20261224-release17"></script>
   <script defer src="./guided-reading.js?v=20261224-release17"></script>
   <script defer src="./buddy.js?v=20261224-release17"></script>
-  <script defer src="./app.js?v=20261228-fsrs1"></script>
+  <script defer src="./app.js?v=20261229-final2"></script>
   <script defer src="./backup.js?v=20261218-b1"></script>
   <script defer src="./offline.js?v=20261224-release17"></script>
 </head>
@@ -56,15 +57,22 @@
         <img class="app-logo" src="./assets/app-192.png" width="34" height="34" alt="">
         <h1>代老师带你秒懂词</h1>
       </div>
-      <nav class="tabs" aria-label="主导航">
-        <button class="tab active" type="button" data-view="train"><img src="./assets/icons/book-open.svg" alt="" width="16" height="16">训练</button>
-        <button class="tab" type="button" data-view="buddy"><img src="./assets/icons/sparkles.svg" alt="" width="16" height="16">伙伴岛</button>
-        <button class="tab" type="button" data-view="battle"><img src="./assets/icons/swords.svg" alt="" width="16" height="16">对战</button>
-        <button class="tab" type="button" data-view="decks"><img src="./assets/icons/library.svg" alt="" width="16" height="16">单词书</button>
-        <button class="tab" type="button" data-view="wrong"><img src="./assets/icons/bookmark.svg" alt="" width="16" height="16">错词</button>
-        <button class="tab" type="button" data-view="report"><img src="./assets/icons/chart-no-axes-combined.svg" alt="" width="16" height="16">报告</button>
-        <button class="tab" type="button" data-view="quiz"><img src="./assets/icons/list-checks.svg" alt="" width="16" height="16">刷题</button>
-      </nav>
+      <div class="header-right">
+        <nav class="tabs" aria-label="主导航">
+          <button class="tab active" type="button" data-view="train"><img src="./assets/icons/book-open.svg" alt="" width="16" height="16">训练</button>
+          <button class="tab" type="button" data-view="buddy"><img src="./assets/icons/sparkles.svg" alt="" width="16" height="16">伙伴岛</button>
+          <button class="tab" type="button" data-view="battle"><img src="./assets/icons/swords.svg" alt="" width="16" height="16">对战</button>
+          <button class="tab" type="button" data-view="decks"><img src="./assets/icons/library.svg" alt="" width="16" height="16">单词书</button>
+          <button class="tab" type="button" data-view="wrong"><img src="./assets/icons/bookmark.svg" alt="" width="16" height="16">错词</button>
+          <button class="tab" type="button" data-view="report"><img src="./assets/icons/chart-no-axes-combined.svg" alt="" width="16" height="16">报告</button>
+          <button class="tab" type="button" data-view="quiz"><img src="./assets/icons/list-checks.svg" alt="" width="16" height="16">刷题</button>
+        </nav>
+        <button id="finalReviewEntry" class="final-review-entry" type="button" aria-haspopup="dialog" aria-controls="finalReviewDialog">
+          <span class="final-review-entry-mark">+</span>
+          <span><b>期末冲刺</b><small id="finalReviewEntryMeta">打卡 +10 分</small></span>
+          <span id="finalReviewEntryDays" class="final-review-entry-days">倒计时</span>
+        </button>
+      </div>
     </header>
 
     <aside id="releaseNotice" aria-label="App 更新公告" hidden>
@@ -123,7 +131,7 @@
           </div>
           <progress id="railProgress" hidden aria-label="离线下载进度"></progress>
           <div class="offline-actions">
-            <a class="file-button apk-link" id="apkEntry" href="./downloads/word-snap.apk?v=1.8" download="word-snap-1.8.apk" hidden><img src="./assets/icons/download.svg" alt="">安卓下载 1.8</a>
+            <a class="file-button apk-link" id="apkEntry" href="./downloads/word-snap.apk?v=1.9" download="word-snap-1.9.apk" hidden><img src="./assets/icons/download.svg" alt="">安卓下载 1.9</a>
             <button id="installEntry" type="button" aria-haspopup="dialog" class="secondary"><img src="./assets/icons/smartphone.svg" alt=""><span>安装到手机</span></button>
             <button id="offlineEntry" type="button" aria-haspopup="dialog" class="secondary"><img src="./assets/icons/cloud-download.svg" alt=""><span>下载离线包</span></button>
           </div>
@@ -640,7 +648,7 @@
         <button id="installAction" type="button" class="secondary" hidden>安装</button>
       </div>
       <p id="installHint"></p>
-      <a class="file-button apk-link" id="apkDownload" href="./downloads/word-snap.apk?v=1.8" download="word-snap-1.8.apk" hidden><img src="./assets/icons/download.svg" alt="">下载安卓版 1.8 · 保留学习记录和金币</a>
+      <a class="file-button apk-link" id="apkDownload" href="./downloads/word-snap.apk?v=1.9" download="word-snap-1.9.apk" hidden><img src="./assets/icons/download.svg" alt="">下载安卓版 1.9 · 保留学习记录和金币</a>
     </section>
     <section class="offline-part" id="downloadPart">
       <div class="offline-strip">
@@ -725,5 +733,58 @@
       </div>
     </div>
   </div>
+
+  <dialog id="finalReviewDialog" class="final-review-dialog" aria-labelledby="finalReviewTitle" aria-describedby="finalReviewDescription">
+    <div class="final-review-card">
+      <header class="final-review-header">
+        <div>
+          <span class="final-review-eyebrow">FINAL SPRINT · 每日坚持</span>
+          <h2 id="finalReviewTitle">期末冲刺打卡</h2>
+          <p id="finalReviewDescription">每天完成 200 词，并保持正确率，今天就能为期末分数加 10 分。</p>
+        </div>
+        <button id="finalReviewClose" class="final-review-close" type="button" aria-label="关闭">×</button>
+      </header>
+      <section class="final-review-hero">
+        <div class="final-review-countdown">
+          <span>距离期末</span>
+          <strong id="finalReviewCountdown">—</strong>
+          <small id="finalReviewExamLabel">考试日未设置</small>
+        </div>
+        <div class="final-review-score">
+          <span id="finalReviewTrackLabel">初中英语</span>
+          <strong><span id="finalReviewScore">0</span><small id="finalReviewTotalScore">/130 分</small></strong>
+          <em id="finalReviewDayLabel">第 0/13 天</em>
+        </div>
+      </section>
+      <div class="final-review-body">
+        <div class="final-review-settings">
+          <label>冲刺方向
+            <select id="finalReviewTrack">
+              <option value="junior">初中英语 · 满分 130</option>
+              <option value="senior">高中英语 · 满分 150</option>
+            </select>
+          </label>
+          <label>期末考试日
+            <input id="finalReviewExamDate" type="date">
+          </label>
+          <button id="finalReviewSave" class="secondary" type="button">保存设置</button>
+        </div>
+        <section id="finalReviewToday" class="final-review-today" aria-live="polite">
+          <div class="final-review-today-head">
+            <div><span>今天的冲刺进度</span><strong id="finalReviewTodayStatus">准备开始</strong></div>
+            <b id="finalReviewTodayPoints">+10</b>
+          </div>
+          <div class="final-review-progress-track"><div id="finalReviewTodayProgress"></div></div>
+          <div class="final-review-today-meta"><span id="finalReviewWords">0 / 200 词</span><span id="finalReviewAccuracy">正确率 0% / 88%</span></div>
+        </section>
+        <p id="finalReviewHint" class="final-review-hint"></p>
+        <div id="finalReviewDays" class="final-review-days" aria-label="期末冲刺天数"></div>
+      </div>
+      <footer class="final-review-footer">
+        <span>规则：每天最多获得一次 +10 分，进度只保存在当前设备。</span>
+        <button id="finalReviewActivate" type="button">激活今日 +10 分</button>
+      </footer>
+    </div>
+  </dialog>
 </body>
 </html>

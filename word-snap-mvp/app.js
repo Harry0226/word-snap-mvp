@@ -11,6 +11,7 @@ const BACKUP_SITE_URL = "https://word-snap-mvp.pages.dev/";
 const DAILY_TASK_META_PREFIX = "dailyTask:v2:";
 const FULL_STAGE_CELEBRATION_META_PREFIX = "fullStageCelebration:v1:";
 const TRAINING_RESUME_META_KEY = "trainingResume:v1";
+const FINAL_REVIEW_META_KEY = "finalReview:v1";
 
 const storage = window.WordSnapStorage;
 const { DB_NAME } = storage;
@@ -26,6 +27,7 @@ const {
   hasMeaningConflict
 } = window.WordSnapChoiceUtils;
 const { getCheckinThreshold, makeProgressKey, advanceDailyProgress, reconcileTrainingStreak } = window.WordSnapDailyStreaks;
+const finalReview = window.WordSnapFinalReview;
 const {
   DAILY_TASK_LIMIT,
   DUE_REVIEW_LIMIT,
@@ -76,7 +78,8 @@ const state = {
   learningDays: new Set(),
   learningCompletions: new Map(),
   viewedCompletion: null,
-  trainingResume: null
+  trainingResume: null,
+  finalReview: null
 };
 
 const els = {
@@ -151,6 +154,29 @@ const els = {
   todayRecordBar: document.querySelector("#todayRecordBar"),
   todayRecordBtn: document.querySelector("#todayRecordBtn"),
   todayRecordStatus: document.querySelector("#todayRecordStatus"),
+  finalReviewEntry: document.querySelector("#finalReviewEntry"),
+  finalReviewEntryMeta: document.querySelector("#finalReviewEntryMeta"),
+  finalReviewEntryDays: document.querySelector("#finalReviewEntryDays"),
+  finalReviewDialog: document.querySelector("#finalReviewDialog"),
+  finalReviewClose: document.querySelector("#finalReviewClose"),
+  finalReviewTrack: document.querySelector("#finalReviewTrack"),
+  finalReviewExamDate: document.querySelector("#finalReviewExamDate"),
+  finalReviewSave: document.querySelector("#finalReviewSave"),
+  finalReviewCountdown: document.querySelector("#finalReviewCountdown"),
+  finalReviewExamLabel: document.querySelector("#finalReviewExamLabel"),
+  finalReviewTrackLabel: document.querySelector("#finalReviewTrackLabel"),
+  finalReviewScore: document.querySelector("#finalReviewScore"),
+  finalReviewTotalScore: document.querySelector("#finalReviewTotalScore"),
+  finalReviewDayLabel: document.querySelector("#finalReviewDayLabel"),
+  finalReviewToday: document.querySelector("#finalReviewToday"),
+  finalReviewTodayStatus: document.querySelector("#finalReviewTodayStatus"),
+  finalReviewTodayPoints: document.querySelector("#finalReviewTodayPoints"),
+  finalReviewTodayProgress: document.querySelector("#finalReviewTodayProgress"),
+  finalReviewWords: document.querySelector("#finalReviewWords"),
+  finalReviewAccuracy: document.querySelector("#finalReviewAccuracy"),
+  finalReviewHint: document.querySelector("#finalReviewHint"),
+  finalReviewDays: document.querySelector("#finalReviewDays"),
+  finalReviewActivate: document.querySelector("#finalReviewActivate"),
   trainContinueBtn: document.querySelector("#trainContinueBtn"),
   skipBtn: document.querySelector("#skipBtn"),
   sessionReport: document.querySelector("#sessionReport"),
@@ -481,6 +507,125 @@ function getStreak(kind, grade) {
   return state.streaks.get(makeProgressKey(kind, grade)) || null;
 }
 
+function finalReviewTrackForStage(stage = els.stageSelect.value) {
+  return finalReview.trackForStage(stage) || state.finalReview?.activeTrack || "junior";
+}
+
+async function saveFinalReview() {
+  if (!state.finalReview) return;
+  await put("meta", { key: FINAL_REVIEW_META_KEY, value: state.finalReview, at: Date.now() });
+}
+
+function finalReviewToday(trackKey = state.finalReview?.activeTrack) {
+  if (!state.finalReview || !trackKey) return { words: 0, correct: 0, activated: false, points: 0 };
+  return finalReview.getDay(state.finalReview, trackKey, getTodayStr());
+}
+
+function renderFinalReview() {
+  if (!state.finalReview || !els.finalReviewEntry) return;
+  const trackKey = state.finalReview.activeTrack;
+  const track = finalReview.getTrack(trackKey);
+  const day = finalReviewToday(trackKey);
+  const points = finalReview.totalPoints(state.finalReview, trackKey);
+  const completedDays = finalReview.activatedDays(state.finalReview, trackKey);
+  const countdown = finalReview.countdown(state.finalReview.examDate);
+  const accuracy = finalReview.accuracyFor(day);
+  const qualified = finalReview.qualifies(day, trackKey);
+  const progress = Math.min(100, Math.round((day.words / track.dailyWords) * 100));
+  const scoreText = `${points}/${track.totalScore}`;
+  const examText = finalReview.formatDate(state.finalReview.examDate);
+
+  els.finalReviewEntryMeta.textContent = `${scoreText} · 今日 ${day.words}/${track.dailyWords}`;
+  els.finalReviewEntryDays.textContent = countdown > 0 ? `剩 ${countdown} 天` : "冲刺中";
+  els.finalReviewEntry.classList.toggle("is-ready", qualified && !day.activated);
+  els.finalReviewEntry.classList.toggle("is-complete", day.activated);
+  els.finalReviewEntry.setAttribute("aria-label", `${track.label}期末冲刺，${scoreText}，距离期末${countdown}天`);
+
+  if (!els.finalReviewDialog.open) return;
+  els.finalReviewTrack.value = trackKey;
+  els.finalReviewExamDate.value = state.finalReview.examDate;
+  els.finalReviewCountdown.textContent = countdown > 0 ? `${countdown}天` : "今天";
+  els.finalReviewExamLabel.textContent = `考试日 ${examText}`;
+  els.finalReviewTrackLabel.textContent = track.label;
+  els.finalReviewScore.textContent = points;
+  els.finalReviewTotalScore.textContent = `/${track.totalScore} 分`;
+  els.finalReviewDayLabel.textContent = `第 ${completedDays}/${track.days} 天`;
+  els.finalReviewTodayProgress.style.width = `${progress}%`;
+  els.finalReviewWords.textContent = `${day.words} / ${track.dailyWords} 词`;
+  els.finalReviewAccuracy.textContent = `正确率 ${accuracy}% / ${track.accuracy}%`;
+  els.finalReviewToday.classList.toggle("is-ready", qualified && !day.activated);
+  els.finalReviewToday.classList.toggle("is-complete", day.activated);
+  els.finalReviewTodayPoints.textContent = day.activated ? "已得 +10" : "+10";
+  if (day.activated) {
+    els.finalReviewTodayStatus.textContent = "今日已完成，继续保持";
+    els.finalReviewHint.textContent = "今天的 10 分已经加入期末冲刺总分，明天继续点亮下一格。";
+  } else if (qualified) {
+    els.finalReviewTodayStatus.textContent = "条件已达成，可以打卡";
+    els.finalReviewHint.textContent = `太棒了，${day.words} 词、${accuracy}% 正确率已达到今日标准。点击下方按钮领取 +10 分。`;
+  } else {
+    els.finalReviewTodayStatus.textContent = day.words ? "继续完成今日目标" : "准备开始今天的 200 词";
+    els.finalReviewHint.textContent = `需要至少 ${track.dailyWords} 词，且正确率不低于 ${track.accuracy}%。当前还差 ${Math.max(0, track.dailyWords - day.words)} 词。`;
+  }
+  els.finalReviewActivate.disabled = !qualified || day.activated || completedDays >= track.days;
+  els.finalReviewActivate.textContent = day.activated ? "今日已打卡" : completedDays >= track.days ? "冲刺已完成" : "激活今日 +10 分";
+  els.finalReviewDays.innerHTML = Array.from({ length: track.days }, (_, index) => {
+    const active = index < completedDays;
+    return `<span class="final-review-day${active ? " is-active" : ""}"><b>${active ? "✓" : index + 1}</b><small>第 ${index + 1} 天</small></span>`;
+  }).join("");
+}
+
+async function recordFinalReviewActivity(word, isCorrect) {
+  const trackKey = finalReviewTrackForStage(word?.grade);
+  if (!state.finalReview || !trackKey || !word) return;
+  state.finalReview = finalReview.addActivity(state.finalReview, trackKey, 1, isCorrect, {
+    stage: word.grade,
+    now: Date.now()
+  });
+  await saveFinalReview();
+  renderFinalReview();
+}
+
+function openFinalReview() {
+  if (!state.finalReview) return;
+  renderFinalReview();
+  if (typeof els.finalReviewDialog.showModal === "function") els.finalReviewDialog.showModal();
+  else els.finalReviewDialog.setAttribute("open", "");
+  renderFinalReview();
+}
+
+function closeFinalReview() {
+  if (typeof els.finalReviewDialog.close === "function") els.finalReviewDialog.close();
+  else els.finalReviewDialog.removeAttribute("open");
+}
+
+async function saveFinalReviewSettings() {
+  if (!state.finalReview) return;
+  const trackKey = els.finalReviewTrack.value;
+  const examDate = els.finalReviewExamDate.value;
+  if (!finalReview.TRACKS[trackKey] || !/^\d{4}-\d{2}-\d{2}$/.test(examDate)) {
+    showToast("请先选择有效的考试日期");
+    return;
+  }
+  state.finalReview = finalReview.normalizeState({ ...state.finalReview, activeTrack: trackKey, examDate });
+  await saveFinalReview();
+  renderFinalReview();
+  showToast("期末冲刺设置已保存");
+}
+
+async function activateFinalReviewDay() {
+  if (!state.finalReview) return;
+  const trackKey = state.finalReview.activeTrack;
+  const result = finalReview.activateDay(state.finalReview, trackKey, getTodayStr(), Date.now());
+  if (!result.changed) {
+    showToast(result.reason === "already" ? "今天已经打卡过了" : "完成 200 词并达到正确率后才能打卡");
+    return;
+  }
+  state.finalReview = result.state;
+  await saveFinalReview();
+  renderFinalReview();
+  showToast("🎯 今日 +10 分已点亮，继续保持！", { variant: "achievement", duration: 3200 });
+}
+
 async function recordDailyActivity(kind, grade) {
   const threshold = getCheckinThreshold(kind, grade);
   if (!threshold) return;
@@ -567,6 +712,7 @@ async function loadState() {
     .map((entry) => [entry.key.slice("learningCompletion:v1:".length), entry.value]));
   state.learningFlow = meta.find((entry) => entry.key === "learningFlow:v1")?.value || null;
   state.trainingResume = meta.find((entry) => entry.key === TRAINING_RESUME_META_KEY)?.value || null;
+  state.finalReview = finalReview.normalizeState(meta.find((entry) => entry.key === FINAL_REVIEW_META_KEY)?.value);
   window.WordSnapBuddy?.init(state.db, meta, getDailyDateKey, switchView);
   if (PAUSED_STAGES.has(state.learningFlow?.report?.grade)) state.learningFlow = null;
   if (state.learningFlow && state.learningFlow.version !== 2 && state.learningFlow.phase !== "done") {
@@ -588,6 +734,7 @@ async function loadState() {
   await loadStreaks();
 
   renderAll();
+  renderFinalReview();
 }
 
 function rebuildWordIndex() {
@@ -1848,6 +1995,7 @@ async function answer(value, button) {
   setTrainingFeedback(session.lastAnswerFeedback);
   revealContextSentence(word);
   if (!isCorrect) showWordbookExplanation(word);
+  await recordFinalReviewActivity(word, isCorrect);
   const cost = await recordAnswer(word, isCorrect, isFast, isSlow, value !== null, elapsed);
   if (cost && state.session === session) {
     session.lastAnswerFeedback += " · 扣 " + cost + " 金币";
@@ -1972,6 +2120,7 @@ async function skipWord() {
   paintChoices(null, null);
   setTrainingFeedback(`跳过：${word.en} = ${word.zh}`);
   revealContextSentence(word);
+  await recordFinalReviewActivity(word, false);
   await completePersistentRotationItem(session.rotationKey, word.id);
   await saveTrainingResume(session);
   renderAll();
@@ -2287,6 +2436,7 @@ function renderAll() {
     updateSessionSizeOptions();
     updateTrainingEstimate();
   }
+  renderFinalReview();
   if (active === "quiz") {
     quizModule.renderQuizStats(ctx);
     quizModule.renderQuizWrongList(state, els);
@@ -2368,6 +2518,18 @@ function bindEvents() {
   const ctx = moduleContext();
   els.resumeFlowBtn.addEventListener("click", () => renderLearningFlow(true));
   els.todayRecordBtn.addEventListener("click", openTodayCompletion);
+  els.finalReviewEntry.addEventListener("click", openFinalReview);
+  els.finalReviewClose.addEventListener("click", closeFinalReview);
+  els.finalReviewSave.addEventListener("click", saveFinalReviewSettings);
+  els.finalReviewActivate.addEventListener("click", activateFinalReviewDay);
+  els.finalReviewTrack.addEventListener("change", () => {
+    if (!state.finalReview) return;
+    state.finalReview.activeTrack = els.finalReviewTrack.value;
+    renderFinalReview();
+  });
+  els.finalReviewDialog.addEventListener("click", (event) => {
+    if (event.target === els.finalReviewDialog) closeFinalReview();
+  });
   els.wordbookSearch.addEventListener("input", renderWordbook);
   els.wordbookResults.addEventListener("click", handleWordbookClick);
   document.querySelector("#flowClose").addEventListener("click", () => {
@@ -2386,6 +2548,11 @@ function bindEvents() {
   [els.deckFilter, els.sessionSize, els.trainingScope].forEach((el) => el.addEventListener("change", renderAll));
   els.stageSelect.addEventListener("change", async () => {
     const stage = els.stageSelect.value;
+    const stageTrack = finalReview.trackForStage(stage);
+    if (state.finalReview && stageTrack && state.finalReview.activeTrack !== stageTrack) {
+      state.finalReview.activeTrack = stageTrack;
+      await saveFinalReview();
+    }
     els.startDailyTaskBtn.disabled = true;
     els.startDueReviewBtn.disabled = true;
     els.startBtn.disabled = true;
@@ -2539,6 +2706,7 @@ async function init() {
     if (state.session?.mode === "audioToZhChoice" && !state.session.answered && !state.session.timingReady) {
       showAudioRecovery({ status: "blocked" });
     }
+    renderFinalReview();
   });
   try {
     state.db = await storage.openDb();
