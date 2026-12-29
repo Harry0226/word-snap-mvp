@@ -45,7 +45,7 @@
       const ready = state === "ready", busy = state === "downloading", checking = state === "checking";
       const status = {
         checking: "正在检查更新…",
-        current: "已是最新版本。联网打开时会自动检查更新。",
+        current: "已是最新版本。联网打开时会自动检查更新，只下载变化的资源。",
         offline: "暂时无法检查更新，仍可离线学习。请联网后重试。",
         available: "下载后由系统确认安装，保留学习记录。建议使用无线网络。",
         downloading: percent < 100 ? "正在下载 " + percent + "% · " + mb(size) : "正在验证安装包…",

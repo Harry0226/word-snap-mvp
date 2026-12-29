@@ -15,10 +15,13 @@ const docs = path.join(root, "docs");
 const sdk = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT;
 if (!sdk) throw new Error("Set ANDROID_HOME and put Android build-tools on PATH.");
 const platform = path.join(sdk, "platforms/android-35/android.jar");
+const buildTools = path.join(sdk, "build-tools/35.0.0");
 const signing = process.env.WORD_SNAP_SIGNING_DIR || path.join(os.homedir(), ".local/share/word-snap-android");
 const key = path.join(signing, "release.p12");
 const password = path.join(signing, "release.pass");
-const run = (cmd, args, cwd = root) => execFileSync(cmd, args, { cwd, stdio: "inherit" });
+const androidTool = cmd => ["aapt", "aapt2", "apksigner", "d8", "zipalign"].includes(cmd)
+  ? path.join(buildTools, cmd) : cmd;
+const run = (cmd, args, cwd = root) => execFileSync(androidTool(cmd), args, { cwd, stdio: "inherit" });
 const mkdir = dir => fs.mkdirSync(dir, { recursive: true });
 const fileHash = file => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 
@@ -78,10 +81,10 @@ try {
   run("apksigner", ["sign", "--ks", key, "--ks-pass", "file:" + password, "--v4-signing-enabled", "false",
     "--out", output, "aligned.apk"], work);
   run("apksigner", ["verify", "--verbose", "--print-certs", output]);
-  const cert = execFileSync("apksigner", ["verify", "--print-certs", output], { encoding: "utf8" });
+  const cert = execFileSync(androidTool("apksigner"), ["verify", "--print-certs", output], { encoding: "utf8" });
   if (!cert.includes("certificate SHA-256 digest: 79342eadcb6981cd313f20ce12fa7cf57c819ab8cc2cdb84b7ea6dc51786f0ab"))
     throw new Error("APK signer does not match the installed app");
-  const app = execFileSync("aapt", ["dump", "badging", output], { encoding: "utf8" });
+  const app = execFileSync(androidTool("aapt"), ["dump", "badging", output], { encoding: "utf8" });
   if (!app.startsWith("package: name='cc.loc.teacherdai.wordsnap' ")) throw new Error("Wrong Android package");
   if (includeBai) {
     const snapshot = bai.verifyApk(shell);

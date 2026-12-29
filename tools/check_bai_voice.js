@@ -130,7 +130,7 @@ async function test() {
     const { data } = JSON.parse(fs.readFileSync(file, "utf8"));
     const wallet = data.meta.find(row => row.key === "companion:v1").value;
     assert.equal(wallet.voiceId, "bai");
-    assert.equal(wallet.ledger.filter(item => item.amount === -5000).length, 1);
+    assert.equal(wallet.ledger.filter(item => item.amount === -1000).length, 1);
     await page.reload();
     await page.click("#readBtn");
     await page.waitForFunction(() => readerDialog.dataset.state === "ready" && readVoice.value === "bai");
@@ -146,7 +146,7 @@ async function test() {
       name: "restore.json", mimeType: "application/json", buffer: fs.readFileSync(file)
     })]);
     await page.waitForFunction(() => !readBtn.disabled);
-    assert.deepEqual(await balance(), { balance: 5500, owned: true, selected: "bai", price: 5000 });
+    assert.deepEqual(await balance(), { balance: 9500, owned: true, selected: "bai", price: 1000 });
     assert.deepEqual(errors, []);
     console.log("Bai pack: free sample, insufficient balance, partial availability, two-tab redemption, both modes, persistence and backup passed.");
   } finally {

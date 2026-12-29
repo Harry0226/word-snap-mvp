@@ -12,7 +12,7 @@
     ["阿力", "力量教练", "每天练一点，记忆力也能变强。", "#d7e9f5"]
   ];
   const price = 300;
-  const voicePrice = 5000;
+  const voicePrice = 1000;
   const food = [
     ["apple", "脆甜苹果", 8, 12, "#ffebde"],
     ["rice", "海苔饭团", 15, 25, "#e7f2e8"],

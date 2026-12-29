@@ -156,7 +156,7 @@ async function test() {
       assert.equal(buddy.outfit, "jacket");
       assert.equal(buddy.xp, 392);
       assert.deepEqual(await page.evaluate(() => WordSnapBuddy.voiceState()),
-        { balance: 5087, owned: false, price: 5000, selected: "official" });
+        { balance: 5087, owned: false, price: 1000, selected: "official" });
       await page.click("#readBtn");
       await page.waitForFunction(() => readerDialog.dataset.state === "ready");
       assert.equal(await page.inputValue("#readSpeed"), "0.9");
@@ -190,14 +190,14 @@ async function test() {
       assert.deepEqual(after.wrongWords, before.wrongWords);
       const { coins, ledger, baiVoiceOwned, voiceId, ...rest } = after.companion;
       const { coins: oldCoins, ledger: oldLog, ...oldRest } = before.companion;
-      assert.equal(coins, oldCoins - 5000);
+      assert.equal(coins, oldCoins - 1000);
       assert.equal(baiVoiceOwned, true);
       assert.equal(voiceId, "bai");
-      assert.equal(ledger[0].amount, -5000);
+      assert.equal(ledger[0].amount, -1000);
       assert.deepEqual(ledger.slice(1), oldLog);
       assert.deepEqual(rest, oldRest);
       assert.deepEqual(await page.evaluate(() => WordSnapBuddy.voiceState()),
-        { balance: 87, owned: true, price: 5000, selected: "bai" });
+        { balance: 4087, owned: true, price: 1000, selected: "bai" });
       console.log("1.6 APK to", process.argv[2] || "current docs", "passed across browser process restarts.",
         JSON.stringify({ origin: after.origin, db: after.db, schema: after.version, records: after.stores.records.length,
           wrongWords: after.wrongWords.length, quizMistakes: after.stores.quizWrongAnswers.length,

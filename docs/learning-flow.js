@@ -85,14 +85,22 @@ function bookKey(word) {
   return String(word || "").trim().toLowerCase();
 }
 
+function ipaEntry(word) {
+  const catalog = window.WORD_SNAP_IPA_CATALOG || {};
+  return catalog[bookKey(word)] || "";
+}
+
 function bookEntry(word) {
   const key = bookKey(word);
   const source = learningBook.get(key);
-  const stage = state.words.find((item) => bookKey(item.en) === key);
+  const stage = state.wordByKey?.get(key) || state.words.find((item) => bookKey(item.en) === key);
+  const definition = source?.definition || stage?.zh || "词库暂未收录释义";
+  const inferredPos = String(definition).match(/(?:^|[;；,，])\s*((?:vt|vi|v|n|adj|adv|prep|pron|conj|num|int)\.)/i)?.[1] || "";
   return {
     word: source?.word || stage?.en || word,
-    phonetic: source?.phonetic || "",
-    definition: source?.definition || stage?.zh || "词库暂未收录释义",
+    phonetic: source?.phonetic || ipaEntry(key),
+    pos: stage?.pos || source?.pos || inferredPos,
+    definition,
     mnemonic: source?.mnemonic || "",
     context: stage?.contextSentence || "",
     note: state.wordbookSaved.get(key)?.note || "",

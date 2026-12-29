@@ -224,6 +224,12 @@ button, p, strong, h1, h2 { overflow-wrap: anywhere; }
 .daily-task-metric:nth-child(2) strong { color: var(--green); }
 
 .daily-task-actions { display: grid; gap: 8px; }
+.home-task-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.home-task-card { display: grid; justify-items: start; gap: 1px; min-height: 78px; padding: 10px 12px; text-align: left; }
+.home-task-card strong { font-size: 22px; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; }
+.home-task-card span { font-size: 13px; font-weight: 600; }
+.home-task-card small { color: var(--muted); font-size: 10px; font-weight: 400; }
+.home-task-card:not(:disabled):hover strong { color: var(--green); }
 .daily-task-panel.completed { border-color: #b7dec9; }
 .daily-task-panel.all-words-complete { border-color: #e6b4b4; border-top: 3px solid var(--red); }
 .daily-task-panel.all-words-complete h2 { color: var(--red); }

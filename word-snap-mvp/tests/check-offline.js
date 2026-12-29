@@ -15,10 +15,12 @@ for (const icon of manifest.icons) {
 const ctx = { self: {}, window: {} };
 vm.runInNewContext(fs.readFileSync("offline-build.js", "utf8"), ctx);
 vm.runInNewContext(fs.readFileSync("word-data/builtin-manifest.js", "utf8"), ctx);
-const { shell, packs, clips } = ctx.self.OFFLINE_BUILD;
+const { shell, packs, clips, delta } = ctx.self.OFFLINE_BUILD;
+assert.equal(delta.strategy, "hash-reuse");
+assert.equal(delta.audioShards, 16);
 for (const { src } of Object.values(ctx.window.WORD_SNAP_BUILTIN_MANIFEST.stages)) assert(shell[src.slice(2)]);
 for (const file of ["index.html", "app.js", "backup.js", "offline.js", "word-data/wordbook.js",
-  "audio/unlock.mp3", "assets/teacher-approval.png", "manifest.webmanifest"]) assert(shell[file], file);
+  "word-data/ipa-en-gb.js", "audio/unlock.mp3", "assets/teacher-approval.png", "manifest.webmanifest"]) assert(shell[file], file);
 assert(!Object.keys(shell).some(file => /^(tests|functions|tools|api|downloads)\//.test(file)));
 const apk = fs.readFileSync("downloads/word-snap.apk");
 assert.equal(apk.readUInt32LE(0), 0x04034b50);
@@ -49,7 +51,7 @@ const characters=Object.keys(shell).filter(f=>f.startsWith("assets/islanders/") 
 assert.equal(characters.length,9);
 for (const file of ["index.html", "app.js", "guided-reading.js", "guided-reading.css", "offline.js", "pronunciation-audio.js", "bai-voice.js",
   ...characters, "assets/islanders/outlines.js", "islanders.js",
-  "buddy.js", "buddy.css", "buddy-scene.js", "offline.css", "learning-flow.js", "listening.js", "vendor/three-0.160.1.min.js", "vendor/three.LICENSE"]) {
+  "buddy.js", "buddy.css", "buddy-scene.js", "offline.css", "learning-flow.js", "word-data/ipa-en-gb.js", "listening.js", "vendor/three-0.160.1.min.js", "vendor/three.LICENSE"]) {
   assert(shell[file], file);
   const packaged = execFileSync("unzip", ["-p", "downloads/word-snap.apk", "assets/" + file]);
   assert(packaged.equals(fs.readFileSync(file)), "Stale APK: " + file + ". Rebuild the signed Android release.");

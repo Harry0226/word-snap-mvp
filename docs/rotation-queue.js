@@ -71,10 +71,17 @@
 
     // 正序按原表继续未答的部分，尾批不跨轮补题。
     if (options.ordered) {
+      if (sizeValue === "all") {
+        // 正序下“全部”同样代表完整词池，而不是仅剩未完成的部分。
+        state.active = [...ids];
+        state.remaining = [];
+        state.deferred = [];
+        return { state, batch: [...state.active] };
+      }
       const pending = new Set([...state.active, ...state.remaining, ...state.deferred]);
       if (!pending.size && ids.length) state.cycle += 1;
       const ordered = pending.size ? ids.filter((id) => pending.has(id)) : ids;
-      const size = sizeValue === "all" ? ordered.length : Math.max(1, Number(sizeValue) || 1);
+      const size = Math.max(1, Number(sizeValue) || 1);
       state.active = ordered.slice(0, size);
       state.remaining = ordered.slice(size);
       state.deferred = [];
@@ -101,10 +108,13 @@
 
     let batch;
     if (sizeValue === "all") {
-      // 选择"全部单词"时，一次性取出所有剩余单词
-      batch = [...state.remaining, ...state.deferred];
+      // “全部”是明确的全池快照，不能被此前已经刷过的批次缩短。
+      // 这样用户先刷 100 词，再切换“全部词”时仍会看到完整词库。
+      batch = shuffleIds(ids, random);
       state.remaining = [];
       state.deferred = [];
+      state.active = [...batch];
+      return { state, batch: [...state.active] };
     } else {
       const requestedSize = Math.max(1, Number(sizeValue) || 1);
       const targetSize = Math.min(requestedSize, ids.length);

@@ -50,17 +50,17 @@ assert(update(wallet,{type:"learn",id:"make"},"2026-12-19"));
 assert.equal(wallet.penalties,0);
 assert.equal(wallet.coins,1);
 // A voice belongs to the wallet, independently of the chosen companion.
-const voice = { ...initial(), coins: 4999 };
+const voice = { ...initial(), coins: 999 };
 delete voice.baiVoiceOwned;
 delete voice.voiceId;
 assert(valid(voice));
 const redeem = { type: "voice", id: "bai", available: true, redeem: true };
 assert(!update(voice, redeem, day));
-assert.equal(voice.coins, 4999);
+assert.equal(voice.coins, 999);
 voice.coins++;
 for (const change of [{ id: "unknown" }, { redeem: false }, { available: false }]) {
   assert(!update(voice, { ...redeem, ...change }, day));
-  assert.equal(voice.coins, 5000);
+  assert.equal(voice.coins, 1000);
 }
 assert(update(voice, redeem, day));
 assert.equal(voice.coins, 0);
@@ -75,7 +75,7 @@ assert(!update(restored, redeem, day));
 assert(update(restored, { type: "voice", id: "official" }, day));
 assert(update(restored, { type: "voice", id: "bai" }, day));
 assert.equal(restored.coins, 6000);
-assert.deepEqual(restored.ledger, [{ day, what: "柏老师语音包", amount: -5000 }]);
+assert.deepEqual(restored.ledger, [{ day, what: "柏老师语音包", amount: -1000 }]);
 const old={...s,version:2,who:0,coins:9};
 delete old.penalties;
 const migrated=expand(old,day);

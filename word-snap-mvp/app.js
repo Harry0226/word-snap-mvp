@@ -10,6 +10,7 @@ const ROTATION_META_PREFIX = "rotation:v2:";
 const BACKUP_SITE_URL = "https://word-snap-mvp.pages.dev/";
 const DAILY_TASK_META_PREFIX = "dailyTask:v2:";
 const FULL_STAGE_CELEBRATION_META_PREFIX = "fullStageCelebration:v1:";
+const TRAINING_RESUME_META_KEY = "trainingResume:v1";
 
 const storage = window.WordSnapStorage;
 const { DB_NAME } = storage;
@@ -35,6 +36,8 @@ const {
   getDueReviewWordIds,
   creditDailyTask,
   applyLearningResult,
+  getForgettingRisk,
+  getLearningMetrics,
   getSevenDayRetentionStats,
   getTodayStageCompletion
 } = window.WordSnapDailyLearning;
@@ -61,13 +64,19 @@ const state = {
   queueNotice: "",
   streaks: new Map(),
   stageLoads: new Map(),
+  stageIndex: new Map(),
+  wordByKey: new Map(),
+  choicePools: new Map(),
+  choicePoolAll: [],
+  selectionCache: new Map(),
   dailyTasks: new Map(),
   fullStageCelebrations: new Set(),
   wordbookSaved: new Map(),
   learningFlow: null,
   learningDays: new Set(),
   learningCompletions: new Map(),
-  viewedCompletion: null
+  viewedCompletion: null,
+  trainingResume: null
 };
 
 const els = {
@@ -100,10 +109,22 @@ const els = {
   accuracy: document.querySelector("#accuracy"),
   fastRate: document.querySelector("#fastRate"),
   weakCount: document.querySelector("#weakCount"),
+  masteryRate: document.querySelector("#masteryRate"),
+  forgettingRate: document.querySelector("#forgettingRate"),
+  wrongTrend: document.querySelector("#wrongTrend"),
+  reviewStreak: document.querySelector("#reviewStreak"),
   dailyTaskPanel: document.querySelector("#dailyTaskPanel"),
   dailyTaskSummary: document.querySelector("#dailyTaskSummary"),
   dailyDueCount: document.querySelector("#dailyDueCount"),
   dailyNewCount: document.querySelector("#dailyNewCount"),
+  homeDueCount: document.querySelector("#homeDueCount"),
+  homeNewCount: document.querySelector("#homeNewCount"),
+  homeWrongCount: document.querySelector("#homeWrongCount"),
+  homeResumeCount: document.querySelector("#homeResumeCount"),
+  homeDueBtn: document.querySelector("#homeDueBtn"),
+  homeNewBtn: document.querySelector("#homeNewBtn"),
+  homeWrongBtn: document.querySelector("#homeWrongBtn"),
+  homeResumeBtn: document.querySelector("#homeResumeBtn"),
   sevenDayRetention: document.querySelector("#sevenDayRetention"),
   sevenDayPending: document.querySelector("#sevenDayPending"),
   startDailyTaskBtn: document.querySelector("#startDailyTaskBtn"),
@@ -243,6 +264,46 @@ function setTrainingTag(text) {
   if (!els.tag) return;
   els.tag.textContent = text;
   els.tag.hidden = !text;
+}
+
+function trainingResumeValue(session) {
+  if (!session) return null;
+  const sourceWords = (session.sourceWords || []).map((word) => word.id).filter(Boolean);
+  return {
+    grade: session.grade,
+    section: session.section,
+    selection: session.selection,
+    reviewLabel: session.reviewLabel,
+    practiceMode: session.practiceMode,
+    kind: session.kind,
+    studyKey: session.studyKey,
+    dailyTaskKey: session.dailyTaskKey,
+    wordIds: [session.answered ? null : session.current?.id, ...session.queue.map((word) => word.id)].filter(Boolean),
+    sourceWordIds: sourceWords,
+    currentId: session.current?.id || null,
+    answered: Boolean(session.answered),
+    stats: {
+      total: session.total,
+      done: session.done,
+      correct: session.correct,
+      fast: session.fast,
+      skipped: session.skipped || 0,
+      wrongWordIds: (session.wrongWords || []).map((word) => word.id).filter(Boolean),
+      slowWordIds: (session.slowWords || []).map((word) => word.id).filter(Boolean)
+    },
+    savedAt: Date.now()
+  };
+}
+
+function saveTrainingResume(session) {
+  const value = trainingResumeValue(session);
+  state.trainingResume = value;
+  return put("meta", { key: TRAINING_RESUME_META_KEY, value, at: Date.now() });
+}
+
+function clearTrainingResume() {
+  state.trainingResume = null;
+  return put("meta", { key: TRAINING_RESUME_META_KEY, value: null, at: Date.now() });
 }
 
 function slugWord(value) {
@@ -469,6 +530,7 @@ function renderDailyProgress() {
 async function loadState() {
   // 暂停的教材只从当前学习范围移除，保留本地原词、答题记录和备份。
   state.words = (await getAll("words")).filter((word) => !PAUSED_STAGES.has(word.grade));
+  rebuildWordIndex();
   const records = await getAll("records");
   const meta = await getAll("meta");
   const quizWrong = await getAll("quizWrongAnswers");
@@ -504,6 +566,7 @@ async function loadState() {
   state.learningCompletions = new Map(meta.filter((entry) => entry.key?.startsWith("learningCompletion:v1:") && entry.value)
     .map((entry) => [entry.key.slice("learningCompletion:v1:".length), entry.value]));
   state.learningFlow = meta.find((entry) => entry.key === "learningFlow:v1")?.value || null;
+  state.trainingResume = meta.find((entry) => entry.key === TRAINING_RESUME_META_KEY)?.value || null;
   window.WordSnapBuddy?.init(state.db, meta, getDailyDateKey, switchView);
   if (PAUSED_STAGES.has(state.learningFlow?.report?.grade)) state.learningFlow = null;
   if (state.learningFlow && state.learningFlow.version !== 2 && state.learningFlow.phase !== "done") {
@@ -521,10 +584,38 @@ async function loadState() {
     }
     await saveLearningFlow();
   }
-  els.resumeFlowBtn.hidden = !state.learningFlow || state.learningFlow.phase === "done";
+  els.resumeFlowBtn.hidden = !(state.learningFlow && state.learningFlow.phase !== "done") && !state.trainingResume;
   await loadStreaks();
 
   renderAll();
+}
+
+function rebuildWordIndex() {
+  state.stageIndex = new Map();
+  state.wordByKey = new Map();
+  state.choicePools = new Map();
+  state.choicePoolAll = [];
+  state.selectionCache.clear();
+  const allChoiceWords = [];
+  const allChoiceIds = new Set();
+  for (const word of state.words) {
+    if (word.archived) continue;
+    const normalizedKey = String(word.en || "").trim().toLowerCase();
+    if (normalizedKey && !state.wordByKey.has(normalizedKey)) state.wordByKey.set(normalizedKey, word);
+    const stages = new Set([word.grade, ...(word.goals || [])].filter(Boolean));
+    for (const stage of stages) {
+      if (!state.stageIndex.has(stage)) state.stageIndex.set(stage, []);
+      state.stageIndex.get(stage).push(word);
+    }
+    if (word.en && word.zh && !allChoiceIds.has(word.id)) {
+      allChoiceIds.add(word.id);
+      allChoiceWords.push(word);
+    }
+  }
+  state.choicePoolAll = allChoiceWords;
+  for (const [stage, words] of state.stageIndex) {
+    state.choicePools.set(stage, uniqueById(words.filter((word) => word.en && word.zh)));
+  }
 }
 
 function switchView(view) {
@@ -671,7 +762,10 @@ function wordInSection(word, section) {
 }
 
 function selectWords(words, stage, filter, section) {
-  const eligible = words.filter((word) => {
+  const source = words === state.words && state.stageIndex.has(stage)
+    ? state.stageIndex.get(stage)
+    : words;
+  const eligible = source.filter((word) => {
     const sourceOk = filter === "all" || (filter === "builtin" && word.sourceType === "builtin") || (filter === "custom" && word.sourceType === "custom");
     return sourceOk && stageMatches(word, stage);
   });
@@ -697,9 +791,19 @@ async function loadReaderWords(stage, filter, section) {
 }
 
 function getEligibleWords() {
-  const selected = selectWords(state.words, els.stageSelect.value, els.deckFilter.value, Number(els.sectionSelect.value));
-  if (isOrdered()) selected.sort((a, b) => (a.order || Infinity) - (b.order || Infinity));
-  return selected;
+  const stage = els.stageSelect.value;
+  const filter = els.deckFilter.value;
+  const section = Number(els.sectionSelect.value) || 0;
+  const ordered = isOrdered();
+  const cacheKey = `${stage}|${filter}|${section}|${ordered ? "ordered" : "random"}`;
+  const cached = state.selectionCache.get(cacheKey);
+  if (cached) return cached;
+  const selected = selectWords(state.words, stage, filter, section);
+  const result = ordered
+    ? [...selected].sort((a, b) => (a.order || Infinity) - (b.order || Infinity))
+    : selected;
+  state.selectionCache.set(cacheKey, result);
+  return result;
 }
 
 function getRecord(wordId) {
@@ -711,6 +815,14 @@ function getRecord(wordId) {
     fast: 0,
     slow: 0,
     mastery: 0,
+    reviewCount: 0,
+    lastReviewedAt: 0,
+    lastWrongAt: 0,
+    lastSlowAt: 0,
+    history: [],
+    retrievability: 0,
+    forgettingRisk: 1,
+    memoryState: "new",
     lastSeenAt: 0,
     nextReviewAt: 0,
     firstLearnedAt: 0,
@@ -857,11 +969,22 @@ function renderDailyTask() {
     limit: DUE_REVIEW_LIMIT
   });
   const fullStageCompletion = getFullStageCompletion();
+  const wrongIds = getEligibleWords().filter(isWrongWord).map((word) => word.id);
+  const homeNewWordIds = getTrainingCandidates(getEligibleWords(), "new").map((word) => word.id);
+  const resumeCount = (state.learningFlow && state.learningFlow.phase !== "done") || state.trainingResume ? 1 : 0;
 
   els.dailyDueCount.textContent = pendingDue;
   els.dailyNewCount.textContent = pendingNew;
   els.sevenDayRetention.textContent = retention.rate === null ? "—" : `${retention.rate}%`;
   els.sevenDayPending.textContent = retention.pending;
+  if (els.homeDueCount) els.homeDueCount.textContent = pendingDue;
+  if (els.homeNewCount) els.homeNewCount.textContent = homeNewWordIds.length;
+  if (els.homeWrongCount) els.homeWrongCount.textContent = wrongIds.length;
+  if (els.homeResumeCount) els.homeResumeCount.textContent = resumeCount;
+  if (els.homeDueBtn) els.homeDueBtn.disabled = !dueReviewIds.length;
+  if (els.homeNewBtn) els.homeNewBtn.disabled = !homeNewWordIds.length;
+  if (els.homeWrongBtn) els.homeWrongBtn.disabled = !wrongIds.length;
+  if (els.homeResumeBtn) els.homeResumeBtn.disabled = !resumeCount;
 
   const completed = Boolean(task && pendingIds.length === 0);
   els.dailyTaskSummary.textContent = fullStageCompletion.isComplete
@@ -924,6 +1047,84 @@ async function startDueReview() {
   });
 }
 
+async function startNewWords() {
+  primePronunciationAudio();
+  const words = getTrainingCandidates(getEligibleWords(), "new");
+  const wordIds = (isOrdered() ? [...words].sort((a, b) => (a.order || Infinity) - (b.order || Infinity)) : words)
+    .slice(0, DAILY_TASK_LIMIT).map((word) => word.id);
+  if (!wordIds.length) return renderDailyTask();
+  await startSession({ wordIds, grade: els.stageSelect.value, notice: "今日新词", preserveOrder: true, sessionKind: "new" });
+}
+
+async function startWrongReview() {
+  primePronunciationAudio();
+  const wordIds = getEligibleWords().filter(isWrongWord).sort((a, b) => priorityScore(b) - priorityScore(a))
+    .slice(0, DUE_REVIEW_LIMIT).map((word) => word.id);
+  if (!wordIds.length) return renderDailyTask();
+  await startSession({ wordIds, grade: els.stageSelect.value, notice: "错词复习", preserveOrder: true, sessionKind: "weak" });
+}
+
+async function resumeLastTraining() {
+  if (state.learningFlow && state.learningFlow.phase !== "done") return renderLearningFlow(true);
+  const resume = state.trainingResume;
+  if (!resume) return renderDailyTask();
+  const wordsById = new Map(state.words.map((word) => [word.id, word]));
+  const restoreWords = (ids) => (ids || []).map((id) => wordsById.get(id)).filter(Boolean);
+  if (resume.answered && !resume.wordIds?.length && resume.currentId) {
+    const current = wordsById.get(resume.currentId);
+    if (!current) return clearTrainingResume();
+    state.session = restoreSessionSnapshot(resume, current);
+    await finishSession();
+    return;
+  }
+  if (!resume.wordIds?.length) return renderDailyTask();
+  await startSession({
+    ...resume,
+    wordIds: resume.wordIds,
+    resume: true,
+    resumeState: resume,
+    sourceWords: restoreWords(resume.sourceWordIds),
+    preserveOrder: true,
+    notice: "继续上次训练"
+  });
+}
+
+function restoreSessionSnapshot(snapshot, current = null) {
+  const stats = snapshot.stats || {};
+  const wordsById = new Map(state.words.map((word) => [word.id, word]));
+  const sourceWords = (snapshot.sourceWordIds || []).map((id) => wordsById.get(id)).filter(Boolean);
+  return {
+    queue: [],
+    sourceWords: sourceWords.length ? sourceWords : (current ? [current] : []),
+    total: Number(stats.total || sourceWords.length || 1),
+    grade: snapshot.grade,
+    section: Number(snapshot.section || 0),
+    selection: snapshot.selection || "",
+    studyKey: snapshot.studyKey,
+    reviewLabel: snapshot.reviewLabel,
+    practiceMode: snapshot.practiceMode || "enToZhChoice",
+    current,
+    mode: "enToZhChoice",
+    sessionStartedAt: Date.now() - Math.max(0, Number(snapshot.savedAt || Date.now()) - Number(snapshot.savedAt || Date.now())),
+    startedAt: 0,
+    timerId: 0,
+    advanceTimerId: 0,
+    timingReady: false,
+    promptToken: 0,
+    rotationKey: null,
+    kind: snapshot.kind || "free",
+    dailyTaskKey: snapshot.dailyTaskKey || null,
+    answered: true,
+    done: Number(stats.done || 0),
+    correct: Number(stats.correct || 0),
+    fast: Number(stats.fast || 0),
+    skipped: Number(stats.skipped || 0),
+    wrongWords: (stats.wrongWordIds || []).map((id) => wordsById.get(id)).filter(Boolean),
+    slowWords: (stats.slowWordIds || []).map((id) => wordsById.get(id)).filter(Boolean),
+    notice: "继续上次训练"
+  };
+}
+
 function isWrongWord(word) {
   return getRecord(word.id).wrong > 0;
 }
@@ -935,7 +1136,8 @@ function isSlowWord(word) {
 function priorityScore(word) {
   const record = getRecord(word.id);
   const due = record.nextReviewAt && record.nextReviewAt <= Date.now() ? 20 : 0;
-  return (word.frequency || 0) + record.wrong * 10 + record.slow * 5 - record.mastery + due;
+  const risk = getForgettingRisk(record);
+  return (word.frequency || 0) + record.wrong * 10 + record.slow * 5 - record.mastery + due + risk * 30;
 }
 
 function hashString(value) {
@@ -1043,12 +1245,35 @@ function buildExactTrainingQueue(wordIds, notice, preserveOrder = false, section
 function updateTrainingEstimate() {
   if (state.session) return;
   setTrainingSessionState("idle");
-  const { queue } = buildQueue();
-  if (!queue.length) {
-    els.progressText.textContent = state.queueNotice || "暂无可练词";
+  state.queueNotice = "";
+  const words = getEligibleWords();
+  const candidates = getTrainingCandidates(words, els.trainingScope.value);
+  if (!words.length) {
+    state.queueNotice = "当前阶段没有可训练词。请切换阶段，或先在词库页上传词表。";
+    els.progressText.textContent = state.queueNotice;
     return;
   }
-  els.progressText.textContent = state.queueNotice || `${stageLabel(els.stageSelect.value)} · ${queue.length} 词`;
+  if (!candidates.length) {
+    const scope = els.trainingScope.value;
+    state.queueNotice = scope === "new"
+      ? "当前阶段没有新词了。可以改练错词、慢词或全部单词。"
+      : scope === "slow"
+        ? "还没有慢词。请先完成一轮训练，或把训练范围切回智能混合。"
+        : "还没有错词。请先完成一轮训练，或把训练范围切回智能混合。";
+    els.progressText.textContent = state.queueNotice;
+    return;
+  }
+  const requested = els.sessionSize.value === "all"
+    ? candidates.length
+    : Math.min(Math.max(1, Number(els.sessionSize.value) || 1), candidates.length);
+  if (!isOrdered() && !els.sectionSelect.value && els.sessionSize.value !== "all"
+    && candidates.length < Number(els.sessionSize.value)) {
+    state.queueNotice = `当前筛选只有 ${candidates.length} 个词，本轮会练完这些词。`;
+  }
+  const suffix = els.sessionSize.value === "all"
+    ? `全部词 · ${candidates.length} 词`
+    : `${requested} 词 · 词库共 ${candidates.length} 词`;
+  els.progressText.textContent = state.queueNotice || `${stageLabel(els.stageSelect.value)} · ${suffix}`;
 }
 
 function updateSessionSizeOptions() {
@@ -1101,7 +1326,14 @@ async function startSession(options = {}) {
     await saveLearningFlow();
   }
   const practiceMode = els.practiceMode.value;
-  primePronunciationAudio(practiceMode);
+  const selectedPracticeMode = options.practiceMode || practiceMode;
+  // Capture the selected mode before any lazy stage load can trigger a rerender.
+  const sessionMode = ["audioToZhChoice", "enToZhChoice", "zhToEnChoice"].includes(selectedPracticeMode)
+    ? selectedPracticeMode : "enToZhChoice";
+  if (options.practiceMode && ["audioToZhChoice", "enToZhChoice", "zhToEnChoice"].includes(options.practiceMode)) {
+    els.practiceMode.value = options.practiceMode;
+  }
+  primePronunciationAudio(sessionMode);
   if (state.session) {
     clearInterval(state.session.timerId);
     clearTimeout(state.session.advanceTimerId);
@@ -1131,14 +1363,16 @@ async function startSession(options = {}) {
   await persistRotationState(rotationKey, rotationState);
   state.session = {
     queue,
-    sourceWords: [...queue],
-    total: queue.length,
+    sourceWords: options.resumeState?.sourceWordIds?.length
+      ? options.sourceWords?.length ? options.sourceWords : [...queue]
+      : [...queue],
+    total: Number(options.resumeState?.stats?.total || queue.length),
     grade: els.stageSelect.value,
     section,
     selection: review ? "" : (options.selection ?? studyLabel()),
     studyKey: buildDailyTaskKey(),
     reviewLabel: options.reviewLabel,
-    practiceMode,
+    practiceMode: sessionMode,
     current: null,
     mode: "enToZhChoice",
     sessionStartedAt: performance.now(),
@@ -1151,13 +1385,15 @@ async function startSession(options = {}) {
     kind: options.sessionKind || "free",
     dailyTaskKey: options.dailyTaskKey || null,
     answered: false,
-    done: 0,
-    correct: 0,
-    fast: 0,
-    wrongWords: [],
-    slowWords: [],
+    done: Number(options.resumeState?.stats?.done || 0),
+    correct: Number(options.resumeState?.stats?.correct || 0),
+    fast: Number(options.resumeState?.stats?.fast || 0),
+    wrongWords: (options.resumeState?.stats?.wrongWordIds || []).map((id) => state.words.find((word) => word.id === id)).filter(Boolean),
+    slowWords: (options.resumeState?.stats?.slowWordIds || []).map((id) => state.words.find((word) => word.id === id)).filter(Boolean),
+    skipped: Number(options.resumeState?.stats?.skipped || 0),
     notice: state.queueNotice
   };
+  await saveTrainingResume(state.session);
   setTrainingSessionState("playing");
   els.skipBtn.disabled = false;
   els.skipBtn.hidden = false;
@@ -1181,6 +1417,7 @@ function nextWord() {
   session.promptToken += 1;
   session.current = session.queue.shift();
   if (!session.current) return finishSession();
+  void saveTrainingResume(session);
 
   setTrainingSessionState("playing");
   els.unknownBtn.hidden = false;
@@ -1235,7 +1472,10 @@ function nextWord() {
 
 function hintForMode(mode, word) {
   if (mode === "customChoice") return word.notes || "";
-  if (mode === "enToZhChoice") return [word.pos, word.notes].filter(Boolean).join(" · ");
+  if (mode === "enToZhChoice") {
+    const entry = typeof bookEntry === "function" ? bookEntry(word.en) : null;
+    return [entry?.phonetic || "英式发音已内置", word.pos || entry?.pos, word.notes].filter(Boolean).join(" · ");
+  }
   return "";
 }
 
@@ -1349,7 +1589,7 @@ function getTrainingChoiceCount(answer) {
 }
 
 function getGradeWordPool(grade) {
-  return state.words.filter((word) => stageMatches(word, grade) && word.en && word.zh);
+  return state.choicePools.get(grade) || state.choicePoolAll.filter((word) => stageMatches(word, grade));
 }
 
 function normalizeDisplayedChoiceText(value) {
@@ -1391,7 +1631,7 @@ function selectRankedDistractors(answer, count, mode, pool, externalUsedKeys = n
   if (!externalUsedKeys) {
     usedDisplayKeys.add(choiceDisplayKey(answer, mode));
   }
-  const ranked = pool
+  const ranked = sampleDistractorPool(answer, pool)
     .filter((candidate) => {
       if (!candidate?.en || !candidate?.zh || candidate.id === answer.id) return false;
       if (isEquivalentVocabularyAnswer(candidate, answer) || hasMeaningConflict(candidate, answer)) return false;
@@ -1419,9 +1659,38 @@ function selectRankedDistractors(answer, count, mode, pool, externalUsedKeys = n
   return distractors;
 }
 
+function sampleDistractorPool(answer, pool, limit = 96) {
+  const source = Array.isArray(pool) ? pool : [];
+  if (source.length <= limit) return source;
+  const answerText = normalizeChoiceText(answer.en);
+  const initials = new Set([answerText[0], answerText[1]].filter(Boolean));
+  const answerLength = answerText.length;
+  const preferred = source.filter((candidate) => {
+    const text = normalizeChoiceText(candidate.en);
+    return initials.has(text[0]) || Math.abs(text.length - answerLength) <= 1;
+  });
+  if (preferred.length >= limit) {
+    return preferred
+      .slice()
+      .sort((left, right) => hashString(`${answer.id}:${left.id}`) - hashString(`${answer.id}:${right.id}`))
+      .slice(0, limit);
+  }
+  const selected = uniqueById(preferred);
+  const selectedIds = new Set(selected.map((word) => word.id));
+  const offset = hashString(answer.id) % source.length;
+  for (let step = 0; selected.length < limit && step < source.length; step += 1) {
+    const candidate = source[(offset + step * 37) % source.length];
+    if (!selectedIds.has(candidate.id)) {
+      selectedIds.add(candidate.id);
+      selected.push(candidate);
+    }
+  }
+  return selected;
+}
+
 function getStructuredDistractors(answer, count, mode) {
   const gradePool = getGradeWordPool(answer.grade);
-  const fallbackPool = uniqueById([...getEligibleWords(), ...state.words.filter((word) => !word.archived)]);
+  const fallbackPool = state.choicePoolAll;
   const sharedUsedKeys = new Set([choiceDisplayKey(answer, mode)]);
   const sharedUsedChoices = [answer];
   const primary = selectRankedDistractors(answer, count, mode, gradePool.length ? gradePool : fallbackPool, sharedUsedKeys, sharedUsedChoices);
@@ -1579,7 +1848,7 @@ async function answer(value, button) {
   setTrainingFeedback(session.lastAnswerFeedback);
   revealContextSentence(word);
   if (!isCorrect) showWordbookExplanation(word);
-  const cost = await recordAnswer(word, isCorrect, isFast, isSlow, value !== null);
+  const cost = await recordAnswer(word, isCorrect, isFast, isSlow, value !== null, elapsed);
   if (cost && state.session === session) {
     session.lastAnswerFeedback += " · 扣 " + cost + " 金币";
     setTrainingFeedback(session.lastAnswerFeedback);
@@ -1587,6 +1856,7 @@ async function answer(value, button) {
   await syncDailyTaskFromTraining(word, isCorrect, session);
   await recordDailyActivity("train", session.kind === "weak" ? word.grade : session.grade);
   await completePersistentRotationItem(session.rotationKey, word.id);
+  await saveTrainingResume(session);
   if (session.kind === "weak") await maybeCelebrateFullStage(word.grade);
   else await maybeCelebrateFullStage(session.grade);
   renderAllDebounced();
@@ -1629,7 +1899,8 @@ function paintChoices(answerWord, clickedButton) {
 
 function feedbackText(word, isCorrect, isFast, isSlow, elapsed) {
   const seconds = (elapsed / 1000).toFixed(2);
-  const detail = [word.pos, word.notes].filter(Boolean).join(" · ");
+  const entry = typeof bookEntry === "function" ? bookEntry(word.en) : null;
+  const detail = [entry?.phonetic, word.pos || entry?.pos, word.notes].filter(Boolean).join(" · ");
   const answerText = word.answerFeedback || `${word.en} = ${word.zh}${detail ? ` · ${detail}` : ""}`;
   if (!isCorrect) return `错题：${answerText}`;
   if (isFast) return `秒选 ${seconds} 秒`;
@@ -1637,7 +1908,7 @@ function feedbackText(word, isCorrect, isFast, isSlow, elapsed) {
   return `正确 · ${seconds} 秒`;
 }
 
-async function recordAnswer(word, isCorrect, isFast, isSlow, picked) {
+async function recordAnswer(word, isCorrect, isFast, isSlow, picked, elapsed = 0) {
   const record = getRecord(word.id);
   const now = Date.now();
   const learningResult = applyLearningResult(record, {
@@ -1651,6 +1922,16 @@ async function recordAnswer(word, isCorrect, isFast, isSlow, picked) {
   record.wrong += isCorrect ? 0 : 1;
   record.fast += isFast ? 1 : 0;
   record.slow += isSlow ? 1 : 0;
+  record.reviewCount = Number(record.reviewCount || 0) + (record.seen > 1 ? 1 : 0);
+  record.lastReviewedAt = now;
+  record.history = [...(Array.isArray(record.history) ? record.history : []), {
+    at: now,
+    correct: Boolean(isCorrect),
+    isFast: Boolean(isFast),
+    isSlow: Boolean(isSlow),
+    mode: state.session?.mode || "",
+    elapsedMs: Math.max(0, Math.round(Number(elapsed) || 0))
+  }].slice(-40);
   const day = getDailyDateKey(now);
   if (record.daily?.date !== day) record.daily = { date: day, seen: 0, correct: 0, wrong: 0 };
   record.daily.seen += 1;
@@ -1664,6 +1945,9 @@ async function recordAnswer(word, isCorrect, isFast, isSlow, picked) {
   const delta = isCorrect ? (isFast ? 18 : 8) : -24;
   record.mastery = Math.max(0, Math.min(100, Math.round((record.mastery || 0) + delta)));
   Object.assign(record, learningResult);
+  record.retrievability = Number(record.retrievability || 0);
+  record.forgettingRisk = Number(record.forgettingRisk ?? 1);
+  record.memoryState = record.forgettingRisk >= 0.7 ? "at-risk" : record.forgettingRisk >= 0.4 ? "review" : "stable";
   state.records.set(word.id, record);
   await put("records", record);
   if (isCorrect || picked) return window.WordSnapBuddy?.reward(word.en, day, isCorrect);
@@ -1689,6 +1973,7 @@ async function skipWord() {
   setTrainingFeedback(`跳过：${word.en} = ${word.zh}`);
   revealContextSentence(word);
   await completePersistentRotationItem(session.rotationKey, word.id);
+  await saveTrainingResume(session);
   renderAll();
   updateProgress();
   showTrainContinueButton();
@@ -1748,6 +2033,7 @@ async function finishSession() {
   renderAll();
 
   await startLearningFlow(state.lastReport, session.sourceWords, wrongWords, uniqueById(session.slowWords));
+  await clearTrainingResume();
   state.session = null;
 }
 
@@ -1900,11 +2186,16 @@ function renderWeakList() {
     const source = word.archived ? "旧版" : word.book && textbook?.books ? textbookUnitLabel(textbook, word.unit) :
       word.listOrders ? "List " + Object.keys(word.listOrders).join("/") :
       units.length ? "Unit " + units.join("/") : word.sourceType === "custom" ? "自定义" : "";
+    const entry = typeof bookEntry === "function" ? bookEntry(word.en) : {};
+    const phonetic = entry.phonetic || "英式音标待补充";
+    const pos = word.pos || entry.pos || "词性待补充";
+    const risk = Math.round(Number(record.forgettingRisk ?? getForgettingRisk(record)) * 100);
     return `<div class="word-chip">
       <span>${escapeHtml([stageLabel(word.grade), source].filter(Boolean).join(" · "))}</span>
       <strong>${escapeHtml(word.en)}</strong>
+      <small class="word-chip-meta">${escapeHtml(phonetic)} · ${escapeHtml(pos)}</small>
       <p>${escapeHtml(word.zh)}</p>
-      <div><b>${escapeHtml(countText)}</b><span>${escapeHtml(stamp)}</span></div>
+      <div><b>${escapeHtml(countText)}</b><span>${escapeHtml(stamp)} · 遗忘风险 ${risk}% · 复习 ${Number(record.reviewCount || 0)} 次</span></div>
     </div>`;
   }).join("");
 }
@@ -1923,9 +2214,16 @@ function changeWeakPage(by) {
 function mergeBackupRecord(local, incoming) {
   if (!local) return incoming;
   const merged = { ...(incoming.lastSeenAt > local.lastSeenAt ? incoming : local) };
-  for (const field of ["wrong", "correct", "slow", "fast", "lastWrongAt", "lastSlowAt"]) {
+  for (const field of ["wrong", "correct", "slow", "fast", "lastWrongAt", "lastSlowAt", "reviewCount", "lastReviewedAt"]) {
     merged[field] = Math.max(local[field] || 0, incoming[field] || 0);
   }
+  merged.history = [...(local.history || []), ...(incoming.history || [])]
+    .filter((item, index, all) => item?.at && all.findIndex((candidate) => candidate.at === item.at && candidate.correct === item.correct) === index)
+    .sort((a, b) => a.at - b.at).slice(-40);
+  merged.forgettingRisk = Number(incoming.lastReviewedAt || 0) >= Number(local.lastReviewedAt || 0)
+    ? Number(incoming.forgettingRisk ?? 1) : Number(local.forgettingRisk ?? 1);
+  merged.retrievability = 1 - merged.forgettingRisk;
+  merged.memoryState = merged.forgettingRisk >= 0.7 ? "at-risk" : merged.forgettingRisk >= 0.4 ? "review" : "stable";
   merged.seen = Math.max(local.seen || 0, incoming.seen || 0, merged.correct + merged.wrong);
   const daily = [local.daily, incoming.daily].filter((day) => day?.date === getDailyDateKey());
   if (daily.length) {
@@ -2024,6 +2322,11 @@ function renderStats() {
   els.accuracy.textContent = percent(correct, seen);
   els.fastRate.textContent = percent(fast, seen);
   els.weakCount.textContent = weakCount;
+  const metrics = getLearningMetrics(eligible, state.records);
+  if (els.masteryRate) els.masteryRate.textContent = `${metrics.masteryRate}%`;
+  if (els.forgettingRate) els.forgettingRate.textContent = `${metrics.forgettingRate}%`;
+  if (els.wrongTrend) els.wrongTrend.textContent = metrics.wrongTrend > 0 ? `上升 ${metrics.wrongTrend}%` : metrics.wrongTrend < 0 ? `下降 ${Math.abs(metrics.wrongTrend)}%` : "持平";
+  if (els.reviewStreak) els.reviewStreak.textContent = `${getStreak("train", els.stageSelect.value)?.currentStreak || 0}天`;
 }
 
 function retrySession(report) {
@@ -2103,6 +2406,10 @@ function bindEvents() {
   els.startBtn.addEventListener("click", startSession);
   els.startDailyTaskBtn.addEventListener("click", startDailyTask);
   els.startDueReviewBtn.addEventListener("click", startDueReview);
+  els.homeDueBtn?.addEventListener("click", startDueReview);
+  els.homeNewBtn?.addEventListener("click", startNewWords);
+  els.homeWrongBtn?.addEventListener("click", startWrongReview);
+  els.homeResumeBtn?.addEventListener("click", resumeLastTraining);
   els.unknownBtn.addEventListener("click", () => answer(null, null));
   els.skipBtn.addEventListener("click", skipWord);
   els.trainContinueBtn.addEventListener("click", nextWord);

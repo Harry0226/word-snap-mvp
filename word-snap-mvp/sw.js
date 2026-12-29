@@ -1,6 +1,6 @@
 /* The build includes hashes of the complete learning shell, not student data. */
 importScripts("./offline-build.js");
-const { version, shell, packs, clips, stages } = self.OFFLINE_BUILD;
+const { version, shell, packs, clips, stages, delta } = self.OFFLINE_BUILD;
 const base = self.registration.scope;
 const prefix = "word-snap:" + base + ":";
 const shellName = prefix + "shell:" + version;
@@ -32,7 +32,7 @@ async function cacheShell(previous) {
     while (files.length) {
       const path = files.shift();
       if (existing.has(url(path))) continue;
-      // Keep unchanged textbooks and the dictionary local even on a slow connection.
+      // Hash reuse keeps unchanged textbooks, dictionary files and code local during updates.
       const cached = previous && await previous.match(url(path));
       if (cached?.ok && !cached.redirected && await matchesHash(cached, shell[path])) {
         await cache.put(url(path), cached);
