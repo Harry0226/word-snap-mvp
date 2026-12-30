@@ -59,13 +59,16 @@ wrangler pages secret put OPENAI_MODEL --project-name word-snap-mvp
 
 ```bash
 git pull origin main
+npm run sync
+npm test
+npm run check:sync
 git add .
 git commit -m "描述这次修改"
 git push origin main
-wrangler pages deploy . --project-name word-snap-mvp --branch main
+npm run deploy:pages
 ```
 
-Cloudflare Pages 当前可以用 Wrangler 手动部署。如果 Dashboard 里完成 GitHub Provider 绑定，推送 `main` 后也可以自动部署。
+Cloudflare Pages 当前使用项目内的 `npm run deploy:pages` 手动部署 `docs/`。如果 Dashboard 里完成 GitHub Provider 绑定，推送 `main` 后也可以自动部署。发布完成后，可用 `npm run check:browser` 验证首页、训练、错题回放和答案过渡。
 
 ### 大陆访问稳定性
 
