@@ -8,6 +8,7 @@
     "check:content": "node tools/validate_content.js",
     "sync": "node tools/build_offline.js && node tools/sync_web_bundle.js",
     "check:sync": "node tools/sync_web_bundle.js --check",
-    "test": "node tools/run_web_checks.js"
+    "test": "node tools/run_web_checks.js",
+    "check:browser": "node tools/browser_smoke_check.js"
   }
 }

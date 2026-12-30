@@ -4,7 +4,7 @@ const assert = require("assert");
 const index = fs.readFileSync("index.html", "utf8");
 const app = fs.readFileSync("app.js", "utf8");
 const decks = fs.readFileSync("decks.js", "utf8");
-const { parseWordsFromText } = require("../decks.js");
+const { parseWordsFromText, sanitizeImportPayload } = require("../decks.js");
 
 assert(!index.includes("fileInput"), "deck page should remove file upload input");
 assert(!index.includes("recognizeBtn"), "deck page should remove OCR/AI recognize button");
@@ -28,5 +28,27 @@ assert.strictEqual(parsed.length, 3);
 assert.strictEqual(parsed[0].en, "achieve");
 assert.strictEqual(parsed[1].pos, "v.");
 assert.strictEqual(parsed[2].zh, "特别");
+
+const sanitized = sanitizeImportPayload({
+  words: [
+    { id: "valid-1", en: "Apple", zh: "苹果", grade: "初一", sourceType: "custom" },
+    { id: "", en: "missing id", zh: "无效" },
+    { id: "valid-1", en: "duplicate", zh: "重复" },
+    { id: "valid-2", en: "Pear", zh: "梨", frequency: "not-a-number" },
+    null
+  ],
+  records: [
+    { wordId: "valid-1", seen: "3", correct: "2", wrong: "1", mastery: 140 },
+    { wordId: "", seen: 1 },
+    null
+  ]
+});
+assert.deepStrictEqual(sanitized.words.map((word) => word.id), ["valid-1", "valid-2"]);
+assert.strictEqual(sanitized.words[1].frequency, 0);
+assert.strictEqual(sanitized.records.length, 1);
+assert.strictEqual(sanitized.records[0].seen, 3);
+assert.strictEqual(sanitized.records[0].mastery, 100);
+assert.strictEqual(sanitized.droppedWords, 3);
+assert.strictEqual(sanitized.droppedRecords, 2);
 
 console.log("deck import simplification checks passed");

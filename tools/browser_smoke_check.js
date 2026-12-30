@@ -10,12 +10,13 @@ const edgePath = process.env.EDGE_PATH || [
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
 ].find((candidate) => fs.existsSync(candidate)) || "google-chrome";
-const siteUrl = process.env.WORD_SNAP_URL || "http://127.0.0.1:8765/";
+let siteUrl = process.env.WORD_SNAP_URL || "http://127.0.0.1:8765/";
 const outputRoot = process.env.WORD_SNAP_SCREENSHOTS || path.join(os.tmpdir(), "word-snap-browser-check");
 const profileRoot = fs.mkdtempSync(path.join(os.tmpdir(), "word-snap-edge-"));
 const debugPort = 9337;
 let localServer;
 let localServerReady;
+let socket;
 
 fs.mkdirSync(outputRoot, { recursive: true });
 
@@ -65,7 +66,15 @@ if (!process.env.WORD_SNAP_URL) {
   });
   localServerReady = new Promise((resolve, reject) => {
     localServer.once("error", reject);
-    localServer.listen(8765, "127.0.0.1", resolve);
+    localServer.listen(0, "127.0.0.1", () => {
+      const address = localServer.address();
+      if (!address || typeof address === "string") {
+        reject(new Error("Unable to determine the local smoke-test port"));
+        return;
+      }
+      siteUrl = `http://127.0.0.1:${address.port}/`;
+      resolve();
+    });
   });
 }
 
@@ -120,7 +129,7 @@ async function run() {
     `http://127.0.0.1:${debugPort}/json/new?${encodeURIComponent(`${siteUrl}?browser-check=${Date.now()}`)}`,
     { method: "PUT" }
   );
-  const socket = new WebSocket(target.webSocketDebuggerUrl);
+  socket = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => {
     socket.addEventListener("open", resolve, { once: true });
     socket.addEventListener("error", reject, { once: true });
@@ -324,8 +333,11 @@ run()
     process.exitCode = 1;
   })
   .finally(async () => {
+    if (socket && socket.readyState === WebSocket.OPEN) socket.close();
     edge.kill();
-    if (localServer) localServer.close();
+    if (localServer) {
+      await new Promise((resolve) => localServer.close(resolve));
+    }
     await delay(500);
     try { fs.rmSync(profileRoot, { recursive: true, force: true }); } catch {}
   });

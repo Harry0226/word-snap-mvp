@@ -53,6 +53,99 @@
     els.importStatus.hidden = !text;
   }
 
+  const MAX_IMPORT_ROWS = 20000;
+  const MAX_IMPORT_BYTES = 25 * 1024 * 1024;
+
+  function importText(value, fallback = "", maxLength = 4000) {
+    const text = typeof value === "string" ? value : String(value ?? fallback);
+    return text.trim().slice(0, maxLength);
+  }
+
+  function importInteger(value, fallback = 0, min = 0, max = Number.MAX_SAFE_INTEGER) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return fallback;
+    return Math.min(max, Math.max(min, Math.round(number)));
+  }
+
+  function sanitizeImportedWord(value) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    const id = importText(value.id, "", 180);
+    const en = importText(value.en, "", 120);
+    if (!id || !en) return null;
+    const grade = importText(value.grade, "自定义词库", 120) || "自定义词库";
+    const goals = Array.isArray(value.goals)
+      ? value.goals.map((goal) => importText(goal, "", 120)).filter(Boolean).slice(0, 20)
+      : [];
+    return {
+      ...value,
+      id,
+      en,
+      zh: importText(value.zh, "待补充中文", 2000) || "待补充中文",
+      pos: importText(value.pos, "", 120),
+      notes: importText(value.notes, "", 4000),
+      grade,
+      goals: goals.length ? goals : [grade],
+      source: importText(value.source, "自定义词库", 160) || "自定义词库",
+      sourceType: value.sourceType === "builtin" ? "builtin" : "custom",
+      frequency: importInteger(value.frequency, 0, 0, 1000000000),
+      createdAt: importInteger(value.createdAt, 0),
+      order: importInteger(value.order, 0, 0, 1000000000),
+      fixedMode: importText(value.fixedMode, "", 80),
+      promptText: importText(value.promptText, "", 500),
+      promptLabel: importText(value.promptLabel, "", 120),
+      answerText: importText(value.answerText, "", 500),
+      answerFeedback: importText(value.answerFeedback, "", 2000),
+      contextSentence: importText(value.contextSentence, "", 2000)
+    };
+  }
+
+  function sanitizeImportedRecord(value) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    const wordId = importText(value.wordId, "", 180);
+    if (!wordId) return null;
+    return {
+      ...value,
+      wordId,
+      seen: importInteger(value.seen, 0, 0, 1000000000),
+      correct: importInteger(value.correct, 0, 0, 1000000000),
+      wrong: importInteger(value.wrong, 0, 0, 1000000000),
+      fast: importInteger(value.fast, 0, 0, 1000000000),
+      slow: importInteger(value.slow, 0, 0, 1000000000),
+      mastery: importInteger(value.mastery, 0, 0, 100),
+      lastSeenAt: importInteger(value.lastSeenAt, 0),
+      nextReviewAt: importInteger(value.nextReviewAt, 0),
+      firstLearnedAt: importInteger(value.firstLearnedAt, 0),
+      reviewStep: importInteger(value.reviewStep, -1, -1, 1000),
+      fsrsCard: value.fsrsCard && typeof value.fsrsCard === "object" && !Array.isArray(value.fsrsCard)
+        ? value.fsrsCard
+        : null,
+      sevenDayTestedAt: importInteger(value.sevenDayTestedAt, 0),
+      sevenDayCorrect: Boolean(value.sevenDayCorrect),
+      sevenDayTestMode: importText(value.sevenDayTestMode, "", 80)
+    };
+  }
+
+  function sanitizeImportPayload(data) {
+    const payload = data && typeof data === "object" && !Array.isArray(data) ? data : {};
+    const rawWords = Array.isArray(payload.words) ? payload.words : [];
+    const rawRecords = Array.isArray(payload.records) ? payload.records : [];
+    const words = [];
+    const wordIds = new Set();
+    rawWords.slice(0, MAX_IMPORT_ROWS).forEach((value) => {
+      const word = sanitizeImportedWord(value);
+      if (!word || wordIds.has(word.id)) return;
+      wordIds.add(word.id);
+      words.push(word);
+    });
+    const records = rawRecords.slice(0, MAX_IMPORT_ROWS).map(sanitizeImportedRecord).filter(Boolean);
+    return {
+      words,
+      records,
+      droppedWords: rawWords.length - words.length,
+      droppedRecords: rawRecords.length - records.length
+    };
+  }
+
   function renderReviewRows(state, els) {
     els.reviewBody.innerHTML = "";
     state.reviewRows.forEach((row, index) => {
@@ -121,10 +214,19 @@
 
   async function importData(file, ctx) {
     const { state, els, putBatch, loadState, ensureStageLoaded, STAGES, storage, archiveWord, mergeBackupRecord } = ctx;
+    if (file.size > MAX_IMPORT_BYTES) {
+      setImportStatus(els, "导入文件超过 25 MB，已拒绝处理。");
+      return;
+    }
+    let data;
+    try {
+      data = JSON.parse(await file.text());
+    } catch {
+      setImportStatus(els, "导入文件不是有效的 JSON。");
+      return;
+    }
+    const { words, records, droppedWords, droppedRecords } = sanitizeImportPayload(data);
     const getAll = (store) => storage.getAll(state.db, store);
-    const data = JSON.parse(await file.text());
-    const words = Array.isArray(data.words) ? data.words : [];
-    const records = Array.isArray(data.records) ? data.records : [];
     // 导入旧备份时沿用新版词义与分组，只恢复缺少的历史词。旧快照不能覆盖更新的答题记录。
     const stages = new Set(words.filter((word) => word.sourceType === "builtin" && STAGES.includes(word.grade))
       .map((word) => word.grade));
@@ -139,7 +241,8 @@
     const restored = records.map((record) => mergeBackupRecord(current.get(record.wordId), record));
     await putBatch("records", restored);
     await loadState();
-    setImportStatus(els, `已导入 ${imported.length} 个词、合并 ${records.length} 条练习记录。`);
+    const dropped = droppedWords + droppedRecords;
+    setImportStatus(els, `已导入 ${imported.length} 个词、合并 ${records.length} 条练习记录。${dropped ? `（忽略 ${dropped} 条无效数据）` : ""}`);
   }
 
   function renderDecks(state, els, stageLabel) {
@@ -282,6 +385,7 @@
     saveReviewDeck,
     exportData,
     importData,
+    sanitizeImportPayload,
     renderDecks,
     renderReport,
     bindDecksEvents
