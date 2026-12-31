@@ -29,8 +29,6 @@
   <script defer src="./final-review.js?v=20261229-final2"></script>
   <script defer src="./vendor/ts-fsrs.umd.js?v=5.4.1"></script>
   <script defer src="./daily-learning.js?v=20261228-fsrs1"></script>
-  <script defer src="./word-data/wordbook.js?v=20261022-v1"></script>
-  <script defer src="./word-data/listening-bank.js?v=20261022-v1"></script>
   <script defer src="./utils.js?v=20261217-guide1"></script>
   <script defer src="./storage.js?v=20261216-release1"></script>
   <script defer src="./decks.js?v=20261216-android1"></script>
@@ -254,6 +252,7 @@
         <div class="surface trainer" aria-live="polite" data-session-state="idle">
           <div class="progress">
             <span id="progressText"></span>
+            <button id="stageRetryBtn" type="button" class="secondary" hidden>重试加载词库</button>
             <div class="progress-track"><div id="progressBar"></div></div>
           </div>
           <article class="word-card">

@@ -1,8 +1,42 @@
 const FLOW_KEY = "learningFlow:v1";
 const WORDBOOK_KEY = "wordbook:v1:";
-const learningBook = new Map((window.WORD_SNAP_WORDBOOK || []).map((item) => [item.word.toLowerCase(), item]));
+const WORD_BOOK_ASSET = "./word-data/wordbook.js?v=20261022-v1";
+const LISTENING_BANK_ASSET = "./word-data/listening-bank.js?v=20261022-v1";
+const learningBook = new Map();
 let flowAdvanceTimer = 0;
 let wordbookLoadPromise = null;
+let learningAssetsPromise = null;
+let wordbookSearchIndex = [];
+let wordbookSearchIndexVersion = -1;
+
+function syncLearningAssets() {
+  learningBook.clear();
+  (window.WORD_SNAP_WORDBOOK || []).forEach((item) => {
+    const key = bookKey(item.word);
+    if (key) learningBook.set(key, item);
+  });
+  wordbookSearchIndexVersion = -1;
+}
+
+async function ensureLearningAssets() {
+  if (learningAssetsPromise) return learningAssetsPromise;
+  learningAssetsPromise = (async () => {
+    const loader = window.WordSnapAssetLoader?.loadScriptWithRetry;
+    if (!loader) throw new Error("词库加载器暂不可用");
+    const assets = [];
+    if (!Array.isArray(window.WORD_SNAP_WORDBOOK)) assets.push(loader(WORD_BOOK_ASSET));
+    if (!window.WORD_SNAP_LISTENING_BANK) assets.push(loader(LISTENING_BANK_ASSET));
+    await Promise.all(assets);
+    syncLearningAssets();
+    return true;
+  })();
+  try {
+    return await learningAssetsPromise;
+  } catch (error) {
+    learningAssetsPromise = null;
+    throw error;
+  }
+}
 
 function renderTodayCompletion() {
   const record = state.learningCompletions.get(learningDateKey());
@@ -73,12 +107,26 @@ async function recordLearningCompletion(flow) {
 function prepareWordbookStages() {
   if (wordbookLoadPromise) return wordbookLoadPromise;
   wordbookLoadPromise = (async () => {
-    const results = await Promise.allSettled(STAGES.map((stage) => ensureStageLoaded(stage)));
+    await ensureLearningAssets();
+    const stage = els.stageSelect.value;
+    await ensureStageLoaded(stage);
     await loadState();
     renderWordbook();
-    if (results.some((result) => result.status === "rejected")) showToast("部分阶段词库暂时无法加载，请稍后重试。", {duration: 3500});
   })();
-  return wordbookLoadPromise;
+  return wordbookLoadPromise.catch((error) => {
+    wordbookLoadPromise = null;
+    showToast("词库暂时无法加载，请点击重试或稍后再试。", {duration: 3500});
+    return false;
+  });
+}
+
+function getWordbookSearchIndex() {
+  const version = Number(state.wordbookIndexVersion || 0);
+  if (wordbookSearchIndexVersion === version) return wordbookSearchIndex;
+  const all = new Set([...learningBook.keys(), ...state.words.map((item) => bookKey(item.en)), ...state.wordbookSaved.keys()]);
+  wordbookSearchIndex = [...all].filter(Boolean).sort((a, b) => a.localeCompare(b));
+  wordbookSearchIndexVersion = version;
+  return wordbookSearchIndex;
 }
 
 function bookKey(word) {
@@ -128,12 +176,12 @@ function renderWordbook() {
   const saved = [...state.wordbookSaved.keys()];
   let keys;
   if (search) {
-    const all = new Set([...learningBook.keys(), ...state.words.map((item) => bookKey(item.en)), ...saved]);
-    keys = [...all].filter((word) => word.includes(search)).sort((a, b) => {
+    const all = getWordbookSearchIndex();
+    keys = all.filter((word) => word.includes(search)).sort((a, b) => {
       const rank = (word) => (word === search ? 0 : word.startsWith(search) ? 1 : 2);
       return rank(a) - rank(b) || a.localeCompare(b);
     }).slice(0, 6);
-    if (!all.has(search) && /^[a-z][a-z' -]{2,40}$/.test(search)) keys.unshift(search);
+    if (!all.includes(search) && /^[a-z][a-z' -]{2,40}$/.test(search)) keys.unshift(search);
   } else {
     keys = saved.reverse().slice(0, 12);
   }
@@ -173,6 +221,7 @@ async function handleWordbookClick(event) {
     state.wordbookSaved.set(key, value);
     await put("meta", {key: WORDBOOK_KEY + key, value});
   }
+  state.wordbookIndexVersion = Number(state.wordbookIndexVersion || 0) + 1;
   renderWordbook();
 }
 

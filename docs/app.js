@@ -66,6 +66,7 @@ const state = {
   queueNotice: "",
   streaks: new Map(),
   stageLoads: new Map(),
+  failedStage: "",
   stageIndex: new Map(),
   wordByKey: new Map(),
   choicePools: new Map(),
@@ -79,7 +80,8 @@ const state = {
   learningCompletions: new Map(),
   viewedCompletion: null,
   trainingResume: null,
-  finalReview: null
+  finalReview: null,
+  wordbookIndexVersion: 0
 };
 
 const els = {
@@ -142,6 +144,7 @@ const els = {
   deckFilter: document.querySelector("#deckFilter"),
   startBtn: document.querySelector("#startBtn"),
   progressText: document.querySelector("#progressText"),
+  stageRetryBtn: document.querySelector("#stageRetryBtn"),
   progressBar: document.querySelector("#progressBar"),
   tag: document.querySelector("#tag"),
   word: document.querySelector("#word"),
@@ -281,6 +284,13 @@ function setTrainingFeedback(text) {
   if (!els.feedback) return;
   els.feedback.textContent = text;
   els.feedback.hidden = !text;
+}
+
+function setStageRetry(stage = "") {
+  state.failedStage = stage;
+  if (!els.stageRetryBtn) return;
+  els.stageRetryBtn.hidden = !stage;
+  els.stageRetryBtn.disabled = false;
 }
 
 function setTrainingHint(text) {
@@ -428,18 +438,24 @@ async function ensureStageLoaded(stage) {
   const entry = window.WORD_SNAP_BUILTIN_MANIFEST?.stages?.[stage];
   if (!entry) return false;
   const promise = (async () => {
-    if (await isStageSeeded(stage, entry.version)) return true;
+    if (await isStageSeeded(stage, entry.version)) {
+      if (state.failedStage === stage) setStageRetry();
+      return true;
+    }
+    setStageRetry();
     setTrainingFeedback(stageLoadMessage(stage));
     try {
       await loadScriptWithRetry(versionedAssetSrc(entry.src, entry.version));
       const list = window.WORD_SNAP_STAGE_LISTS?.[stage];
       if (!list?.words?.length) throw new Error(`${stage}词库数据为空`);
       await seedStageWords(stage, list, entry.version);
+      setStageRetry();
       if (!state.session && els.feedback.textContent === stageLoadMessage(stage)) {
         setTrainingFeedback("");
       }
       return true;
     } catch (error) {
+      setStageRetry(stage);
       setTrainingFeedback(stageLoadMessage(stage, true));
       throw error;
     }
@@ -451,6 +467,23 @@ async function ensureStageLoaded(stage) {
     state.stageLoads.delete(stage);
     throw error;
   }
+}
+
+async function retryStageLoad() {
+  const stage = state.failedStage || els.stageSelect.value;
+  if (!stage) return;
+  state.stageLoads.delete(stage);
+  if (els.stageRetryBtn) els.stageRetryBtn.disabled = true;
+  setTrainingFeedback(stageLoadMessage(stage));
+  try {
+    await ensureStageLoaded(stage);
+    await loadState();
+  } catch {
+    return;
+  } finally {
+    if (els.stageRetryBtn) els.stageRetryBtn.disabled = false;
+  }
+  renderAll();
 }
 
 function archiveWord(word) {
@@ -677,11 +710,12 @@ function renderDailyProgress() {
 
 async function loadState() {
   // 暂停的教材只从当前学习范围移除，保留本地原词、答题记录和备份。
-  state.words = (await getAll("words")).filter((word) => !PAUSED_STAGES.has(word.grade));
+  const stores = await storage.readStores(state.db, ["words", "records", "meta", "quizWrongAnswers"]);
+  state.words = stores.words.filter((word) => !PAUSED_STAGES.has(word.grade));
   rebuildWordIndex();
-  const records = await getAll("records");
-  const meta = await getAll("meta");
-  const quizWrong = await getAll("quizWrongAnswers");
+  const records = stores.records;
+  const meta = stores.meta;
+  const quizWrong = stores.quizWrongAnswers;
   state.studyPreferences = new Map(meta.filter((entry) => entry.key?.startsWith("studyOptions:"))
     .map((entry) => [entry.key.slice("studyOptions:".length), entry.value]));
   state.records = new Map(records.map((record) => [record.wordId, record]));
@@ -697,18 +731,21 @@ async function loadState() {
   state.dailyTasks = new Map(meta
     .filter((entry) => entry.key?.startsWith(DAILY_TASK_META_PREFIX))
     .map((entry) => [entry.key, entry.value]));
+  const resizedTasks = [];
   for (const [key, task] of state.dailyTasks) {
     if (!key.startsWith(`${DAILY_TASK_META_PREFIX}${getDailyDateKey()}:`)) continue;
     const resized = resizeDailyTask(task);
     if (!resized.changed) continue;
     state.dailyTasks.set(key, resized.task);
-    await put("meta", { key, value: resized.task, at: Date.now() });
+    resizedTasks.push({ key, value: resized.task, at: Date.now() });
   }
+  if (resizedTasks.length) await putBatch("meta", resizedTasks);
   state.fullStageCelebrations = new Set(meta
     .filter((entry) => entry.key?.startsWith(FULL_STAGE_CELEBRATION_META_PREFIX))
     .map((entry) => entry.key));
   state.wordbookSaved = new Map(meta.filter((entry) => entry.key?.startsWith("wordbook:v1:") && entry.value)
     .map((entry) => [entry.key.slice("wordbook:v1:".length), entry.value]));
+  state.wordbookIndexVersion += 1;
   state.learningDays = new Set(meta.filter((entry) => entry.key?.startsWith("learningDay:v1:"))
     .map((entry) => entry.key.slice("learningDay:v1:".length)));
   state.learningCompletions = new Map(meta.filter((entry) => entry.key?.startsWith("learningCompletion:v1:") && entry.value)
@@ -930,6 +967,8 @@ async function loadReaderWords(stage, filter, section) {
 
   // Imported terms borrow an existing recording only when the pronunciation key matches.
   await prepareWordbookStages();
+  await Promise.all(STAGES.map((availableStage) => ensureStageLoaded(availableStage)));
+  await loadState();
   const { normalizeAudioTerm } = window.WordSnapPronunciationAudio;
   const terms = new Set(state.words.filter((word) => word.sourceType === "builtin")
     .map((word) => normalizeAudioTerm(word.en)));
@@ -2601,6 +2640,7 @@ function bindEvents() {
   els.finalReviewDialog.addEventListener("click", (event) => {
     if (event.target === els.finalReviewDialog) closeFinalReview();
   });
+  els.stageRetryBtn?.addEventListener("click", retryStageLoad);
   els.practiceMode.addEventListener("change", () => {
     syncTrainingVoiceControl();
     renderAllDebounced();

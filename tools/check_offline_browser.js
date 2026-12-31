@@ -184,7 +184,12 @@ async function run() {
       await wait(() => !!document.querySelector("#flowFinish"));
       await wait(() => !!document.querySelector(".flow-summary-approval img")?.naturalWidth);
       await click("#flowFinish");
-      assert.deepEqual(await ev(() => STAGES.map(s => state.words.filter(w => w.grade === s).length)), [406,450,305,688,1601,569,298,3509]);
+      assert.deepEqual(await ev(() => STAGES.map(s => state.words.filter(w => w.grade === s).length)), [0,0,305,0,0,569,0,0]);
+      assert.deepEqual(await ev(async () => {
+        await Promise.all(STAGES.map((stage) => ensureStageLoaded(stage)));
+        await loadState();
+        return STAGES.map(s => state.words.filter(w => w.grade === s).length);
+      }), [406,450,305,688,1601,569,298,3509]);
       await ev(() => switchView("quiz"));
       await wait(() => els.quizSize.options.length);
       await click("#startQuizBtn");

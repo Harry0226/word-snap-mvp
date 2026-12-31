@@ -39,6 +39,26 @@
     });
   }
 
+  function readStores(db, storeNames) {
+    const names = [...new Set(storeNames)];
+    if (!names.length) return Promise.resolve({});
+    return new Promise((resolve, reject) => {
+      let transaction;
+      try { transaction = db.transaction(names, "readonly"); }
+      catch (error) { reject(error); return; }
+      const result = {};
+      let failed = false;
+      names.forEach((storeName) => {
+        const request = transaction.objectStore(storeName).getAll();
+        request.onsuccess = () => { result[storeName] = request.result || []; };
+        request.onerror = () => { if (!failed) { failed = true; reject(request.error); } };
+      });
+      transaction.oncomplete = () => { if (!failed) resolve(result); };
+      transaction.onerror = () => { if (!failed) { failed = true; reject(transaction.error); } };
+      transaction.onabort = () => { if (!failed) { failed = true; reject(transaction.error || new Error("IndexedDB transaction aborted")); } };
+    });
+  }
+
   function getWordsByStage(db, stage) {
     return new Promise((resolve, reject) => {
       const request = storeTx(db, "words").index("stage").getAll(stage);
@@ -157,6 +177,7 @@
     openDb,
     storeTx,
     getAll,
+    readStores,
     getWordsByStage,
     getMeta,
     put,

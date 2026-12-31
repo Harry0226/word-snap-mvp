@@ -27,6 +27,7 @@ if (!check && fs.existsSync(path.join(root, "audio/bai-v1/catalog.json"))) {
 }
 const files = new Set(["index.html", "assets/teacher-approval.png", "word-data/IPA_DICT_LICENSE.md"]);
 for (const file of ["vendor/three-0.160.1.min.js", "vendor/three.LICENSE", "buddy-scene.js"]) files.add(file);
+for (const file of ["word-data/wordbook.js", "word-data/listening-bank.js"]) files.add(file);
 files.add("islanders.js");
 for (const file of fs.readdirSync(path.join(root,"assets/islanders"))) {
   if (file === "outlines.js" || file.endsWith(".png")) files.add("assets/islanders/"+file);
