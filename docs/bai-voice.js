@@ -46,6 +46,9 @@
       })
     );
   }
+  function readyEnglish(words) {
+    return Boolean(words?.length) && words.every((word) => available.en.has(keys(word).en));
+  }
   function progress() {
     const done = available.en.size + available.zh.size;
     return {
@@ -106,6 +109,7 @@
     keys,
     gloss,
     ready,
+    readyEnglish,
     refresh,
     progress,
     sample: () => sample,

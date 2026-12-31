@@ -136,6 +136,9 @@ const els = {
   sessionSize: document.querySelector("#sessionSize"),
   trainingScope: document.querySelector("#trainingScope"),
   practiceMode: document.querySelector("#practiceMode"),
+  trainingVoiceField: document.querySelector("#trainingVoiceField"),
+  trainingVoice: document.querySelector("#trainingVoice"),
+  trainingVoiceHint: document.querySelector("#trainingVoiceHint"),
   deckFilter: document.querySelector("#deckFilter"),
   startBtn: document.querySelector("#startBtn"),
   progressText: document.querySelector("#progressText"),
@@ -1457,6 +1460,69 @@ function practiceModeLabel(mode) {
   return labels[mode] || "看英文选中文";
 }
 
+function selectedTrainingVoice() {
+  const wallet = window.WordSnapBuddy?.voiceState?.();
+  return wallet?.owned && wallet.selected === "bai" ? "bai" : "official";
+}
+
+function syncTrainingVoiceControl() {
+  if (!els.trainingVoiceField || !els.trainingVoice) return;
+  const visible = els.practiceMode.value === "audioToZhChoice";
+  els.trainingVoiceField.hidden = !visible;
+  if (!visible) {
+    els.trainingVoiceHint.hidden = true;
+    return;
+  }
+  const wallet = window.WordSnapBuddy?.voiceState?.();
+  const owned = Boolean(wallet?.owned);
+  const voice = owned && wallet.selected === "bai" ? "bai" : "official";
+  els.trainingVoice.value = voice;
+  const baiOption = els.trainingVoice.querySelector('option[value="bai"]');
+  if (baiOption) baiOption.disabled = !owned;
+  els.trainingVoiceHint.hidden = false;
+  els.trainingVoiceHint.textContent = owned
+    ? voice === "bai" ? "已解锁，听英文选中文将使用柏老师英文录音。" : "当前使用官方英式发音。"
+    : "解锁柏老师语音包后，可在听英文选中文中使用柏老师声音。";
+}
+
+async function ensureTrainingVoiceCatalog() {
+  if (selectedTrainingVoice() !== "bai" || !window.WordSnapBai?.refresh) return false;
+  await window.WordSnapBai.refresh();
+  return true;
+}
+
+function trainingAudioSource(word) {
+  if (selectedTrainingVoice() === "bai" && window.WordSnapBai?.readyEnglish?.([word])) {
+    return window.WordSnapBai.english(word);
+  }
+  return window.WordSnapPronunciationAudio.sourceForWord(word);
+}
+
+function trainingAudioFallback(word) {
+  return selectedTrainingVoice() === "bai"
+    && !window.WordSnapBai?.readyEnglish?.([word]);
+}
+
+async function selectTrainingVoice(value) {
+  const wallet = window.WordSnapBuddy;
+  if (!wallet?.voiceState || !wallet.selectVoice) return syncTrainingVoiceControl();
+  if (value === "bai" && !wallet.voiceState().owned) {
+    els.trainingVoice.value = "official";
+    setTrainingFeedback("柏老师语音包尚未解锁，正在打开兑换入口…");
+    await guidedReader.openVoiceOffer?.();
+    syncTrainingVoiceControl();
+    return;
+  }
+  try {
+    if (value === "bai") await window.WordSnapBai?.refresh?.();
+    await wallet.selectVoice(value === "bai" ? "bai" : "official");
+    syncTrainingVoiceControl();
+  } catch {
+    els.trainingVoice.value = selectedTrainingVoice();
+    setTrainingFeedback("语音包选择未保存，请稍后重试");
+  }
+}
+
 function primePronunciationAudio(practiceMode = els.practiceMode.value) {
   if (practiceMode === "audioToZhChoice") pronunciationPlayer.prime();
 }
@@ -1613,7 +1679,7 @@ function nextWord() {
   els.timer.classList.remove("fast", "slow");
   els.timer.textContent = isAudioPrompt ? "准备发音..." : "用时 0.0 秒";
   updateProgress();
-  pronunciationPlayer.prefetch([word, ...session.queue.slice(0, 4)]);
+  pronunciationPlayer.prefetch([word, ...session.queue.slice(0, 4)], 4, trainingAudioSource);
   prepareTrainingPrompt(session.promptToken);
 }
 
@@ -1675,7 +1741,9 @@ async function prepareTrainingPrompt(promptToken) {
 
   if (session.mode === "audioToZhChoice") {
     els.audioPromptBtn.setAttribute("aria-busy", "true");
-    const result = await pronunciationPlayer.playWord(session.current);
+    await ensureTrainingVoiceCatalog();
+    const fallback = trainingAudioFallback(session.current);
+    const result = await pronunciationPlayer.playWord(session.current, 1, trainingAudioSource(session.current));
     if (!state.session || state.session !== session || session.promptToken !== promptToken || session.answered) return;
     if (result.status !== "played") {
       showAudioRecovery(result);
@@ -1684,7 +1752,7 @@ async function prepareTrainingPrompt(promptToken) {
     els.audioPromptBtn.disabled = false;
     els.audioPromptBtn.setAttribute("aria-busy", "false");
     els.audioPromptBtn.textContent = "再听一次";
-    setTrainingFeedback("");
+    setTrainingFeedback(fallback ? "当前词暂无柏老师英文录音，已使用官方英式发音" : "");
     startTrainingTimerAfterAudio(session);
   } else {
     setTrainingFeedback("");
@@ -1701,7 +1769,9 @@ async function replayAudioPrompt() {
   els.audioPromptBtn.disabled = true;
   els.audioPromptBtn.setAttribute("aria-busy", "true");
   els.audioPromptBtn.textContent = "播放中...";
-  const result = await pronunciationPlayer.playWord(session.current);
+  await ensureTrainingVoiceCatalog();
+  const fallback = trainingAudioFallback(session.current);
+  const result = await pronunciationPlayer.playWord(session.current, 1, trainingAudioSource(session.current));
   if (!state.session || state.session !== session || (session.answered && !isWrongReview)) return;
   if (result.status !== "played") {
     showAudioRecovery(result);
@@ -1711,9 +1781,9 @@ async function replayAudioPrompt() {
   els.audioPromptBtn.setAttribute("aria-busy", "false");
   els.audioPromptBtn.textContent = "再听一次";
   if (isWrongReview) {
-    setTrainingFeedback(feedbackBeforeReplay);
+    setTrainingFeedback(fallback ? `${feedbackBeforeReplay} · 当前词暂无柏老师英文录音，已使用官方英式发音` : feedbackBeforeReplay);
   } else {
-    setTrainingFeedback("");
+    setTrainingFeedback(fallback ? "当前词暂无柏老师英文录音，已使用官方英式发音" : "");
     startTrainingTimerAfterAudio(session);
   }
 }
@@ -2427,6 +2497,7 @@ function moduleContext() {
 function renderAll() {
   const active = getActiveView();
   renderStudyOptions();
+  syncTrainingVoiceControl();
   const ctx = moduleContext();
   renderStats();
   renderDailyProgress();
@@ -2530,6 +2601,11 @@ function bindEvents() {
   els.finalReviewDialog.addEventListener("click", (event) => {
     if (event.target === els.finalReviewDialog) closeFinalReview();
   });
+  els.practiceMode.addEventListener("change", () => {
+    syncTrainingVoiceControl();
+    renderAllDebounced();
+  });
+  els.trainingVoice?.addEventListener("change", () => selectTrainingVoice(els.trainingVoice.value));
   els.wordbookSearch.addEventListener("input", renderWordbook);
   els.wordbookResults.addEventListener("click", handleWordbookClick);
   document.querySelector("#flowClose").addEventListener("click", () => {

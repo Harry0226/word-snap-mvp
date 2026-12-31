@@ -511,6 +511,19 @@
       dialog.showModal();
       selectStage(selection.section);
     }
+
+    async function openVoiceOffer() {
+      if (!dialog.open) open(false);
+      const started = Date.now();
+      while (dialog.open && ui.Offer.disabled && Date.now() - started < 30000) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+      if (!dialog.open || ui.Offer.disabled) return wallet.voiceState();
+      ui.Offer.click();
+      if (!ui.PackDialog.open) return wallet.voiceState();
+      await new Promise(resolve => ui.PackDialog.addEventListener("close", resolve, { once: true }));
+      return wallet.voiceState();
+    }
     ui.Btn.addEventListener("click", () => open(false));
     listenBtn.addEventListener("click", () => open(true));
     ui.Close.addEventListener("click", close);
@@ -574,7 +587,7 @@
         position: queue.length ? index + 1 : 0, total: queue.length, hidden,
         speed: Number(ui.Speed.value), repeats: Number(ui.Times.value), gap: ui.Gap.value };
     }
-    return { updateEntry, setTrainingActive, pause, snapshot, backgroundActive: () => bilingual && dialog.open && !ui.PackDialog.open };
+    return { updateEntry, setTrainingActive, pause, openVoiceOffer, snapshot, backgroundActive: () => bilingual && dialog.open && !ui.PackDialog.open };
   }
 
   global.WordSnapReader = { create };

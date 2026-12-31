@@ -368,6 +368,7 @@ summary { cursor: pointer; min-height: 28px; line-height: 1.6; }
   align-items: end;
 }
 .primary-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto; }
+.training-voice-hint { margin: -4px 0 0; color: var(--muted); font-size: 12px; }
 .advanced-settings summary { font-size: 12px; color: var(--muted); font-weight: 500; }
 .advanced-settings summary:hover { color: var(--ink); }
 .advanced-settings .controls-panel { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
