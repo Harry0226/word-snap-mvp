@@ -25,6 +25,16 @@
 - 自定义词库和练习记录保存在浏览器 IndexedDB
 - 提供错词/慢词列表、阶段报告、词库导入导出
 
+## 离线安装与更新
+
+- 入口必须是 HTTPS 或本机 localhost。线上路径为 `/word-snap-mvp/`，图标、启动地址、缓存和 Service Worker 都相对于当前目录。
+- 安卓使用首页「安卓下载」安装 APK，同签名新版直接覆盖安装，不要先卸载。APK 内置词库、单词带读和发音；网页离线包不会升级 APK。网页记录可先导出再在应用内恢复。
+- iPhone 使用 Safari 的「分享 → 添加到主屏幕」。使用网页版或 PWA 时，下载全部发音，看到「离线就绪」后再断网。微信内置浏览器请先转到系统浏览器。
+- 网页、单词书与各阶段词库首次联网自动缓存。首页的离线包包括全部在用单词和历史错词的英式发音，按 16 包校验并续传，不包括已停用的句子听力。独立刷题没有随版本发布的原题库时，改用对应阶段的词汇题。
+- 学习数据保存在当前浏览器或主屏幕应用，二者未必互通。清除网站数据或卸载前，使用「离线管理 → 导出备份」，在新环境中「恢复备份」会替换已有记录，不合并。单词书内原有的词库 JSON 导入仍用于合并。备份含个人学习数据，请妥善保管。
+- 项目根目录执行 `npm run sync` 重新生成离线包及版本清单、同步本地镜像；随后执行 `npm test` 和 `npm run check:sync`。一次性发布整套文件，保持响应内容与构建文件一致（不要在 CDN 改写 HTML、脚本或图片）。只更新有变化的发音分包，更新失败保留上一个可用版本。
+- 在已配置 Playwright、Chrome 和 WebKit 的环境中执行 `node tools/check_offline_browser.js` 和 `node tools/check_offline_browser.js webkit`，测试使用独立的临时服务器和浏览器配置，不使用个人学习数据。
+
 ## AI 识别配置
 
 部署到 Cloudflare Pages 后，设置 Secret：
@@ -49,13 +59,16 @@ wrangler pages secret put OPENAI_MODEL --project-name word-snap-mvp
 
 ```bash
 git pull origin main
+npm run sync
+npm test
+npm run check:sync
 git add .
 git commit -m "描述这次修改"
 git push origin main
-wrangler pages deploy . --project-name word-snap-mvp --branch main
+npm run deploy:pages
 ```
 
-Cloudflare Pages 当前可以用 Wrangler 手动部署。如果 Dashboard 里完成 GitHub Provider 绑定，推送 `main` 后也可以自动部署。
+Cloudflare Pages 当前使用项目内的 `npm run deploy:pages` 手动部署 `docs/`。如果 Dashboard 里完成 GitHub Provider 绑定，推送 `main` 后也可以自动部署。发布完成后，可用 `npm run check:browser` 验证首页、训练、错题回放和答案过渡。
 
 ### 大陆访问稳定性
 

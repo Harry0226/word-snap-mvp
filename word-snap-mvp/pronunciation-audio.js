@@ -42,6 +42,7 @@
     if (!word || word.sourceType !== "builtin") return "";
     const config = global.WORD_SNAP_AUDIO_CONFIG || {};
     const filename = audioFileNameForTerm(word.en);
+    if (filename && global.WordSnapAndroid) return "./audio/en-gb-v1/" + filename.replace(/\.mp3$/, ".ogg");
     return filename ? `${config.baseUrl || "./audio/en-gb-v1/"}${filename}` : "";
   }
 
@@ -54,6 +55,7 @@
 
     stop() {
       this.playToken += 1;
+      this.cancelCurrent?.();
       this.audio.pause();
       try {
         this.audio.currentTime = 0;
@@ -78,10 +80,10 @@
       }
     }
 
-    playWord(word) {
-      const src = sourceForWord(word);
+    playWord(word, rate = 1, src = sourceForWord(word)) {
       if (!src) return Promise.resolve({ status: "missing" });
       const token = ++this.playToken;
+      this.cancelCurrent?.();
       this.audio.pause();
       this.audio.src = src;
       this.audio.preload = "auto";
@@ -92,6 +94,7 @@
         const finish = (status, error) => {
           if (settled) return;
           settled = true;
+          this.cancelCurrent = null;
           clearTimeout(timeoutId);
           this.audio.removeEventListener("ended", handleEnded);
           this.audio.removeEventListener("error", handleError);
@@ -103,11 +106,16 @@
         };
         const handleEnded = () => finish("played");
         const handleError = () => finish("failed", this.audio.error || new Error("Audio load failed"));
-        const timeoutId = setTimeout(() => finish("failed", new Error("Audio playback timed out")), 10000);
+        const timeoutId = setTimeout(() => {
+          this.audio.pause();
+          finish("failed", new Error("Audio playback timed out"));
+        }, src.startsWith("./audio/bai-v1/") ? 30000 : 10000);
+        this.cancelCurrent = () => finish("cancelled");
         this.audio.addEventListener("ended", handleEnded, { once: true });
         this.audio.addEventListener("error", handleError, { once: true });
 
         try {
+          this.audio.playbackRate = rate;
           const attempt = this.audio.play();
           if (attempt && typeof attempt.catch === "function") {
             attempt.catch((error) => {
@@ -120,22 +128,18 @@
       });
     }
 
-    prefetch(words, limit = 4) {
-      const sources = (words || [])
-        .map(sourceForWord)
-        .filter(Boolean)
-        .filter((source) => {
-          if (this.prefetched.has(source)) return false;
-          this.prefetched.add(source);
-          return true;
-        })
-        .slice(0, limit);
-      sources.forEach((source) => {
-        if (typeof fetch !== "function") return;
-        fetch(source, { cache: "force-cache", credentials: "same-origin" }).catch(() => {
-          this.prefetched.delete(source);
-        });
-      });
+    prefetch(words, limit = 4, source = sourceForWord) {
+      if (typeof fetch !== "function") return;
+      for (const word of words || []) {
+        if (limit <= 0) break;
+        const url = source(word);
+        if (!url || this.prefetched.has(url)) continue;
+        this.prefetched.add(url);
+        limit--;
+        fetch(url, { cache: "force-cache", credentials: "same-origin" }).then(response => {
+          if (!response.ok) this.prefetched.delete(url);
+        }).catch(() => this.prefetched.delete(url));
+      }
     }
   }
 

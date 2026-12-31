@@ -16,7 +16,9 @@ const curriculum = manifest.stages["高一课改词库"];
 assert(high3500, "manifest should expose 高中3500刷词专栏");
 assert(curriculum, "manifest should restore 高一课改词库");
 assert.strictEqual(high3500.count, 3515, "the 48 source PDFs contain 3515 rows");
-assert.strictEqual(high3500.uniqueCount, 3510, "exact duplicate rows should be audited");
+assert.strictEqual(high3500.uniqueCount, 3509, "the six repeated entries share progress across lists");
+assert.strictEqual(high3500.topics.length, 48);
+assert(high3500.topics.every((topic) => topic.trim()), "each List should have a topic");
 assert.strictEqual(curriculum.count, 298, "the restored curriculum list should keep 298 words");
 
 vm.runInContext(
@@ -33,7 +35,7 @@ assert.strictEqual(
   "per-list counts should add up to the source total"
 );
 assert(
-  list.words.every((word) => word.en && word.zh && /^List \d+/.test(word.notes)),
+  list.words.every((word) => /^[A-Za-z]+$/.test(word.en) && word.zh && /^List \d+/.test(word.notes)),
   "every word should include English, Chinese, and its source List number"
 );
 

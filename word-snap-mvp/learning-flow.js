@@ -1,15 +1,49 @@
 const FLOW_KEY = "learningFlow:v1";
 const WORDBOOK_KEY = "wordbook:v1:";
-const learningBook = new Map((window.WORD_SNAP_WORDBOOK || []).map((item) => [item.word.toLowerCase(), item]));
+const WORD_BOOK_ASSET = "./word-data/wordbook.js?v=20261022-v1";
+const LISTENING_BANK_ASSET = "./word-data/listening-bank.js?v=20261022-v1";
+const learningBook = new Map();
 let flowAdvanceTimer = 0;
 let wordbookLoadPromise = null;
+let learningAssetsPromise = null;
+let wordbookSearchIndex = [];
+let wordbookSearchIndexVersion = -1;
+
+function syncLearningAssets() {
+  learningBook.clear();
+  (window.WORD_SNAP_WORDBOOK || []).forEach((item) => {
+    const key = bookKey(item.word);
+    if (key) learningBook.set(key, item);
+  });
+  wordbookSearchIndexVersion = -1;
+}
+
+async function ensureLearningAssets() {
+  if (learningAssetsPromise) return learningAssetsPromise;
+  learningAssetsPromise = (async () => {
+    const loader = window.WordSnapAssetLoader?.loadScriptWithRetry;
+    if (!loader) throw new Error("词库加载器暂不可用");
+    const assets = [];
+    if (!Array.isArray(window.WORD_SNAP_WORDBOOK)) assets.push(loader(WORD_BOOK_ASSET));
+    if (!window.WORD_SNAP_LISTENING_BANK) assets.push(loader(LISTENING_BANK_ASSET));
+    await Promise.all(assets);
+    syncLearningAssets();
+    return true;
+  })();
+  try {
+    return await learningAssetsPromise;
+  } catch (error) {
+    learningAssetsPromise = null;
+    throw error;
+  }
+}
 
 function renderTodayCompletion() {
   const record = state.learningCompletions.get(learningDateKey());
   if (els.todayRecordBar) els.todayRecordBar.hidden = !record;
   els.todayRecordBtn.disabled = !record;
   els.todayRecordStatus.textContent = record
-    ? `今日已完成 · ${record.report.grade} · ${formatClockTime(record.completedAt)}`
+    ? `今日已完成 · ${reportLabel(record.report)} · ${formatClockTime(record.completedAt)}`
     : "";
 }
 
@@ -73,26 +107,48 @@ async function recordLearningCompletion(flow) {
 function prepareWordbookStages() {
   if (wordbookLoadPromise) return wordbookLoadPromise;
   wordbookLoadPromise = (async () => {
-    const results = await Promise.allSettled(STAGES.map((stage) => ensureStageLoaded(stage)));
+    await ensureLearningAssets();
+    const stage = els.stageSelect.value;
+    await ensureStageLoaded(stage);
     await loadState();
     renderWordbook();
-    if (results.some((result) => result.status === "rejected")) showToast("部分阶段词库暂时无法加载，请稍后重试。", {duration: 3500});
   })();
-  return wordbookLoadPromise;
+  return wordbookLoadPromise.catch((error) => {
+    wordbookLoadPromise = null;
+    showToast("词库暂时无法加载，请点击重试或稍后再试。", {duration: 3500});
+    return false;
+  });
+}
+
+function getWordbookSearchIndex() {
+  const version = Number(state.wordbookIndexVersion || 0);
+  if (wordbookSearchIndexVersion === version) return wordbookSearchIndex;
+  const all = new Set([...learningBook.keys(), ...state.words.map((item) => bookKey(item.en)), ...state.wordbookSaved.keys()]);
+  wordbookSearchIndex = [...all].filter(Boolean).sort((a, b) => a.localeCompare(b));
+  wordbookSearchIndexVersion = version;
+  return wordbookSearchIndex;
 }
 
 function bookKey(word) {
   return String(word || "").trim().toLowerCase();
 }
 
+function ipaEntry(word) {
+  const catalog = window.WORD_SNAP_IPA_CATALOG || {};
+  return catalog[bookKey(word)] || "";
+}
+
 function bookEntry(word) {
   const key = bookKey(word);
   const source = learningBook.get(key);
-  const stage = state.words.find((item) => bookKey(item.en) === key);
+  const stage = state.wordByKey?.get(key) || state.words.find((item) => bookKey(item.en) === key);
+  const definition = source?.definition || stage?.zh || "词库暂未收录释义";
+  const inferredPos = String(definition).match(/(?:^|[;；,，])\s*((?:vt|vi|v|n|adj|adv|prep|pron|conj|num|int)\.)/i)?.[1] || "";
   return {
     word: source?.word || stage?.en || word,
-    phonetic: source?.phonetic || "",
-    definition: source?.definition || stage?.zh || "词库暂未收录释义",
+    phonetic: source?.phonetic || ipaEntry(key),
+    pos: stage?.pos || source?.pos || inferredPos,
+    definition,
     mnemonic: source?.mnemonic || "",
     context: stage?.contextSentence || "",
     note: state.wordbookSaved.get(key)?.note || "",
@@ -105,9 +161,9 @@ function showWordbookExplanation(word) {
   els.wordbookExplanation.hidden = false;
   els.wordbookExplanation.replaceChildren();
   const title = document.createElement("strong");
-  title.textContent = `${entry.word} · ${entry.definition}`;
+  title.textContent = `${entry.word} · ${word.zh || entry.definition}`;
   els.wordbookExplanation.append(title);
-  const detail = entry.mnemonic || entry.note || word.contextSentence || word.notes || "记住词义后再继续下一词。";
+  const detail = word.unitSenses && word.contextSentence ? word.contextSentence : entry.mnemonic || entry.note || word.contextSentence || word.notes || "记住词义后再继续下一词。";
   const paragraph = document.createElement("p");
   paragraph.textContent = detail.slice(0, 550);
   els.wordbookExplanation.append(paragraph);
@@ -120,12 +176,12 @@ function renderWordbook() {
   const saved = [...state.wordbookSaved.keys()];
   let keys;
   if (search) {
-    const all = new Set([...learningBook.keys(), ...state.words.map((item) => bookKey(item.en)), ...saved]);
-    keys = [...all].filter((word) => word.includes(search)).sort((a, b) => {
+    const all = getWordbookSearchIndex();
+    keys = all.filter((word) => word.includes(search)).sort((a, b) => {
       const rank = (word) => (word === search ? 0 : word.startsWith(search) ? 1 : 2);
       return rank(a) - rank(b) || a.localeCompare(b);
     }).slice(0, 6);
-    if (!all.has(search) && /^[a-z][a-z' -]{2,40}$/.test(search)) keys.unshift(search);
+    if (!all.includes(search) && /^[a-z][a-z' -]{2,40}$/.test(search)) keys.unshift(search);
   } else {
     keys = saved.reverse().slice(0, 12);
   }
@@ -165,6 +221,7 @@ async function handleWordbookClick(event) {
     state.wordbookSaved.set(key, value);
     await put("meta", {key: WORDBOOK_KEY + key, value});
   }
+  state.wordbookIndexVersion = Number(state.wordbookIndexVersion || 0) + 1;
   renderWordbook();
 }
 
@@ -322,7 +379,7 @@ function renderLearningFlow(show = false) {
   if (show) overlay.hidden = false;
   if (overlay.hidden) return;
   const phaseNames = {spelling: "拼写判断", fill: "拼写填空", listening: "听力理解", done: "今日结算"};
-  document.querySelector("#flowPhase").textContent = flow.report.grade;
+  document.querySelector("#flowPhase").textContent = flow.report.reviewLabel || stageLabel(flow.report.grade);
   document.querySelector("#flowTitle").textContent = phaseNames[flow.phase];
   const total = flow.spelling?.length ?? flow.spellingTotal ?? 10;
   document.querySelector("#flowProgress").style.width = `${flow.phase === "done" ? 100 : (flow.index / Math.max(1, total) * 100)}%`;
@@ -336,13 +393,27 @@ function renderLearningFlow(show = false) {
     const title = accuracy >= 80 ? "顺利过关" : "已完成本轮";
     body.innerHTML = `<div class="flow-summary">
       <div class="flow-summary-banner"><h3>${title}</h3><p>${formatSessionDate(flow.completedAt || Date.now())}</p></div>
-      <div class="flow-summary-meta"><div><span>本次模式</span><strong>${WordSnapUtils.escapeHtml(practiceModeLabel(flow.report.practiceMode))}</strong></div><div><span>所选词汇</span><strong>${WordSnapUtils.escapeHtml(flow.report.grade)}</strong></div><div><span>总用时</span><strong>${formatLearningDuration(flow.totalSeconds ?? flow.report.totalSeconds)}</strong></div></div>
+      <div class="flow-summary-meta"><div><span>本次模式</span><strong>${WordSnapUtils.escapeHtml(practiceModeLabel(flow.report.practiceMode))}</strong></div><div><span>所选词汇</span><strong>${WordSnapUtils.escapeHtml(reportLabel(flow.report))}</strong></div><div><span>总用时</span><strong>${formatLearningDuration(flow.totalSeconds ?? flow.report.totalSeconds)}</strong></div></div>
       <div class="flow-summary-stats"><div><strong>${flow.report.total}</strong><span>刷词数</span></div><div><strong>${accuracy}%</strong><span>正确率</span></div><div><strong>${fastRate}%</strong><span>秒选率</span></div></div>
-      <div class="flow-summary-practice"><span>巩固练习</span><div><strong>${total ? `${flow.scores.spelling}/${total}` : "本轮全对"}</strong><small>错词拼写判断</small></div></div>
+      <div class="flow-summary-practice"><span>巩固练习</span><div><strong>${total ? `${flow.scores.spelling}/${total}` : flow.report.skipped ? `跳过 ${flow.report.skipped} 词` : "本轮全对"}</strong><small>错词拼写判断</small></div></div>
       <div class="flow-summary-approval"><img src="./assets/teacher-approval.png" alt="来自代老师的肯定" width="254" height="230"><div><h4>得到代老师的肯定</h4><p>每天坚持，你的每一次积累都算数。</p></div></div>
       <div class="flow-summary-weekly"><strong>本周打卡 ${Math.min(count, 5)}/5 天</strong><p>完成 5 天完整打卡即可获得每周奖励</p></div>
       <p class="flow-summary-reminder">可截图发给代老师或学长学姐</p></div>`;
     footer.innerHTML = '<button type="button" id="flowFinish">返回训练</button>';
+    if (window.WordSnapBuddy) {
+      const visit = document.createElement("button");
+      visit.type = "button";
+      visit.className = "secondary";
+      visit.id = "flowBuddy";
+      const { earned, penalties } = window.WordSnapBuddy.snapshot();
+      const net = earned - penalties;
+      visit.textContent = "伙伴岛 · 今日 " + (net >= 0 ? "+" : "") + net + " 金币";
+      visit.onclick = () => {
+        footer.querySelector("#flowFinish").click();
+        switchView("buddy");
+      };
+      footer.append(visit);
+    }
     footer.querySelector("#flowFinish").addEventListener("click", async () => {
       overlay.hidden = true;
       if (state.viewedCompletion) state.viewedCompletion = null;

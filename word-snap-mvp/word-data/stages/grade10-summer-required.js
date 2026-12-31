@@ -5,7 +5,7 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
   "goals": [
     "高一课本单元词汇"
   ],
-  "source": "高一课本单元词汇（原课内词汇）",
+  "source": "高一课本单元词汇（译林版必修第一、二册）",
   "sources": [
     "高一课内词汇"
   ],
@@ -16,14 +16,18 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "The team had potential, waiting to be unlocked."
     },
     {
       "en": "senior",
-      "zh": "中学的（招收11或13岁以上学生）,级别高的,高级水平的,老年的,级别（或地位）较高者,较...年长的人,高水平运动员",
+      "zh": "中学的（招收11或13岁以上学生）,级别高的,高级水平的,老年的,级别（或地位）较高者,较…年长的人,高水平运动员",
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "Are you a senior high school student?"
     },
     {
@@ -32,6 +36,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "There is a path through the wood."
     },
     {
@@ -40,6 +46,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "I don't get enough challenge in this job."
     },
     {
@@ -48,6 +56,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "Their way of thinking is behind the times."
     },
     {
@@ -56,6 +66,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "I want to just focus on the positive."
     },
     {
@@ -64,6 +76,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "You should make good use of this opportunity."
     },
     {
@@ -72,7 +86,9 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "You made your bed, now lie in it!"
+      "book": 1,
+      "unit": 1,
+      "contextSentence": "Our chances of winning lie in good teamwork."
     },
     {
       "en": "rise to",
@@ -80,7 +96,9 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Such a plan will give rise to many problems."
+      "book": 1,
+      "unit": 1,
+      "contextSentence": "Can our team rise to the challenge?"
     },
     {
       "en": "acquire",
@@ -88,6 +106,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "They sent their son to Europe to acquire culture."
     },
     {
@@ -96,6 +116,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "No one succeeds in the world without effort."
     },
     {
@@ -104,6 +126,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "She finished her work an hour in advance."
     },
     {
@@ -112,6 +136,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "You did an amazing job on that presentation."
     },
     {
@@ -120,6 +146,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "He walks with the confidence of the wise."
     },
     {
@@ -128,6 +156,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "Even the little things can make a difference."
     },
     {
@@ -136,6 +166,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "Try to make the most of your time."
     },
     {
@@ -144,6 +176,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "The one resource more precious than any other was land."
     },
     {
@@ -152,6 +186,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "Let's take advantage of the long weekend."
     },
     {
@@ -160,14 +196,18 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "First, the waste is brought to the facility."
     },
     {
       "en": "equal",
-      "zh": "相等的,平等的,相当的,同等的人（物）,与...相等,比得上",
+      "zh": "相等的,平等的,相当的,同等的人（物）,与…相等,比得上",
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "We are equal in the eyes of the law."
     },
     {
@@ -176,6 +216,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "I hope to improve my attitude to work."
     },
     {
@@ -184,6 +226,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "Her life goal is to marry a rich man."
     },
     {
@@ -192,6 +236,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "I think there's a balance to be had."
     },
     {
@@ -200,6 +246,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "I would like to improve my English pronunciation."
     },
     {
@@ -208,7 +256,9 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "And last but not least."
+      "book": 1,
+      "unit": 1,
+      "contextSentence": "Last but not least, thank you for your help."
     },
     {
       "en": "well-rounded",
@@ -216,6 +266,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "He's attracted to intelligent beefcakes, you know, well-rounded individuals."
     },
     {
@@ -224,6 +276,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "Individual freedom is the soul of democracy."
     },
     {
@@ -232,6 +286,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "Does anyone know how to pronounce this character?"
     },
     {
@@ -240,6 +296,8 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "We are responsible in front of the law."
     },
     {
@@ -248,751 +306,9 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
       "contextSentence": "Oh no, there are more straight ahead!"
-    },
-    {
-      "en": "aim",
-      "zh": "目的,目标,力争做到,目的是,针对",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "What is the central aim of this plan?"
-    },
-    {
-      "en": "style",
-      "zh": "风格,方式,样式",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Their traditional life style no longer exists."
-    },
-    {
-      "en": "technique",
-      "zh": "技巧,技艺,技能",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The bat's hunting technique is efficient and precise."
-    },
-    {
-      "en": "workshop",
-      "zh": "研讨会,讲习班,车间,作坊",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "An old worker was found repairing machinery in the workshop."
-    },
-    {
-      "en": "professional",
-      "zh": "职业的,专业的,有职业的,娴熟的,精通业务的,专门人员,专业人士",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "My relationship with him is strictly professional."
-    },
-    {
-      "en": "material",
-      "zh": "材料,素材,物质的,实际的,客观存在的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "She is collecting material for a book."
-    },
-    {
-      "en": "poster",
-      "zh": "海报,（在网络留言板上）发布消息的人",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The poster campaign didn't reach its target audience."
-    },
-    {
-      "en": "secondary",
-      "zh": "中学的,次要的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "This is a chemistry laboratory in an ordinary secondary school."
-    },
-    {
-      "en": "exchange",
-      "zh": "交换,交流,兑换",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "She offers her body in exchange for cash."
-    },
-    {
-      "en": "host",
-      "zh": "主人,东道主,主持人,主办,主持",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The party host had a Portuguese accent."
-    },
-    {
-      "en": "a.m.",
-      "zh": "上午,午前",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "School begins at 8:30 a.m."
-    },
-    {
-      "en": "p.m.",
-      "zh": "下午,午后",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The meeting ended at 4:00 p.m."
-    },
-    {
-      "en": "biology",
-      "zh": "生物学",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He's a professor of biology at Harvard."
-    },
-    {
-      "en": "tough",
-      "zh": "艰难的,严厉的,坚强的,坚固的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "His support during tough times shows his concern."
-    },
-    {
-      "en": "alarm",
-      "zh": "闹钟,恐慌,警报,警报器,使惊恐,使害怕",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The first item he bought was an alarm clock."
-    },
-    {
-      "en": "contribution",
-      "zh": "贡献,捐款,捐赠",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Yes, each one of you made a contribution."
-    },
-    {
-      "en": "fortunately",
-      "zh": "幸运地,幸亏",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Fortunately, my wound is clearing up quickly."
-    },
-    {
-      "en": "over time",
-      "zh": "随着时间流逝,久而久之",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The colours of a T-shirt fade over time."
-    },
-    {
-      "en": "option",
-      "zh": "可选择的事物,选择,选修课",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Staying here for long is not an option."
-    },
-    {
-      "en": "butter",
-      "zh": "黄油",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I ate bread and butter this morning."
-    },
-    {
-      "en": "pudding",
-      "zh": "甜点,布丁",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Did you just eat forty servings of pudding?"
-    },
-    {
-      "en": "attract",
-      "zh": "吸引,使喜爱,招引,引起（反应）",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Words attract people, and sometimes keep them away."
-    },
-    {
-      "en": "rugby",
-      "zh": "橄榄球运动",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He was once a rugby player."
-    },
-    {
-      "en": "calligraphy",
-      "zh": "书法,书法艺术",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I know a bit about calligraphy."
-    },
-    {
-      "en": "nest",
-      "zh": "鸟窝,巢穴,窝",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Little by little, the bird made his nest."
-    },
-    {
-      "en": "roof",
-      "zh": "屋顶,顶部",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The tree is about as high as the roof."
-    },
-    {
-      "en": "battle",
-      "zh": "争论,战斗,搏斗,斗争",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "This is the place where the battle took place."
-    },
-    {
-      "en": "see eye to eye with sb (on sth)",
-      "zh": "（在某事上）与某人看法一致",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I don't see eye to eye with him."
-    },
-    {
-      "en": "argument",
-      "zh": "争吵,争论,论点",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "An argument erupted between her and her father."
-    },
-    {
-      "en": "teenager",
-      "zh": "青少年",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I started working when I was a teenager."
-    },
-    {
-      "en": "tension",
-      "zh": "紧张关系,紧张,拉伸",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "A warm bath could ease the tension tonight."
-    },
-    {
-      "en": "anxious",
-      "zh": "忧虑的,担心的,令人焦虑的,渴望的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "We are anxious about our daughter's health."
-    },
-    {
-      "en": "rate",
-      "zh": "速度,率,评价,评估",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Your heart is beating at a normal rate."
-    },
-    {
-      "en": "shoot",
-      "zh": "（使朝某方向）冲,奔,射击,射杀,摄影",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He was scared you would shoot him."
-    },
-    {
-      "en": "shoot up",
-      "zh": "快速长高,蹿个儿",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The young bamboo began to shoot up after the rain."
-    },
-    {
-      "en": "spot",
-      "zh": "粉刺,斑点,污渍,地点,场所",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "There were ten police officers on the spot."
-    },
-    {
-      "en": "target",
-      "zh": "（攻击的）目标,对象,靶子,把...作为攻击目标,面向",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Her success made her the target of jealousy."
-    },
-    {
-      "en": "out of one's sight",
-      "zh": "脱离某人的视线",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Tell your men to stay out of sight."
-    },
-    {
-      "en": "original",
-      "zh": "起初的,独创的,原作的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The translation is quite true to the original."
-    },
-    {
-      "en": "medium",
-      "zh": "传播信息的媒介,方法,手段,工具,中等的,中号的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "It’s a communication medium, not a substance or specific activity."
-    },
-    {
-      "en": "social media",
-      "zh": "社交媒体",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I posted this picture on my social media."
-    },
-    {
-      "en": "make it",
-      "zh": "能够出席,准时到达,获得成功",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "It's hard, but I'm going to make it!"
-    },
-    {
-      "en": "horrible",
-      "zh": "令人震惊的,可恶的,极坏的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I just wish we could leave this horrible place."
-    },
-    {
-      "en": "chat",
-      "zh": "聊天,闲聊",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Nancy is having a chat with her friends."
-    },
-    {
-      "en": "café",
-      "zh": "咖啡馆,小餐馆",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Every day I go to the café and have coffee."
-    },
-    {
-      "en": "recover",
-      "zh": "恢复健康,恢复常态,全额收回,寻回,重新获得,恢复,重新控制",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Do you know how to recover a deleted file?"
-    },
-    {
-      "en": "respond",
-      "zh": "回答,回应,作出反应,响应",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He didn't respond to my question."
-    },
-    {
-      "en": "loss",
-      "zh": "失去,丧失,亏损,去世,损失",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I must make up for the loss."
-    },
-    {
-      "en": "at a loss",
-      "zh": "不知所措,困惑",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He was at a loss for an answer."
-    },
-    {
-      "en": "judge",
-      "zh": "评价,（尤指）批评,判断,认为,法官,裁判员",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The prisoner was brought before a judge."
-    },
-    {
-      "en": "in the wrong",
-      "zh": "有错,应承担责任",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "We look for happiness in the wrong 'places'."
-    },
-    {
-      "en": "apologize",
-      "zh": "道歉,谢罪",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "You should apologize to her for being rude."
-    },
-    {
-      "en": "behaviour (AmE behavior)",
-      "zh": "行为,举止,态度",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I am fed up with his behaviour."
-    },
-    {
-      "en": "case",
-      "zh": "具体情况,事例,案件,容器",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The police will look into the case."
-    },
-    {
-      "en": "in any case",
-      "zh": "无论如何,不管怎样",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "In any case, it's none of your business."
-    },
-    {
-      "en": "frank",
-      "zh": "坦率的,直率的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Forgive me for being frank. You have erred."
-    },
-    {
-      "en": "definitely",
-      "zh": "肯定,确实,确切地",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I can't walk, but I can definitely hobble."
-    },
-    {
-      "en": "trick",
-      "zh": "欺骗,欺诈,诡计,花招,戏法",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "You're not trying to trick me, are you?"
-    },
-    {
-      "en": "let go of",
-      "zh": "放弃,摒弃,松手,放开",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I let go of the rope."
-    },
-    {
-      "en": "ignore",
-      "zh": "忽视,对...不予理会",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "We need to ignore them and walk away."
-    },
-    {
-      "en": "suffer",
-      "zh": "受苦,受折磨,变差,遭受,蒙受",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Learn to suffer if you want to win."
-    },
-    {
-      "en": "misunderstand",
-      "zh": "误解,误会",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Better to understand a little than to misunderstand."
-    },
-    {
-      "en": "contact",
-      "zh": "联系,联络",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "When you arrive in Osaka, please contact me."
-    },
-    {
-      "en": "explode",
-      "zh": "（愤怒等感情）爆发,迸发,爆炸,使爆炸",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I feel like my head is going to explode."
-    },
-    {
-      "en": "generous",
-      "zh": "宽宏大量的,仁慈的,慷慨的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Thank you so much for your generous donation."
-    },
-    {
-      "en": "count on",
-      "zh": "依赖,依靠,指望",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I can always count on you for support."
-    },
-    {
-      "en": "eat away at",
-      "zh": "腐蚀,侵蚀,逐渐破坏",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Painful though it was, the mouse continued to eat away at the cactus."
-    },
-    {
-      "en": "shallow",
-      "zh": "肤浅的,浅薄的,浅的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Between you and me, he's a shallow thinker."
-    },
-    {
-      "en": "blog",
-      "zh": "博客,网志",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Now just to write my blog and sleep."
-    },
-    {
-      "en": "come between ... and ...",
-      "zh": "损害...之间的关系,离间,妨碍",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "A small argument should not come between good friends."
-    },
-    {
-      "en": "in person",
-      "zh": "亲自,亲身",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I'm afraid you'll have to go in person."
-    },
-    {
-      "en": "theme",
-      "zh": "主题,主旋律",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "What is the theme of his latest novel?"
-    },
-    {
-      "en": "slave",
-      "zh": "奴隶",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I refuse to be treated like a slave by you."
-    },
-    {
-      "en": "raft",
-      "zh": "木排,筏",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The raft was hit by a giant wave."
-    },
-    {
-      "en": "high point",
-      "zh": "最有意思（或最令人愉快、最好）的部分",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "That was the high point of my day."
-    },
-    {
-      "en": "through thick and thin",
-      "zh": "不顾艰难险阻,同甘共苦",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "She stayed by his side through thick and thin."
-    },
-    {
-      "en": "opinion",
-      "zh": "意见,看法,（群体的）观点,信仰",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "All the members made much of her opinion."
-    },
-    {
-      "en": "in one's opinion",
-      "zh": "在某人看来",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He differs in opinion from her."
-    },
-    {
-      "en": "quality",
-      "zh": "品德,素质,质量,特征,优质的,高质量的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "These products are of the same quality."
-    },
-    {
-      "en": "basis",
-      "zh": "基础,原因,基准",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "There is no scientific basis for these claims."
-    },
-    {
-      "en": "respect",
-      "zh": "尊重,尊敬,尊敬,敬意,重视",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Respect for law is fundamental to our society."
-    },
-    {
-      "en": "get over",
-      "zh": "克服,恢复常态",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He helped me to get over the difficulties."
-    },
-    {
-      "en": "efficient",
-      "zh": "效率高的,有功效的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "These students work hard, but it's not that much efficient."
-    },
-    {
-      "en": "extra",
-      "zh": "额外的,分外的,附加的,额外,另外,特别,格外",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "You need to pay extra for the batteries."
-    },
-    {
-      "en": "bring out",
-      "zh": "使显现,使表现出",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Try to bring out the best in him."
-    },
-    {
-      "en": "measure",
-      "zh": "估量,判定,测量,措施,衡量",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "There are several ways to measure speed."
-    },
-    {
-      "en": "reflection",
-      "zh": "沉思,反射,映像,反映",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I saw my reflection in the window."
-    },
-    {
-      "en": "anger",
-      "zh": "怒气,怒火",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He who is slow to anger has great understanding."
-    },
-    {
-      "en": "mental",
-      "zh": "思想的,精神的,智力的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Mental health is as important as physical health."
-    },
-    {
-      "en": "adult",
-      "zh": "成年人",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "This person is new to being an adult."
-    },
-    {
-      "en": "desire",
-      "zh": "渴望,希望",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "There are no people who don't desire peace."
-    },
-    {
-      "en": "struggle",
-      "zh": "奋斗,斗争,搏斗",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I struggle to fit in with my family."
-    },
-    {
-      "en": "rough",
-      "zh": "艰难的,粗糙的,不确切的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "They were made of rough brown leather."
     },
     {
       "en": "junior",
@@ -1000,6 +316,9 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 124,
       "contextSentence": "I'm not a junior high school student."
     },
     {
@@ -1008,6 +327,9 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 125,
       "contextSentence": "One step forward is a step towards civility."
     },
     {
@@ -1016,703 +338,10 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 126,
       "contextSentence": "I look forward to hearing from you."
-    },
-    {
-      "en": "escape",
-      "zh": "逃脱,躲避,逃跑,避开,避免,被遗忘,逃离,逃脱",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "It is no use trying to escape."
-    },
-    {
-      "en": "smooth out",
-      "zh": "消除（问题）,克服（困难）",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "You can't smooth out a flaw with stupidity."
-    },
-    {
-      "en": "be meant to do sth",
-      "zh": "注定要做某事,应做某事",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "This button is meant to open the main menu."
-    },
-    {
-      "en": "benefit",
-      "zh": "优势,益处,成效,使受益,得益于",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Doing things in this way has no benefit."
-    },
-    {
-      "en": "comfort",
-      "zh": "宽慰,抚慰,舒服,安慰",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "His high salary enabled him to live in comfort."
-    },
-    {
-      "en": "joy",
-      "zh": "高兴,愉快,令人高兴的人（或事）,乐趣",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "When you smile, my heart dances with joy."
-    },
-    {
-      "en": "failure",
-      "zh": "失败,失败的人（或事）,未履行,故障",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "There seem to be several reasons for his failure."
-    },
-    {
-      "en": "take on",
-      "zh": "呈现,具有",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Here is my take on the matter."
-    },
-    {
-      "en": "in full measure",
-      "zh": "最大程度地,最大限度地",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The team deserved its success in full measure."
-    },
-    {
-      "en": "moment",
-      "zh": "时光,时机,瞬间,某个时刻",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "At every moment we are ready for anything."
-    },
-    {
-      "en": "indeed",
-      "zh": "其实,实际上,的确,真正地",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Indeed, dwarf tossing is an Olympic sport!"
-    },
-    {
-      "en": "well-meaning",
-      "zh": "出于好心的,善意的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "When well-meaning noobs start giving out advice, expect the end times."
-    },
-    {
-      "en": "recognize",
-      "zh": "承认,意识到,认出,辨别出",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I recognize that what he says is the truth."
-    },
-    {
-      "en": "thorough",
-      "zh": "彻底的,全面的,仔细的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "This house could really use a thorough cleaning."
-    },
-    {
-      "en": "death",
-      "zh": "死,死亡,死亡状态",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The story follows a family dealing with the death of a loved one."
-    },
-    {
-      "en": "company",
-      "zh": "陪伴,作伴,公司",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The phone company cut me off last month."
-    },
-    {
-      "en": "crowd",
-      "zh": "一伙人,一帮人,人群,挤满,使拥挤,聚集,挤,涌",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I all but lost you in the crowd."
-    },
-    {
-      "en": "poet",
-      "zh": "诗人",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I think he is something of a poet."
-    },
-    {
-      "en": "admire",
-      "zh": "钦佩,欣赏",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "She stopped before the mirror to admire herself."
-    },
-    {
-      "en": "wine",
-      "zh": "葡萄酒,果酒",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "If you like beer, you might like wine."
-    },
-    {
-      "en": "skip",
-      "zh": "不做（应做的事情等）,跳过,蹦蹦跳跳地走,略过",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "You definitely should not skip this step."
-    },
-    {
-      "en": "yogurt",
-      "zh": "酸奶",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "This bottle of yogurt is lactose-free."
-    },
-    {
-      "en": "faint",
-      "zh": "昏厥,昏眩的,微弱的,可能性不大的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I feel like I'm going to faint."
-    },
-    {
-      "en": "pass out",
-      "zh": "昏迷,失去知觉",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Sami used to pass out all the time."
-    },
-    {
-      "en": "immediately",
-      "zh": "立即,马上,一...就",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Wait just a little bit, will be done immediately!"
-    },
-    {
-      "en": "concentrate",
-      "zh": "集中（注意力、思想等）,全神贯注",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He tried to concentrate on the letter."
-    },
-    {
-      "en": "sex",
-      "zh": "性别",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The form asks for your age and sex."
-    },
-    {
-      "en": "extreme",
-      "zh": "极端的,严重的,极端不同的感情（或境况、行为方式等）",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Regarding education, he has extreme opinions."
-    },
-    {
-      "en": "slim",
-      "zh": "变苗条,减肥,苗条的,微薄的,小的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "She has blonde hair and a slim figure."
-    },
-    {
-      "en": "slim down",
-      "zh": "变苗条,减肥",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Do you want to slim down?"
-    },
-    {
-      "en": "per cent",
-      "zh": "百分之...",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Ten is ten per cent of a hundred."
-    },
-    {
-      "en": "concerned",
-      "zh": "担心的,忧虑的,关注的,关切的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He is concerned about his father's illness."
-    },
-    {
-      "en": "effect",
-      "zh": "效果,作用,影响",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "These issues have no effect on us."
-    },
-    {
-      "en": "side effect",
-      "zh": "副作用",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "This has visual impairment as a side effect."
-    },
-    {
-      "en": "prove",
-      "zh": "后来被发现是,证明,证实",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He believes that he can prove it."
-    },
-    {
-      "en": "slightly",
-      "zh": "稍微,略微",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He was slightly injured in a traffic accident."
-    },
-    {
-      "en": "diet",
-      "zh": "日常饮食,节食,节食,进行规定饮食",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I'm going on a diet starting tomorrow."
-    },
-    {
-      "en": "nutrition",
-      "zh": "营养",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "She is careful about her child's nutrition."
-    },
-    {
-      "en": "function",
-      "zh": "起作用,正常工作,运转,作用,功能,职能",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The function of the brake is to stop the car."
-    },
-    {
-      "en": "take in",
-      "zh": "摄入,吸收",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Let's have lunch downtown and take in a show."
-    },
-    {
-      "en": "energetic",
-      "zh": "精力充沛的,充满活力的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He's not as energetic as he used to be."
-    },
-    {
-      "en": "effective",
-      "zh": "有效的,生效的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Patience is sometimes the most effective weapon."
-    },
-    {
-      "en": "get into shape",
-      "zh": "强身健体",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Tom needs to get into shape."
-    },
-    {
-      "en": "frightened",
-      "zh": "害怕的,惊吓的,受惊的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I am not frightened of anything."
-    },
-    {
-      "en": "within",
-      "zh": "在（某段时间）之内,在（某段距离、范围）之内,在...里",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I'll be back within a couple of hours."
-    },
-    {
-      "en": "rather",
-      "zh": "相反,而是,相当,更准确地说",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Social conditions are going backward rather than forward."
-    },
-    {
-      "en": "aspect",
-      "zh": "方面,层面",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Only some students understand that aspect."
-    },
-    {
-      "en": "contribute",
-      "zh": "是...的原因之一,捐赠,捐献,增加,添加",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "And everyone has the ability to contribute."
-    },
-    {
-      "en": "contribute to",
-      "zh": "促成,造成",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "You can contribute to society in various ways."
-    },
-    {
-      "en": "in the short/long term",
-      "zh": "从短期/长期看",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The plan may cost more in the short term."
-    },
-    {
-      "en": "memory",
-      "zh": "记忆力,记性,记忆,回忆",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Strawberry juice is good for the memory."
-    },
-    {
-      "en": "attack",
-      "zh": "发作,攻击,抨击,攻击,侵袭,抨击",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Attack is the best form of defense."
-    },
-    {
-      "en": "amount",
-      "zh": "数量",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I hide the true amount from her."
-    },
-    {
-      "en": "schedule",
-      "zh": "日程安排,工作计划,时间表",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "It isn't too late to change the schedule."
-    },
-    {
-      "en": "negative",
-      "zh": "消极的,负面的,坏的,有害的,否定的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Let go of your negative outlook on life."
-    },
-    {
-      "en": "plastic",
-      "zh": "可塑的,塑料的,塑料",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "No thank you, I don't need a plastic bag."
-    },
-    {
-      "en": "surgery",
-      "zh": "外科手术",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "This clinic is doing laser surgery."
-    },
-    {
-      "en": "plastic surgery",
-      "zh": "整形手术,整形外科",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Mennad got the idea to get plastic surgery."
-    },
-    {
-      "en": "campus",
-      "zh": "（大学、学院的）校园,校区",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I took him to the most expensive restaurant on campus."
-    },
-    {
-      "en": "treatment",
-      "zh": "治疗,对待,待遇,处理",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He asked her to give him preferential treatment."
-    },
-    {
-      "en": "guy",
-      "zh": "小伙子,家伙",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "There's a guy in my yoga class."
-    },
-    {
-      "en": "addition",
-      "zh": "增加,添加,加法",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "My boy can't do addition properly yet."
-    },
-    {
-      "en": "in addition",
-      "zh": "此外",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "In addition, she has an artistic flair."
-    },
-    {
-      "en": "saying",
-      "zh": "格言,谚语,警句",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He went away without saying a word."
-    },
-    {
-      "en": "hang over",
-      "zh": "使忧心忡忡,担心可能发生",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Dark clouds hung over the town all afternoon."
-    },
-    {
-      "en": "jeans",
-      "zh": "牛仔裤",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I got a hole in my jeans."
-    },
-    {
-      "en": "male",
-      "zh": "男性的,雄性的,男性,雄性",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "A male friend of mine called me yesterday."
-    },
-    {
-      "en": "female",
-      "zh": "女性的,雌性的,女性,雌性",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I have a male and a female cat."
-    },
-    {
-      "en": "guard against",
-      "zh": "防范,防止,提防",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I put myself on guard against the danger."
-    },
-    {
-      "en": "beauty",
-      "zh": "美,美丽,美人,美好的东西",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "She is a woman of great beauty."
-    },
-    {
-      "en": "fight a losing battle",
-      "zh": "打一场无望取胜的仗",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Every time you try to separate that kid from his guitar, you fight a losing battle."
-    },
-    {
-      "en": "live up to",
-      "zh": "达到,符合,不辜负",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "We have a lot to live up to."
-    },
-    {
-      "en": "end up",
-      "zh": "最终成为,最终处于",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I never thought we'd end up like this."
-    },
-    {
-      "en": "fashion",
-      "zh": "时尚,时兴,流行款式",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "This style of hat is now in fashion."
-    },
-    {
-      "en": "shadow",
-      "zh": "阴影,影子,昏暗处,阴暗处",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He is afraid of his own shadow."
-    },
-    {
-      "en": "digital",
-      "zh": "数码的,数字的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Can I borrow your digital camera tonight?"
-    },
-    {
-      "en": "series",
-      "zh": "一系列,连续",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He has just published an interesting series of articles."
-    },
-    {
-      "en": "show off",
-      "zh": "显示,展示,炫耀,卖弄",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "It does not suit them to show off."
-    },
-    {
-      "en": "external",
-      "zh": "外来的,外在的,外面的,外部的",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Save it on the external hard drive."
-    },
-    {
-      "en": "strength",
-      "zh": "优势,力气,力量,实力",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I don't have the strength to keep trying."
-    },
-    {
-      "en": "talent",
-      "zh": "天资,天赋,人才,天才",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He is good at spotting young talent."
-    },
-    {
-      "en": "piano",
-      "zh": "钢琴",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "My sister takes piano lessons twice a week."
-    },
-    {
-      "en": "take pride in",
-      "zh": "为...自豪,为...骄傲",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "I choose to take pride in my work."
-    },
-    {
-      "en": "content",
-      "zh": "内容,目录",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "He is not content with his present salary."
-    },
-    {
-      "en": "individuality",
-      "zh": "个性,个人特征",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "Individuality is stressed in the Western world."
-    },
-    {
-      "en": "achievement",
-      "zh": "成就,成绩,达到,完成",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "The moon landing was a monumental achievement."
-    },
-    {
-      "en": "app",
-      "zh": "应用程序,应用软件",
-      "pos": "",
-      "notes": "",
-      "frequency": 0,
-      "contextSentence": "'Stressed' reads 'desserts' backwards. So: bon appétit!"
     },
     {
       "en": "independent",
@@ -1720,6 +349,9 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 214,
       "contextSentence": "Those young men are independent of their parents."
     },
     {
@@ -1728,6 +360,9 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 215,
       "contextSentence": "Stop saying trifles! Focus on the main point."
     },
     {
@@ -1736,6 +371,9 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 216,
       "contextSentence": "The aviation expert analyzed the statistics in detail."
     },
     {
@@ -1744,6 +382,9 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 217,
       "contextSentence": "I was late as a result of the train delay."
     },
     {
@@ -1752,14 +393,20 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 218,
       "contextSentence": "It's on the tip of my tongue."
     },
     {
       "en": "base",
-      "zh": "以...为基础（依据）,根据,基础,基底,总部,大本营",
+      "zh": "以…为基础（依据）,根据,基础,基底,总部,大本营",
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 219,
       "contextSentence": "Choose a suitable satellite image as the base map."
     },
     {
@@ -1768,6 +415,9 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 220,
       "contextSentence": "In case I forget, please remind me."
     },
     {
@@ -1776,6 +426,9 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 221,
       "contextSentence": "I think we should stick to the plan."
     },
     {
@@ -1784,7 +437,973 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Your proposal is worthy of being considered."
+      "book": 1,
+      "unit": 1,
+      "idOrder": 222,
+      "contextSentence": "Our proposal for a school garden won support."
+    },
+    {
+      "en": "aim",
+      "zh": "目的,目标,力争做到,目的是,针对",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 31,
+      "contextSentence": "What is the central aim of this plan?"
+    },
+    {
+      "en": "style",
+      "zh": "风格,方式,样式",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 32,
+      "contextSentence": "Their traditional life style no longer exists."
+    },
+    {
+      "en": "technique",
+      "zh": "技巧,技艺,技能",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 33,
+      "contextSentence": "The bat's hunting technique is efficient and precise."
+    },
+    {
+      "en": "workshop",
+      "zh": "研讨会,讲习班,车间,作坊",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 34,
+      "contextSentence": "An old worker was found repairing machinery in the workshop."
+    },
+    {
+      "en": "professional",
+      "zh": "职业的,专业的,有职业的,娴熟的,精通业务的,专门人员,专业人士",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 35,
+      "contextSentence": "My relationship with him is strictly professional."
+    },
+    {
+      "en": "material",
+      "zh": "材料,素材,物质的,实际的,客观存在的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 36,
+      "contextSentence": "She is collecting material for a book."
+    },
+    {
+      "en": "poster",
+      "zh": "海报,（在网络留言板上）发布消息的人",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 37,
+      "contextSentence": "The poster campaign didn't reach its target audience."
+    },
+    {
+      "en": "secondary",
+      "zh": "中学的,次要的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 38,
+      "contextSentence": "This is a chemistry laboratory in an ordinary secondary school."
+    },
+    {
+      "en": "exchange",
+      "zh": "交换,交流,兑换",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 39,
+      "contextSentence": "She offers her body in exchange for cash."
+    },
+    {
+      "en": "host",
+      "zh": "主人,东道主,主持人,主办,主持",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 40,
+      "contextSentence": "The party host had a Portuguese accent."
+    },
+    {
+      "en": "a.m.",
+      "zh": "上午,午前",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 41,
+      "contextSentence": "School begins at 8:30 a.m."
+    },
+    {
+      "en": "p.m.",
+      "zh": "下午,午后",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 42,
+      "contextSentence": "The meeting ended at 4:00 p.m."
+    },
+    {
+      "en": "biology",
+      "zh": "生物学",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 43,
+      "contextSentence": "He's a professor of biology at Harvard."
+    },
+    {
+      "en": "tough",
+      "zh": "艰难的,严厉的,坚强的,坚固的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 44,
+      "contextSentence": "His support during tough times shows his concern."
+    },
+    {
+      "en": "alarm",
+      "zh": "闹钟,恐慌,警报,警报器,使惊恐,使害怕",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 45,
+      "contextSentence": "The first item he bought was an alarm clock."
+    },
+    {
+      "en": "contribution",
+      "zh": "贡献,捐款,捐赠",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 46,
+      "contextSentence": "Yes, each one of you made a contribution."
+    },
+    {
+      "en": "fortunately",
+      "zh": "幸运地,幸亏",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 47,
+      "contextSentence": "Fortunately, my wound is clearing up quickly."
+    },
+    {
+      "en": "over time",
+      "zh": "随着时间流逝,久而久之",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 48,
+      "contextSentence": "The colours of a T-shirt fade over time."
+    },
+    {
+      "en": "option",
+      "zh": "可选择的事物,选择,选修课",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 49,
+      "contextSentence": "Staying here for long is not an option."
+    },
+    {
+      "en": "butter",
+      "zh": "黄油",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 50,
+      "contextSentence": "I ate bread and butter this morning."
+    },
+    {
+      "en": "pudding",
+      "zh": "甜点,布丁",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 51,
+      "contextSentence": "Did you just eat forty servings of pudding?"
+    },
+    {
+      "en": "attract",
+      "zh": "吸引,使喜爱,招引,引起（反应）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 52,
+      "contextSentence": "Words attract people, and sometimes keep them away."
+    },
+    {
+      "en": "rugby",
+      "zh": "橄榄球运动",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 53,
+      "contextSentence": "He was once a rugby player."
+    },
+    {
+      "en": "calligraphy",
+      "zh": "书法,书法艺术",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 1,
+      "idOrder": 54,
+      "contextSentence": "I know a bit about calligraphy."
+    },
+    {
+      "en": "nest",
+      "zh": "鸟窝,巢穴,窝",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 55,
+      "contextSentence": "Little by little, the bird made his nest."
+    },
+    {
+      "en": "roof",
+      "zh": "屋顶,顶部",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 56,
+      "contextSentence": "The tree is about as high as the roof."
+    },
+    {
+      "en": "battle",
+      "zh": "争论,战斗,搏斗,斗争",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 57,
+      "contextSentence": "This is the place where the battle took place."
+    },
+    {
+      "en": "see eye to eye with sb (on sth)",
+      "zh": "（在某事上）与某人看法一致",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 58,
+      "contextSentence": "I don't see eye to eye with him."
+    },
+    {
+      "en": "argument",
+      "zh": "争吵,争论,论点",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 59,
+      "contextSentence": "An argument erupted between her and her father."
+    },
+    {
+      "en": "teenager",
+      "zh": "青少年",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 60,
+      "contextSentence": "I started working when I was a teenager."
+    },
+    {
+      "en": "tension",
+      "zh": "紧张关系,紧张,拉伸",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 61,
+      "contextSentence": "A warm bath could ease the tension tonight."
+    },
+    {
+      "en": "anxious",
+      "zh": "忧虑的,担心的,令人焦虑的,渴望的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 62,
+      "contextSentence": "We are anxious about our daughter's health."
+    },
+    {
+      "en": "rate",
+      "zh": "速度,率,评价,评估",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 63,
+      "contextSentence": "Your heart is beating at a normal rate."
+    },
+    {
+      "en": "shoot",
+      "zh": "（使朝某方向）冲,奔,射击,射杀,摄影",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 64,
+      "contextSentence": "He was scared you would shoot him."
+    },
+    {
+      "en": "shoot up",
+      "zh": "快速长高,蹿个儿",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 65,
+      "contextSentence": "The young bamboo began to shoot up after the rain."
+    },
+    {
+      "en": "spot",
+      "zh": "粉刺,斑点,污渍,地点,场所",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 66,
+      "contextSentence": "There were ten police officers on the spot."
+    },
+    {
+      "en": "target",
+      "zh": "（攻击的）目标,对象,靶子,把…作为攻击目标,面向",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 67,
+      "contextSentence": "Her success made her the target of jealousy."
+    },
+    {
+      "en": "anger",
+      "zh": "怒气,怒火",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 118,
+      "contextSentence": "He who is slow to anger has great understanding."
+    },
+    {
+      "en": "mental",
+      "zh": "思想的,精神的,智力的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 119,
+      "contextSentence": "Mental health is as important as physical health."
+    },
+    {
+      "en": "adult",
+      "zh": "成年人",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 120,
+      "contextSentence": "This person is new to being an adult."
+    },
+    {
+      "en": "desire",
+      "zh": "渴望,希望",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 121,
+      "contextSentence": "There are no people who don't desire peace."
+    },
+    {
+      "en": "struggle",
+      "zh": "奋斗,斗争,搏斗",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 122,
+      "contextSentence": "I struggle to fit in with my family."
+    },
+    {
+      "en": "rough",
+      "zh": "艰难的,粗糙的,不确切的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "idOrder": 123,
+      "contextSentence": "They were made of rough brown leather."
+    },
+    {
+      "en": "breakdown",
+      "zh": "（关系）破裂,故障",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "A breakdown in communication led to an argument."
+    },
+    {
+      "en": "regular",
+      "zh": "频繁的,有规律的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "He makes regular visits to his grandparents."
+    },
+    {
+      "en": "calm",
+      "zh": "使平静,使镇静,镇静的,沉着的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Try to stay calm during the exam."
+    },
+    {
+      "en": "calm down",
+      "zh": "平静,镇静,安静",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Take a deep breath and calm down."
+    },
+    {
+      "en": "view",
+      "zh": "看法,视线,景色,把…视为,观看",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "I respect your view on school uniforms."
+    },
+    {
+      "en": "from one's point of view",
+      "zh": "从某人的角度、观点出发",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Try to see the problem from her point of view."
+    },
+    {
+      "en": "think sth through",
+      "zh": "充分考虑,全盘考虑,想透",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Take time to think the plan through."
+    },
+    {
+      "en": "concern",
+      "zh": "担心,忧虑,关心,涉及,让（某人）担忧",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "My main concern is your safety."
+    },
+    {
+      "en": "back down",
+      "zh": "承认错误,认输",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Neither side wanted to back down."
+    },
+    {
+      "en": "normal",
+      "zh": "正常的,一般的,常态,通常标准",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "It is normal to feel nervous sometimes."
+    },
+    {
+      "en": "stress",
+      "zh": "精神压力,紧张,强调,强调,着重",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "A walk can help reduce stress."
+    },
+    {
+      "en": "editor",
+      "zh": "主编,编辑,剪辑师",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "The editor chose my story for the school paper."
+    },
+    {
+      "en": "argue",
+      "zh": "争吵,争辩,争论,说理,论证",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "My brothers often argue about music."
+    },
+    {
+      "en": "skin",
+      "zh": "皮肤,（兽）皮,毛皮",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Wear a hat to protect your skin."
+    },
+    {
+      "en": "design",
+      "zh": "设计,制订,设计,设计艺术",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Can you design a poster for our club?"
+    },
+    {
+      "en": "forum",
+      "zh": "论坛,讨论会,公共集会场所",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "She asked for advice on the school forum."
+    },
+    {
+      "en": "expert",
+      "zh": "专家,行家,熟练的,内行的,专家的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "We invited an expert to discuss sleep."
+    },
+    {
+      "en": "likely",
+      "zh": "可能的,预料的,有希望的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "The bus is likely to be late."
+    },
+    {
+      "en": "unique",
+      "zh": "独一无二的,独特的,独具的,特有的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Each student has a unique way of learning."
+    },
+    {
+      "en": "passive",
+      "zh": "消极的,被动的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "She refused to be a passive listener."
+    },
+    {
+      "en": "performance",
+      "zh": "表现,表演,执行,履行",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "We enjoyed the school band's performance."
+    },
+    {
+      "en": "cheer up",
+      "zh": "（使）变得高兴,振奋起来",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "I made this card to cheer up my friend."
+    },
+    {
+      "en": "press",
+      "zh": "催促,逼迫,按,压,挤,推,报章杂志,报刊,新闻工作者,新闻界",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Please do not press him for an answer."
+    },
+    {
+      "en": "eager",
+      "zh": "热切的,渴望的,渴求的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "We were eager to hear the news."
+    },
+    {
+      "en": "youth",
+      "zh": "青年时期,青春,年轻人",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "My grandfather spent his youth in London."
+    },
+    {
+      "en": "adventure",
+      "zh": "冒险,冒险经历,奇遇",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Our first camping trip was quite an adventure."
+    },
+    {
+      "en": "be on sb's back about sth",
+      "zh": "缠磨,烦扰",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "My sister is always on my back about the dishes."
+    },
+    {
+      "en": "kangaroo",
+      "zh": "袋鼠",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "A kangaroo can jump a long way."
+    },
+    {
+      "en": "flexible",
+      "zh": "灵活的,可变动的,柔韧的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Our timetable is quite flexible on Fridays."
+    },
+    {
+      "en": "account",
+      "zh": "账户,描述,解释,认为是,视为",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "I opened a savings account at the bank."
+    },
+    {
+      "en": "rent",
+      "zh": "租金,租用,出租",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "They rent a flat near the station."
+    },
+    {
+      "en": "grocery",
+      "zh": "食品杂货,食品杂货店",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "The grocery store sells fresh fruit."
+    },
+    {
+      "en": "secure",
+      "zh": "安心的,可靠的,牢固的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "My friends make me feel secure."
+    },
+    {
+      "en": "graduate",
+      "zh": "毕业,毕业生",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "I hope to graduate next year."
+    },
+    {
+      "en": "gather",
+      "zh": "聚集,集合,收拢,搜集,收集,聚集",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "We gather in the hall every Friday."
+    },
+    {
+      "en": "emergency",
+      "zh": "突发事件,紧急情况",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Keep this number for use in an emergency."
+    },
+    {
+      "en": "volunteer",
+      "zh": "主动建议（或告诉）,自愿做,义务做,志愿者",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "I work as a volunteer at the library."
+    },
+    {
+      "en": "pipe",
+      "zh": "烟斗,管子,管乐器",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Water was leaking from the pipe."
+    },
+    {
+      "en": "figure",
+      "zh": "数字,人物,体形,身材",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "I saw a familiar figure in the crowd."
+    },
+    {
+      "en": "downtown",
+      "zh": "在市中心,往市中心",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "We took the bus downtown."
+    },
+    {
+      "en": "draw sth out of sth",
+      "zh": "提取,支取",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "She went to draw some money out of her account."
+    },
+    {
+      "en": "operation",
+      "zh": "手术,运转,操作",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "The operation on his knee went well."
+    },
+    {
+      "en": "lap",
+      "zh": "大腿部",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "She balanced the book on her lap."
+    },
+    {
+      "en": "teller",
+      "zh": "出纳员,叙述者",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "The bank teller counted the notes twice."
+    },
+    {
+      "en": "scene",
+      "zh": "（戏剧等）场,场面,片段,地点,现场,景象,风光",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "The opening scene takes place at school."
+    },
+    {
+      "en": "flat",
+      "zh": "公寓,平坦的,瘪了的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "Our flat is on the third floor."
+    },
+    {
+      "en": "response",
+      "zh": "回复,反应,响应",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 2,
+      "contextSentence": "We received a quick response to our letter."
+    },
+    {
+      "en": "on the rocks",
+      "zh": "（关系）陷于困境,濒临崩溃",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "contextSentence": "Their friendship was on the rocks after the argument."
+    },
+    {
+      "en": "awkward",
+      "zh": "局促不安的,令人尴尬的,难对付的,笨拙的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "contextSentence": "An awkward silence followed my question."
     },
     {
       "en": "sight",
@@ -1792,15 +1411,1089 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 223,
       "contextSentence": "We came in sight of the hill."
     },
     {
-      "en": "seek",
-      "zh": "试图,寻找,争取,寻求",
+      "en": "out of one's sight",
+      "zh": "脱离某人的视线",
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Some people prefer conformity, while others seek novelty."
+      "book": 1,
+      "unit": 3,
+      "idOrder": 68,
+      "contextSentence": "The boat slowly passed out of our sight."
+    },
+    {
+      "en": "original",
+      "zh": "起初的,独创的,原作的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 69,
+      "contextSentence": "The translation is quite true to the original."
+    },
+    {
+      "en": "medium",
+      "zh": "传播信息的媒介,方法,手段,工具,中等的,中号的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 70,
+      "contextSentence": "It’s a communication medium, not a substance or specific activity."
+    },
+    {
+      "en": "social media",
+      "zh": "社交媒体",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 71,
+      "contextSentence": "I posted this picture on my social media."
+    },
+    {
+      "en": "make it",
+      "zh": "能够出席,准时到达,获得成功",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 72,
+      "contextSentence": "It's hard, but I'm going to make it!"
+    },
+    {
+      "en": "horrible",
+      "zh": "令人震惊的,可恶的,极坏的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 73,
+      "contextSentence": "I just wish we could leave this horrible place."
+    },
+    {
+      "en": "chat",
+      "zh": "聊天,闲聊",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 74,
+      "contextSentence": "Nancy is having a chat with her friends."
+    },
+    {
+      "en": "café",
+      "zh": "咖啡馆,小餐馆",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 75,
+      "contextSentence": "Every day I go to the café and have coffee."
+    },
+    {
+      "en": "recover",
+      "zh": "恢复健康,恢复常态,全额收回,寻回,重新获得,恢复,重新控制",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 76,
+      "contextSentence": "Do you know how to recover a deleted file?"
+    },
+    {
+      "en": "respond",
+      "zh": "回答,回应,作出反应,响应",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 77,
+      "contextSentence": "He didn't respond to my question."
+    },
+    {
+      "en": "loss",
+      "zh": "失去,丧失,亏损,去世,损失",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 78,
+      "contextSentence": "I must make up for the loss."
+    },
+    {
+      "en": "at a loss",
+      "zh": "不知所措,困惑",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 79,
+      "contextSentence": "He was at a loss for an answer."
+    },
+    {
+      "en": "judge",
+      "zh": "评价,（尤指）批评,判断,认为,法官,裁判员",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 80,
+      "contextSentence": "The prisoner was brought before a judge."
+    },
+    {
+      "en": "in the wrong",
+      "zh": "有错,应承担责任",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 81,
+      "contextSentence": "He admitted he was in the wrong."
+    },
+    {
+      "en": "apologize",
+      "zh": "道歉,谢罪",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 82,
+      "contextSentence": "You should apologize to her for being rude."
+    },
+    {
+      "en": "behaviour",
+      "zh": "行为,举止,态度",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 83,
+      "idEn": "behaviour (AmE behavior)",
+      "contextSentence": "The teacher praised our good behaviour."
+    },
+    {
+      "en": "case",
+      "zh": "具体情况,事例,案件,容器",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 84,
+      "contextSentence": "The police will look into the case."
+    },
+    {
+      "en": "in any case",
+      "zh": "无论如何,不管怎样",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 85,
+      "contextSentence": "In any case, we still have time."
+    },
+    {
+      "en": "frank",
+      "zh": "坦率的,直率的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 86,
+      "contextSentence": "Forgive me for being frank. You have erred."
+    },
+    {
+      "en": "definitely",
+      "zh": "肯定,确实,确切地",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 87,
+      "contextSentence": "I can't walk, but I can definitely hobble."
+    },
+    {
+      "en": "trick",
+      "zh": "欺骗,欺诈,诡计,花招,戏法",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 88,
+      "contextSentence": "You're not trying to trick me, are you?"
+    },
+    {
+      "en": "let go of",
+      "zh": "放弃,摒弃,松手,放开",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 89,
+      "contextSentence": "I let go of the rope."
+    },
+    {
+      "en": "ignore",
+      "zh": "忽视,对…不予理会",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 90,
+      "contextSentence": "We need to ignore them and walk away."
+    },
+    {
+      "en": "suffer",
+      "zh": "受苦,受折磨,变差,遭受,蒙受",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 91,
+      "contextSentence": "Learn to suffer if you want to win."
+    },
+    {
+      "en": "misunderstand",
+      "zh": "误解,误会",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 92,
+      "contextSentence": "Better to understand a little than to misunderstand."
+    },
+    {
+      "en": "contact",
+      "zh": "联系,联络",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 93,
+      "contextSentence": "When you arrive in Osaka, please contact me."
+    },
+    {
+      "en": "explode",
+      "zh": "（愤怒等感情）爆发,迸发,爆炸,使爆炸",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 94,
+      "contextSentence": "I feel like my head is going to explode."
+    },
+    {
+      "en": "generous",
+      "zh": "宽宏大量的,仁慈的,慷慨的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 95,
+      "contextSentence": "Thank you so much for your generous donation."
+    },
+    {
+      "en": "count on",
+      "zh": "依赖,依靠,指望",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 96,
+      "contextSentence": "I can always count on you for support."
+    },
+    {
+      "en": "eat away at",
+      "zh": "腐蚀,侵蚀,逐渐破坏",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 97,
+      "contextSentence": "Small lies can eat away at trust."
+    },
+    {
+      "en": "shallow",
+      "zh": "肤浅的,浅薄的,浅的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 98,
+      "contextSentence": "Between you and me, he's a shallow thinker."
+    },
+    {
+      "en": "blog",
+      "zh": "博客,网志",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 99,
+      "contextSentence": "Now just to write my blog and sleep."
+    },
+    {
+      "en": "come between ... and ...",
+      "zh": "损害…之间的关系,离间,妨碍",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 100,
+      "contextSentence": "Never let a small misunderstanding come between you and your friends."
+    },
+    {
+      "en": "in person",
+      "zh": "亲自,亲身",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 101,
+      "contextSentence": "I'm afraid you'll have to go in person."
+    },
+    {
+      "en": "theme",
+      "zh": "主题,主旋律",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 102,
+      "contextSentence": "What is the theme of his latest novel?"
+    },
+    {
+      "en": "slave",
+      "zh": "奴隶",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 103,
+      "contextSentence": "I refuse to be treated like a slave by you."
+    },
+    {
+      "en": "raft",
+      "zh": "木排,筏",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 104,
+      "contextSentence": "The raft was hit by a giant wave."
+    },
+    {
+      "en": "high point",
+      "zh": "最有意思（或最令人愉快、最好）的部分",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 105,
+      "contextSentence": "That was the high point of my day."
+    },
+    {
+      "en": "through thick and thin",
+      "zh": "不顾艰难险阻,同甘共苦",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 106,
+      "contextSentence": "She stayed by his side through thick and thin."
+    },
+    {
+      "en": "opinion",
+      "zh": "意见,看法,（群体的）观点,信仰",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 107,
+      "contextSentence": "All the members made much of her opinion."
+    },
+    {
+      "en": "in one's opinion",
+      "zh": "在某人看来",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 108,
+      "contextSentence": "In my opinion, the book is better than the film."
+    },
+    {
+      "en": "quality",
+      "zh": "品德,素质,质量,特征,优质的,高质量的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 109,
+      "contextSentence": "These products are of the same quality."
+    },
+    {
+      "en": "basis",
+      "zh": "基础,原因,基准",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 110,
+      "contextSentence": "There is no scientific basis for these claims."
+    },
+    {
+      "en": "respect",
+      "zh": "尊重,尊敬,尊敬,敬意,重视",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 111,
+      "contextSentence": "Respect for law is fundamental to our society."
+    },
+    {
+      "en": "get over",
+      "zh": "克服,恢复常态",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 112,
+      "contextSentence": "He helped me to get over the difficulties."
+    },
+    {
+      "en": "efficient",
+      "zh": "效率高的,有功效的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 113,
+      "contextSentence": "These students work hard, but it's not that much efficient."
+    },
+    {
+      "en": "extra",
+      "zh": "额外的,分外的,附加的,额外,另外,特别,格外",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 114,
+      "contextSentence": "You need to pay extra for the batteries."
+    },
+    {
+      "en": "bring out",
+      "zh": "使显现,使表现出",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 115,
+      "contextSentence": "Try to bring out the best in him."
+    },
+    {
+      "en": "measure",
+      "zh": "估量,判定,测量,措施,衡量",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 116,
+      "contextSentence": "There are several ways to measure speed."
+    },
+    {
+      "en": "reflection",
+      "zh": "沉思,反射,映像,反映",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 117,
+      "contextSentence": "I saw my reflection in the window."
+    },
+    {
+      "en": "seek",
+      "zh": "试图,寻找,争取,寻求,寻找",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 224,
+      "contextSentence": "You can always seek advice from a teacher."
+    },
+    {
+      "en": "escape",
+      "zh": "逃脱,躲避,逃跑,避开,避免,被遗忘,逃离,逃脱",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 127,
+      "contextSentence": "It is no use trying to escape."
+    },
+    {
+      "en": "smooth out",
+      "zh": "消除（问题）,克服（困难）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 128,
+      "contextSentence": "We met to smooth out our differences."
+    },
+    {
+      "en": "be meant to do sth",
+      "zh": "注定要做某事,应做某事",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 129,
+      "contextSentence": "This button is meant to open the main menu."
+    },
+    {
+      "en": "benefit",
+      "zh": "优势,益处,成效,使受益,得益于",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 130,
+      "contextSentence": "Doing things in this way has no benefit."
+    },
+    {
+      "en": "comfort",
+      "zh": "宽慰,抚慰,舒服,安慰",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 131,
+      "contextSentence": "His high salary enabled him to live in comfort."
+    },
+    {
+      "en": "joy",
+      "zh": "高兴,愉快,令人高兴的人（或事）,乐趣",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 132,
+      "contextSentence": "When you smile, my heart dances with joy."
+    },
+    {
+      "en": "failure",
+      "zh": "失败,失败的人（或事）,未履行,故障",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 133,
+      "contextSentence": "There seem to be several reasons for his failure."
+    },
+    {
+      "en": "take on",
+      "zh": "呈现,具有",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 134,
+      "contextSentence": "She decided to take on more responsibility."
+    },
+    {
+      "en": "in full measure",
+      "zh": "最大程度地,最大限度地",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 135,
+      "contextSentence": "The team deserved its success in full measure."
+    },
+    {
+      "en": "moment",
+      "zh": "时光,时机,瞬间,某个时刻",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 136,
+      "contextSentence": "At every moment we are ready for anything."
+    },
+    {
+      "en": "indeed",
+      "zh": "其实,实际上,的确,真正地",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 137,
+      "contextSentence": "Indeed, dwarf tossing is an Olympic sport!"
+    },
+    {
+      "en": "well-meaning",
+      "zh": "出于好心的,善意的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 138,
+      "contextSentence": "When well-meaning noobs start giving out advice, expect the end times."
+    },
+    {
+      "en": "recognize",
+      "zh": "承认,意识到,认出,辨别出",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 139,
+      "contextSentence": "I recognize that what he says is the truth."
+    },
+    {
+      "en": "thorough",
+      "zh": "彻底的,全面的,仔细的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 140,
+      "contextSentence": "This house could really use a thorough cleaning."
+    },
+    {
+      "en": "death",
+      "zh": "死,死亡,死亡状态",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 141,
+      "contextSentence": "The story follows a family dealing with the death of a loved one."
+    },
+    {
+      "en": "company",
+      "zh": "陪伴,作伴,公司",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 142,
+      "contextSentence": "The phone company cut me off last month."
+    },
+    {
+      "en": "crowd",
+      "zh": "一伙人,一帮人,人群,挤满,使拥挤,聚集,挤,涌",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 143,
+      "contextSentence": "I all but lost you in the crowd."
+    },
+    {
+      "en": "poet",
+      "zh": "诗人",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 144,
+      "contextSentence": "I think he is something of a poet."
+    },
+    {
+      "en": "admire",
+      "zh": "钦佩,欣赏",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 145,
+      "contextSentence": "She stopped before the mirror to admire herself."
+    },
+    {
+      "en": "wine",
+      "zh": "葡萄酒,果酒",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 3,
+      "idOrder": 146,
+      "contextSentence": "If you like beer, you might like wine."
+    },
+    {
+      "en": "skip",
+      "zh": "不做（应做的事情等）,跳过,蹦蹦跳跳地走,略过",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 147,
+      "contextSentence": "You definitely should not skip this step."
+    },
+    {
+      "en": "yogurt",
+      "zh": "酸奶",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 148,
+      "contextSentence": "This bottle of yogurt is lactose-free."
+    },
+    {
+      "en": "faint",
+      "zh": "昏厥,昏眩的,微弱的,可能性不大的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 149,
+      "contextSentence": "I feel like I'm going to faint."
+    },
+    {
+      "en": "pass out",
+      "zh": "昏迷,失去知觉",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 150,
+      "contextSentence": "The heat made him feel he might pass out."
+    },
+    {
+      "en": "immediately",
+      "zh": "立即,马上,一…就",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 151,
+      "contextSentence": "Wait just a little bit, will be done immediately!"
+    },
+    {
+      "en": "concentrate",
+      "zh": "集中（注意力、思想等）,全神贯注",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 152,
+      "contextSentence": "He tried to concentrate on the letter."
+    },
+    {
+      "en": "sex",
+      "zh": "性别",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 153,
+      "contextSentence": "The form asks for your age and sex."
+    },
+    {
+      "en": "extreme",
+      "zh": "极端的,严重的,极端不同的感情（或境况、行为方式等）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 154,
+      "contextSentence": "Regarding education, he has extreme opinions."
+    },
+    {
+      "en": "slim",
+      "zh": "变苗条,减肥,苗条的,微薄的,小的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 155,
+      "contextSentence": "She has blonde hair and a slim figure."
+    },
+    {
+      "en": "slim down",
+      "zh": "变苗条,减肥",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 156,
+      "contextSentence": "The article warns against trying to slim down too quickly."
+    },
+    {
+      "en": "per cent",
+      "zh": "百分之…",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 157,
+      "contextSentence": "Ten is ten per cent of a hundred."
+    },
+    {
+      "en": "concerned",
+      "zh": "担心的,忧虑的,关注的,关切的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 158,
+      "contextSentence": "He is concerned about his father's illness."
+    },
+    {
+      "en": "effect",
+      "zh": "效果,作用,影响",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 159,
+      "contextSentence": "These issues have no effect on us."
+    },
+    {
+      "en": "side effect",
+      "zh": "副作用",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 160,
+      "contextSentence": "This has visual impairment as a side effect."
+    },
+    {
+      "en": "prove",
+      "zh": "后来被发现是,证明,证实",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 161,
+      "contextSentence": "He believes that he can prove it."
+    },
+    {
+      "en": "slightly",
+      "zh": "稍微,略微",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 162,
+      "contextSentence": "He was slightly injured in a traffic accident."
+    },
+    {
+      "en": "diet",
+      "zh": "日常饮食,节食,节食,进行规定饮食",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 163,
+      "contextSentence": "I'm going on a diet starting tomorrow."
+    },
+    {
+      "en": "nutrition",
+      "zh": "营养",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 164,
+      "contextSentence": "She is careful about her child's nutrition."
+    },
+    {
+      "en": "function",
+      "zh": "起作用,正常工作,运转,作用,功能,职能",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 165,
+      "contextSentence": "The function of the brake is to stop the car."
+    },
+    {
+      "en": "take in",
+      "zh": "摄入,吸收",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 166,
+      "contextSentence": "I needed time to take in the news."
+    },
+    {
+      "en": "energetic",
+      "zh": "精力充沛的,充满活力的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 167,
+      "contextSentence": "He's not as energetic as he used to be."
+    },
+    {
+      "en": "effective",
+      "zh": "有效的,生效的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 168,
+      "contextSentence": "Patience is sometimes the most effective weapon."
+    },
+    {
+      "en": "get into shape",
+      "zh": "强身健体",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 169,
+      "contextSentence": "Tom needs to get into shape."
+    },
+    {
+      "en": "frightened",
+      "zh": "害怕的,惊吓的,受惊的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 170,
+      "contextSentence": "I am not frightened of anything."
+    },
+    {
+      "en": "within",
+      "zh": "在（某段时间）之内,在（某段距离、范围）之内,在…里",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 171,
+      "contextSentence": "I'll be back within a couple of hours."
+    },
+    {
+      "en": "rather",
+      "zh": "相反,而是,相当,更准确地说",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 172,
+      "contextSentence": "Social conditions are going backward rather than forward."
+    },
+    {
+      "en": "aspect",
+      "zh": "方面,层面",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 173,
+      "contextSentence": "Only some students understand that aspect."
     },
     {
       "en": "pressure",
@@ -1808,7 +2501,3400 @@ window.WORD_SNAP_STAGE_LISTS["高一课本单元词汇"] = {
       "pos": "",
       "notes": "",
       "frequency": 0,
-      "contextSentence": "Rubber is not hard: it gives way to pressure."
+      "book": 1,
+      "unit": 4,
+      "idOrder": 225,
+      "contextSentence": "Students sometimes feel pressure before exams."
+    },
+    {
+      "en": "contribute",
+      "zh": "是…的原因之一,捐赠,捐献,增加,添加",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 174,
+      "contextSentence": "And everyone has the ability to contribute."
+    },
+    {
+      "en": "contribute to",
+      "zh": "促成,造成",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 175,
+      "contextSentence": "You can contribute to society in various ways."
+    },
+    {
+      "en": "in the short/long term",
+      "zh": "从短期/长期看",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 176,
+      "contextSentence": "The plan may cost more in the short term."
+    },
+    {
+      "en": "memory",
+      "zh": "记忆力,记性,记忆,回忆",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 177,
+      "contextSentence": "Strawberry juice is good for the memory."
+    },
+    {
+      "en": "attack",
+      "zh": "发作,攻击,抨击,攻击,侵袭,抨击",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 178,
+      "contextSentence": "Attack is the best form of defense."
+    },
+    {
+      "en": "amount",
+      "zh": "数量",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 179,
+      "contextSentence": "I hide the true amount from her."
+    },
+    {
+      "en": "schedule",
+      "zh": "日程安排,工作计划,时间表",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 180,
+      "contextSentence": "It isn't too late to change the schedule."
+    },
+    {
+      "en": "negative",
+      "zh": "消极的,负面的,坏的,有害的,否定的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 181,
+      "contextSentence": "Let go of your negative outlook on life."
+    },
+    {
+      "en": "plastic",
+      "zh": "可塑的,塑料的,塑料",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 182,
+      "contextSentence": "No thank you, I don't need a plastic bag."
+    },
+    {
+      "en": "surgery",
+      "zh": "外科手术",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 183,
+      "contextSentence": "This clinic is doing laser surgery."
+    },
+    {
+      "en": "plastic surgery",
+      "zh": "整形手术,整形外科",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 184,
+      "contextSentence": "Mennad got the idea to get plastic surgery."
+    },
+    {
+      "en": "campus",
+      "zh": "（大学、学院的）校园,校区",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 185,
+      "contextSentence": "I took him to the most expensive restaurant on campus."
+    },
+    {
+      "en": "treatment",
+      "zh": "治疗,对待,待遇,处理",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 186,
+      "contextSentence": "He asked her to give him preferential treatment."
+    },
+    {
+      "en": "guy",
+      "zh": "小伙子,家伙",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 187,
+      "contextSentence": "There's a guy in my yoga class."
+    },
+    {
+      "en": "addition",
+      "zh": "增加,添加,加法",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 188,
+      "contextSentence": "My boy can't do addition properly yet."
+    },
+    {
+      "en": "in addition",
+      "zh": "此外",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 189,
+      "contextSentence": "In addition, she has an artistic flair."
+    },
+    {
+      "en": "saying",
+      "zh": "格言,谚语,警句",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 190,
+      "contextSentence": "He went away without saying a word."
+    },
+    {
+      "en": "hang over",
+      "zh": "使忧心忡忡,担心可能发生",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 191,
+      "contextSentence": "Dark clouds hung over the town all afternoon."
+    },
+    {
+      "en": "jeans",
+      "zh": "牛仔裤",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 192,
+      "contextSentence": "I got a hole in my jeans."
+    },
+    {
+      "en": "male",
+      "zh": "男性的,雄性的,男性,雄性",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 193,
+      "contextSentence": "A male friend of mine called me yesterday."
+    },
+    {
+      "en": "female",
+      "zh": "女性的,雌性的,女性,雌性",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 194,
+      "contextSentence": "I have a male and a female cat."
+    },
+    {
+      "en": "guard against",
+      "zh": "防范,防止,提防",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 195,
+      "contextSentence": "We wear gloves to guard against the cold."
+    },
+    {
+      "en": "beauty",
+      "zh": "美,美丽,美人,美好的东西",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 196,
+      "contextSentence": "She is a woman of great beauty."
+    },
+    {
+      "en": "fight a losing battle",
+      "zh": "打一场无望取胜的仗",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 197,
+      "contextSentence": "Every time you try to separate that kid from his guitar, you fight a losing battle."
+    },
+    {
+      "en": "live up to",
+      "zh": "达到,符合,不辜负",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 198,
+      "contextSentence": "We have a lot to live up to."
+    },
+    {
+      "en": "end up",
+      "zh": "最终成为,最终处于",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 199,
+      "contextSentence": "I never thought we'd end up like this."
+    },
+    {
+      "en": "fashion",
+      "zh": "时尚,时兴,流行款式",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 200,
+      "contextSentence": "This style of hat is now in fashion."
+    },
+    {
+      "en": "shadow",
+      "zh": "阴影,影子,昏暗处,阴暗处",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 201,
+      "contextSentence": "He is afraid of his own shadow."
+    },
+    {
+      "en": "digital",
+      "zh": "数码的,数字的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 202,
+      "contextSentence": "Can I borrow your digital camera tonight?"
+    },
+    {
+      "en": "series",
+      "zh": "一系列,连续",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 203,
+      "contextSentence": "He has just published an interesting series of articles."
+    },
+    {
+      "en": "show off",
+      "zh": "显示,展示,炫耀,卖弄",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 204,
+      "contextSentence": "He wanted to show off his new shoes."
+    },
+    {
+      "en": "external",
+      "zh": "外来的,外在的,外面的,外部的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 205,
+      "contextSentence": "Save it on the external hard drive."
+    },
+    {
+      "en": "strength",
+      "zh": "优势,力气,力量,实力",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 206,
+      "contextSentence": "I don't have the strength to keep trying."
+    },
+    {
+      "en": "talent",
+      "zh": "天资,天赋,人才,天才",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 207,
+      "contextSentence": "He is good at spotting young talent."
+    },
+    {
+      "en": "piano",
+      "zh": "钢琴",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 208,
+      "contextSentence": "My sister takes piano lessons twice a week."
+    },
+    {
+      "en": "take pride in",
+      "zh": "为…自豪,为…骄傲",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 209,
+      "contextSentence": "I choose to take pride in my work."
+    },
+    {
+      "en": "content",
+      "zh": "内容,目录",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 210,
+      "contextSentence": "He is not content with his present salary."
+    },
+    {
+      "en": "individuality",
+      "zh": "个性,个人特征",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 211,
+      "contextSentence": "Individuality is stressed in the Western world."
+    },
+    {
+      "en": "achievement",
+      "zh": "成就,成绩,达到,完成",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 212,
+      "contextSentence": "The moon landing was a monumental achievement."
+    },
+    {
+      "en": "app",
+      "zh": "应用程序,应用软件",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 1,
+      "unit": 4,
+      "idOrder": 213,
+      "contextSentence": "'Stressed' reads 'desserts' backwards. So: bon appétit!"
+    },
+    {
+      "en": "type",
+      "zh": "类型,种类,打字",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "What type of film do you like?"
+    },
+    {
+      "en": "comedy",
+      "zh": "喜剧片,喜剧",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The comedy made us all laugh."
+    },
+    {
+      "en": "documentary",
+      "zh": "纪录片,纪实节目,文件的,纪录的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We watched a documentary about space."
+    },
+    {
+      "en": "fantasy",
+      "zh": "幻想作品,幻想,想象",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "My sister reads fantasy novels."
+    },
+    {
+      "en": "horror",
+      "zh": "恐怖电影（或故事等）,震惊,恐惧",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We chose a comedy instead of a horror film."
+    },
+    {
+      "en": "romance",
+      "zh": "爱情故事,浪漫史,爱情",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Their summer romance began on a train."
+    },
+    {
+      "en": "fiction",
+      "zh": "小说,虚构的事",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Our library has a large fiction section."
+    },
+    {
+      "en": "science fiction",
+      "zh": "科幻电影（或小说等）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "My favourite science fiction film is about time travel."
+    },
+    {
+      "en": "behind the scenes",
+      "zh": "在后台,在幕后",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "A whole team works behind the scenes."
+    },
+    {
+      "en": "actually",
+      "zh": "实际上,事实上",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The snow was actually made of paper."
+    },
+    {
+      "en": "brief",
+      "zh": "简洁的,简单的,短时间的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Give a brief account of the story."
+    },
+    {
+      "en": "familiar",
+      "zh": "熟悉的,常见的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "That voice sounds very familiar."
+    },
+    {
+      "en": "factor",
+      "zh": "因素,要素",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Cost was an important factor in our decision."
+    },
+    {
+      "en": "dinosaur",
+      "zh": "恐龙",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The model dinosaur looked surprisingly real."
+    },
+    {
+      "en": "roar",
+      "zh": "咆哮,吼叫",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We heard the roar of the crowd."
+    },
+    {
+      "en": "sheet",
+      "zh": "一张（纸）,床单,被单,薄片",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Fold the sheet of paper in half."
+    },
+    {
+      "en": "envelope",
+      "zh": "信封",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The envelope contained two tickets."
+    },
+    {
+      "en": "attach",
+      "zh": "认为有重要性,重视,把…固定,附上",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Please attach a photograph to your form."
+    },
+    {
+      "en": "visual",
+      "zh": "视力的,视觉的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The film won a prize for visual effects."
+    },
+    {
+      "en": "frequently",
+      "zh": "频繁地,经常",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We frequently visit the local cinema."
+    },
+    {
+      "en": "studio",
+      "zh": "电影摄影棚,录音室",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The team recorded the music in a studio."
+    },
+    {
+      "en": "enable",
+      "zh": "使能够,使可行",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "These glasses enable me to see clearly."
+    },
+    {
+      "en": "aid",
+      "zh": "帮助,援助",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "They came to the aid of a lost child."
+    },
+    {
+      "en": "prefer",
+      "zh": "较喜欢,更喜欢",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "I prefer films with happy endings."
+    },
+    {
+      "en": "creative",
+      "zh": "创造性的,创作的,有创造力的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "What a creative way to tell a story!"
+    },
+    {
+      "en": "approach",
+      "zh": "方法,接近,靠近,接近,靠近,处理",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Let's try a different approach to the problem."
+    },
+    {
+      "en": "angle",
+      "zh": "角度,立场,观点",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Try taking the photo from another angle."
+    },
+    {
+      "en": "prop",
+      "zh": "道具,支柱,支撑物",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The old clock was a stage prop."
+    },
+    {
+      "en": "revise",
+      "zh": "改变,修改,修订,复习",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We had to revise the ending."
+    },
+    {
+      "en": "historian",
+      "zh": "史学工作者,历史学家",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "A local historian helped us check the facts."
+    },
+    {
+      "en": "ensure",
+      "zh": "保证,确保",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We worked together to ensure everyone was ready."
+    },
+    {
+      "en": "Atlantic",
+      "zh": "大西洋的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Their ship crossed the Atlantic Ocean."
+    },
+    {
+      "en": "ocean",
+      "zh": "大洋,海洋",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The ocean looked silver in the moonlight."
+    },
+    {
+      "en": "not to mention",
+      "zh": "更不用说,且不说",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The film won three awards, not to mention a special prize."
+    },
+    {
+      "en": "lecture",
+      "zh": "讲座,演讲,教训,训斥,开讲座,讲课,指责,训斥",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We attended a lecture on film history."
+    },
+    {
+      "en": "justice",
+      "zh": "公平,公正,公道,合理",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The hero stands for truth and justice."
+    },
+    {
+      "en": "do justice to",
+      "zh": "恰当处理（某人或某事）,公平对待（某人或某事）,给予公正的评价",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The photo cannot do justice to the view."
+    },
+    {
+      "en": "iceberg",
+      "zh": "冰山",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "An iceberg floated past the ship."
+    },
+    {
+      "en": "dragon",
+      "zh": "龙",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The dragon flew over the castle."
+    },
+    {
+      "en": "award",
+      "zh": "奖,奖品,奖金,授予,给予",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "She won an award for her first film."
+    },
+    {
+      "en": "audience",
+      "zh": "观众,听众",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The audience fell silent as the music began."
+    },
+    {
+      "en": "perform",
+      "zh": "表演,工作,运转,表演,做,履行",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We will perform a short play tomorrow."
+    },
+    {
+      "en": "location",
+      "zh": "外景拍摄地,地方,地点",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The film was shot on location in Scotland."
+    },
+    {
+      "en": "in addition to",
+      "zh": "除…以外（还）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We need lights in addition to cameras."
+    },
+    {
+      "en": "martial",
+      "zh": "战争的,军事的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The museum displays objects from China's martial history."
+    },
+    {
+      "en": "martial art",
+      "zh": "武术",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Judo is a martial art from Japan."
+    },
+    {
+      "en": "desert",
+      "zh": "沙漠,荒漠",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The desert gets cold at night."
+    },
+    {
+      "en": "jungle",
+      "zh": "丛林,密林",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The path led deep into the jungle."
+    },
+    {
+      "en": "title",
+      "zh": "名称,标题,称号,职位名称",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Can you remember the title of the film?"
+    },
+    {
+      "en": "adapt",
+      "zh": "改编,改写,使适应,适应",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We plan to adapt the novel for television."
+    },
+    {
+      "en": "regard",
+      "zh": "将…认为,看待,注视",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Many people regard this film as a classic."
+    },
+    {
+      "en": "classic",
+      "zh": "经典作品,名著,经典的,古典的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "This book is a children's classic."
+    },
+    {
+      "en": "super",
+      "zh": "极好的,了不起的,超级的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "You did a super job today!"
+    },
+    {
+      "en": "solution",
+      "zh": "解决方法,处理手段,答案",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We found a simple solution to the problem."
+    },
+    {
+      "en": "onto",
+      "zh": "向,朝",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "She stepped onto the stage."
+    },
+    {
+      "en": "system",
+      "zh": "系统,制度,体制",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The cinema has a new sound system."
+    },
+    {
+      "en": "cure",
+      "zh": "药物,疗法,治疗,治好",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Scientists are working to find a cure."
+    },
+    {
+      "en": "eventually",
+      "zh": "最后,终于",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The rain eventually stopped."
+    },
+    {
+      "en": "typical",
+      "zh": "典型的,有代表性的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "This is a typical scene from the film."
+    },
+    {
+      "en": "fancy",
+      "zh": "复杂的,花哨的,昂贵的,想要,想做,倾慕",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Do you fancy a trip to the cinema?"
+    },
+    {
+      "en": "narrow",
+      "zh": "狭窄的,勉强的,狭隘的,（使）窄小,缩小",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We followed a narrow road through the hills."
+    },
+    {
+      "en": "recommend",
+      "zh": "推荐,举荐,劝告,建议",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Can you recommend a good film?"
+    },
+    {
+      "en": "personality",
+      "zh": "性格,个性,气质",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Each character has a different personality."
+    },
+    {
+      "en": "despite",
+      "zh": "即使,尽管",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We enjoyed the trip despite the rain."
+    },
+    {
+      "en": "major",
+      "zh": "主要的,重要的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Music plays a major role in the film."
+    },
+    {
+      "en": "event",
+      "zh": "事件,活动",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Our next event is a film festival."
+    },
+    {
+      "en": "pull up",
+      "zh": "停车,停止",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "We watched the bus pull up outside."
+    },
+    {
+      "en": "wave",
+      "zh": "挥手,招手,挥舞,海浪,大量涌现",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "She gave us a friendly wave."
+    },
+    {
+      "en": "recollect",
+      "zh": "记起,回忆起",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "I cannot recollect his exact words."
+    },
+    {
+      "en": "recall",
+      "zh": "回想,回忆起",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Do you recall our first visit here?"
+    },
+    {
+      "en": "angel",
+      "zh": "天使,善人",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "The child played an angel in the school play."
+    },
+    {
+      "en": "dandy",
+      "zh": "非常好的,极佳的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Everything worked out just fine and dandy."
+    },
+    {
+      "en": "crooked",
+      "zh": "不直的,弯曲的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "A crooked path led to the cottage."
+    },
+    {
+      "en": "arrow",
+      "zh": "箭,箭头",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "Follow the blue arrow on the map."
+    },
+    {
+      "en": "pea",
+      "zh": "豌豆",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 5,
+      "contextSentence": "A single pea rolled off the plate."
+    },
+    {
+      "en": "soccer",
+      "zh": "〈美〉足球运动",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "We play soccer after school."
+    },
+    {
+      "en": "bat",
+      "zh": "蝙蝠,球棒,球板,用球棒（板）击球",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "He picked up a cricket bat."
+    },
+    {
+      "en": "skydiving",
+      "zh": "跳伞运动",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "My uncle tried skydiving last summer."
+    },
+    {
+      "en": "congratulation",
+      "zh": "祝贺,恭喜,贺辞,恭贺",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "She received a letter of congratulation."
+    },
+    {
+      "en": "assume",
+      "zh": "假定,认为,承担（责任）,就（职）,呈现,显露",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Do not assume that everyone can swim."
+    },
+    {
+      "en": "do wonders",
+      "zh": "创造奇迹,产生神奇作用",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "A little encouragement can do wonders."
+    },
+    {
+      "en": "lung",
+      "zh": "肺",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Exercise can improve lung function."
+    },
+    {
+      "en": "over the long term",
+      "zh": "长期",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Regular exercise pays off over the long term."
+    },
+    {
+      "en": "tend",
+      "zh": "往往会,趋向,照看",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "People tend to sleep better after exercise."
+    },
+    {
+      "en": "immune",
+      "zh": "有免疫力,不受影响的,免除的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Good sleep supports your immune system."
+    },
+    {
+      "en": "disease",
+      "zh": "病,疾病",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "The doctors studied the spread of the disease."
+    },
+    {
+      "en": "moreover",
+      "zh": "此外,而且",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Walking is free and, moreover, good for you."
+    },
+    {
+      "en": "reduce",
+      "zh": "减少,缩小",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "A short walk can reduce stress."
+    },
+    {
+      "en": "routine",
+      "zh": "常规,惯例,常规的,例行的,乏味的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Swimming is part of my daily routine."
+    },
+    {
+      "en": "muscle",
+      "zh": "肌肉,肌",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "I pulled a muscle in my leg."
+    },
+    {
+      "en": "aerobic",
+      "zh": "有氧的,需氧的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Cycling is a form of aerobic exercise."
+    },
+    {
+      "en": "jogging",
+      "zh": "慢跑锻炼",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "We go jogging in the park."
+    },
+    {
+      "en": "skiing",
+      "zh": "滑雪（运动）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "She went skiing for the first time."
+    },
+    {
+      "en": "pull-up",
+      "zh": "引体向上",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "I finally managed my first pull-up."
+    },
+    {
+      "en": "bone",
+      "zh": "骨头,骨",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "He broke a bone in his foot."
+    },
+    {
+      "en": "gymnastics",
+      "zh": "体操,体操训练",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "We practise gymnastics on Fridays."
+    },
+    {
+      "en": "tai chi",
+      "zh": "太极拳,太极",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Grandpa does tai chi every morning."
+    },
+    {
+      "en": "stretch",
+      "zh": "伸展,舒展,拉长,伸出,（使）延伸",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Take a moment to stretch your legs."
+    },
+    {
+      "en": "range",
+      "zh": "（变动或浮动的）范围,界限,区间,一系列",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "These exercises improve your range of motion."
+    },
+    {
+      "en": "movement",
+      "zh": "活动,转动,移动,运动",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Repeat the movement five times."
+    },
+    {
+      "en": "stick with",
+      "zh": "持续,坚持",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Pick a sport you can stick with."
+    },
+    {
+      "en": "petrol",
+      "zh": "汽油",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "The car ran out of petrol."
+    },
+    {
+      "en": "carbohydrate",
+      "zh": "碳水化合物,糖类",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Rice is a good source of carbohydrate."
+    },
+    {
+      "en": "energy",
+      "zh": "能,能量,精力,能源",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Breakfast gives us energy for the day."
+    },
+    {
+      "en": "protein",
+      "zh": "蛋白质",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Eggs are rich in protein."
+    },
+    {
+      "en": "average",
+      "zh": "平均水平,一般水准,平均的,典型的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "We run five kilometres a week on average."
+    },
+    {
+      "en": "throughout",
+      "zh": "自始至终,各处,遍及",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Drink water throughout the day."
+    },
+    {
+      "en": "make up for",
+      "zh": "弥补,补偿",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "We trained on Sunday to make up for lost time."
+    },
+    {
+      "en": "sweat",
+      "zh": "汗水,出汗,流汗",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "He wiped the sweat from his face."
+    },
+    {
+      "en": "injury",
+      "zh": "伤害,损伤",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "A knee injury kept her off the court."
+    },
+    {
+      "en": "prevent",
+      "zh": "阻止,阻碍",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "A warm-up can help prevent injuries."
+    },
+    {
+      "en": "tissue",
+      "zh": "（人、动植物细胞的）组织,（尤指用作手帕的）纸巾,手巾纸",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "The injury damaged the muscle tissue."
+    },
+    {
+      "en": "equipment",
+      "zh": "设备,配备,装备",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Store the sports equipment in this room."
+    },
+    {
+      "en": "lack",
+      "zh": "缺乏,匮乏,短缺,没有,缺乏,不足,短缺",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "A lack of sleep affects concentration."
+    },
+    {
+      "en": "maintain",
+      "zh": "维持,维修,保养",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Try to maintain a steady pace."
+    },
+    {
+      "en": "announce",
+      "zh": "宣布,宣告,通知",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "The coach will announce the results tomorrow."
+    },
+    {
+      "en": "put the finishing touches to",
+      "zh": "对…进行最后的润色或修饰",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "We need to put the finishing touches to our poster."
+    },
+    {
+      "en": "update",
+      "zh": "使现代化,更新,向…提供最新信息,最新消息",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Please update your contact details."
+    },
+    {
+      "en": "in response to",
+      "zh": "对…作出反应,作为对…的回复",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "The timetable changed in response to student feedback."
+    },
+    {
+      "en": "replace",
+      "zh": "用…替换,代替,取代,更换,更新",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "We need to replace the old goalposts."
+    },
+    {
+      "en": "athlete",
+      "zh": "运动员",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "The young athlete trains every day."
+    },
+    {
+      "en": "boxing",
+      "zh": "拳击运动",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "My cousin joined a boxing club."
+    },
+    {
+      "en": "champion",
+      "zh": "冠军,第一名",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "She became the national swimming champion."
+    },
+    {
+      "en": "court",
+      "zh": "球场,法院,法庭,宫廷",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Meet me on the tennis court."
+    },
+    {
+      "en": "under the weather",
+      "zh": "略有不适,不舒服",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "I'm feeling a bit under the weather."
+    },
+    {
+      "en": "plus",
+      "zh": "而且,此外,加,和",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Two plus three equals five."
+    },
+    {
+      "en": "nearby",
+      "zh": "附近的,邻近的,在附近,不远",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "We train at a nearby sports centre."
+    },
+    {
+      "en": "gym",
+      "zh": "健身房,体育馆",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Our school gym opens at eight."
+    },
+    {
+      "en": "partner",
+      "zh": "搭档,同伴,伙伴,合伙人",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "I need a partner for doubles."
+    },
+    {
+      "en": "position",
+      "zh": "处境,位置,姿势,观点,地位",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Hold this position for ten seconds."
+    },
+    {
+      "en": "hesitate",
+      "zh": "犹豫,迟疑",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Please do not hesitate to ask for help."
+    },
+    {
+      "en": "admit",
+      "zh": "承认,招认,准许进入,准许加入",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "I must admit I was nervous."
+    },
+    {
+      "en": "inspire",
+      "zh": "激励,鼓舞,启发思考,使产生（感觉或情感）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Her story will inspire other young athletes."
+    },
+    {
+      "en": "explore",
+      "zh": "探究,探索,勘探,勘察",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "We decided to explore the old town."
+    },
+    {
+      "en": "crane",
+      "zh": "鹤",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "A white crane stood by the lake."
+    },
+    {
+      "en": "rooster",
+      "zh": "雄鸡",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "A rooster woke us at dawn."
+    },
+    {
+      "en": "inspiration",
+      "zh": "灵感,鼓舞人心的人（或事物）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Nature gave the artist inspiration."
+    },
+    {
+      "en": "nowadays",
+      "zh": "现今,现在",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Many people cycle to work nowadays."
+    },
+    {
+      "en": "master",
+      "zh": "大师,能手,主人,精通,掌握,控制",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "It takes time to master this skill."
+    },
+    {
+      "en": "no wonder",
+      "zh": "不足为奇,并不奇怪",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "No wonder you are tired after that race!"
+    },
+    {
+      "en": "imitate",
+      "zh": "模仿,仿效",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Try to imitate the teacher's movements."
+    },
+    {
+      "en": "ache",
+      "zh": "疼痛,隐痛",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "My legs ache after the long walk."
+    },
+    {
+      "en": "satisfaction",
+      "zh": "满意,满足,达到",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Finishing the race gave me great satisfaction."
+    },
+    {
+      "en": "root",
+      "zh": "（使）生根,根,根茎,根源,起因",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "The new plants soon took root."
+    },
+    {
+      "en": "be rooted in",
+      "zh": "起源于",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "These customs are rooted in local history."
+    },
+    {
+      "en": "philosophy",
+      "zh": "哲学",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "She studies philosophy at university."
+    },
+    {
+      "en": "unity",
+      "zh": "统一体,联合体,整体,团结一致,联合,统一",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Playing together builds a sense of unity."
+    },
+    {
+      "en": "exist",
+      "zh": "存在,生活,生存",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Several different styles of tai chi exist."
+    },
+    {
+      "en": "backwards",
+      "zh": "向后,朝反方向",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Take two small steps backwards."
+    },
+    {
+      "en": "breathe",
+      "zh": "呼吸,呼出",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "Remember to breathe slowly and deeply."
+    },
+    {
+      "en": "diagram",
+      "zh": "简图,图解,图表,示意图",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 6,
+      "contextSentence": "The diagram shows how the lungs work."
+    },
+    {
+      "en": "wedding",
+      "zh": "婚礼,结婚庆典",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "We went to my cousin's wedding."
+    },
+    {
+      "en": "ceremony",
+      "zh": "典礼,仪式",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The opening ceremony begins at noon."
+    },
+    {
+      "en": "decorate",
+      "zh": "装饰,点缀,粉刷,油漆",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "We decorate our home with red lanterns."
+    },
+    {
+      "en": "formal",
+      "zh": "（穿着、言语、行为等）适合正式场合的,正规的,庄重的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Guests wore formal clothes to the dinner."
+    },
+    {
+      "en": "tradition",
+      "zh": "传统,传统的信仰（或风俗）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Sharing this meal is a family tradition."
+    },
+    {
+      "en": "bride",
+      "zh": "新娘",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The bride carried white flowers."
+    },
+    {
+      "en": "eye-catching",
+      "zh": "惹人注意的,引人注目的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "She wore an eye-catching red scarf."
+    },
+    {
+      "en": "sari",
+      "zh": "莎丽（南亚妇女裹在身上的长巾）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "My aunt wore a silk sari."
+    },
+    {
+      "en": "custom",
+      "zh": "风俗,习俗,个人习惯,光顾",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "It is a local custom to welcome visitors with tea."
+    },
+    {
+      "en": "impression",
+      "zh": "印象,感想,影响,效果",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The festival left a deep impression on me."
+    },
+    {
+      "en": "bridegroom",
+      "zh": "新郎",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The bridegroom thanked all the guests."
+    },
+    {
+      "en": "entrance",
+      "zh": "进入,出场,入口,进入权,准许加入",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Meet us at the main entrance."
+    },
+    {
+      "en": "anything but",
+      "zh": "决不,根本不",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The celebration was anything but quiet."
+    },
+    {
+      "en": "ordinary",
+      "zh": "普通的,平常的,平庸的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "It was no ordinary evening."
+    },
+    {
+      "en": "romantic",
+      "zh": "浪漫的,爱情的,浪漫主义的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "They enjoyed a romantic dinner by the river."
+    },
+    {
+      "en": "flight",
+      "zh": "班机,航班,航程,飞行",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Our flight arrives at six."
+    },
+    {
+      "en": "occasion",
+      "zh": "特殊场合,盛会,时刻,时机",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "She wore a new dress for the occasion."
+    },
+    {
+      "en": "in the air",
+      "zh": "可感觉到,在传播中",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "There was excitement in the air."
+    },
+    {
+      "en": "merry",
+      "zh": "愉快的,高兴的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "We wish you a merry Christmas."
+    },
+    {
+      "en": "band",
+      "zh": "乐队,乐团,一伙,一帮,带,箍",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "A local band played in the square."
+    },
+    {
+      "en": "costume",
+      "zh": "戏装,装扮用服装",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "She made her own costume for the parade."
+    },
+    {
+      "en": "samba",
+      "zh": "桑巴舞,桑巴舞曲",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The dancers taught us the samba."
+    },
+    {
+      "en": "twist",
+      "zh": "扭转,转动,使弯曲,曲折,转动,转折,曲折处",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Gently twist the lid to open the jar."
+    },
+    {
+      "en": "clap",
+      "zh": "鼓掌,拍手,鼓掌,拍手",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "We began to clap in time to the music."
+    },
+    {
+      "en": "march",
+      "zh": "齐步走,前进,游行示威,游行示威,行进",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The musicians began to march down the street."
+    },
+    {
+      "en": "current",
+      "zh": "水流,潮流,电流,思潮,当前的,通用的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The river has a strong current."
+    },
+    {
+      "en": "beer",
+      "zh": "啤酒",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The shop sells local beer."
+    },
+    {
+      "en": "roast",
+      "zh": "烘,烤,焙（肉等）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "We usually roast potatoes on Sundays."
+    },
+    {
+      "en": "be caught up in",
+      "zh": "被卷入,陷入",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "It was easy to get caught up in the excitement."
+    },
+    {
+      "en": "annual",
+      "zh": "每年的,年度的,一年的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The annual festival attracts many visitors."
+    },
+    {
+      "en": "engine",
+      "zh": "发动机,引擎",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "I heard the engine start."
+    },
+    {
+      "en": "fire engine",
+      "zh": "消防车",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "A red fire engine drove past us."
+    },
+    {
+      "en": "acid",
+      "zh": "酸,酸性的,酸味的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Lemons contain citric acid."
+    },
+    {
+      "en": "stuff",
+      "zh": "东西,物品,活儿,话,填满,装满,把…塞进",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Put your stuff in the cupboard."
+    },
+    {
+      "en": "vehicle",
+      "zh": "交通工具,车辆,手段,工具",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Only one vehicle crossed the bridge."
+    },
+    {
+      "en": "earn",
+      "zh": "赚得,获利,赢得",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "She works on Saturdays to earn extra money."
+    },
+    {
+      "en": "mirror",
+      "zh": "镜子",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "He checked his tie in the mirror."
+    },
+    {
+      "en": "apartment",
+      "zh": "公寓套房",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "They live in a small apartment."
+    },
+    {
+      "en": "hunt",
+      "zh": "寻找,搜寻,打猎,猎杀,追捕",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "We went on a hunt for the missing keys."
+    },
+    {
+      "en": "chain",
+      "zh": "链子,链条,一系列,连锁店,用锁链拴住",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "She wore a silver chain around her neck."
+    },
+    {
+      "en": "pass down",
+      "zh": "使世代相传,流传",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Families pass down stories from one generation to the next."
+    },
+    {
+      "en": "income",
+      "zh": "收入,收益",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Tourism provides income for local families."
+    },
+    {
+      "en": "per",
+      "zh": "每,每一",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Tickets cost five pounds per person."
+    },
+    {
+      "en": "comb",
+      "zh": "梳子,梳理（头发）,梳,梳理,搜寻",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "I keep a comb in my bag."
+    },
+    {
+      "en": "package",
+      "zh": "包,盒,包裹,一套,一揽子,将…包装好,包装",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "A small package arrived this morning."
+    },
+    {
+      "en": "promote",
+      "zh": "促进,推动,促销,提升,晋升",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The festival helps promote local culture."
+    },
+    {
+      "en": "fall on",
+      "zh": "适逢,正当",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Does your birthday fall on a weekend this year?"
+    },
+    {
+      "en": "lunar",
+      "zh": "月亮的,月球的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The festival follows the lunar calendar."
+    },
+    {
+      "en": "observe",
+      "zh": "遵守,注意到,观察,庆祝",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Many families observe this tradition every year."
+    },
+    {
+      "en": "nation",
+      "zh": "民族,国家,国民",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "People across the nation celebrated together."
+    },
+    {
+      "en": "honour",
+      "zh": "尊敬,尊重,荣幸,荣誉,尊重,尊敬,给予表扬,信守",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "We honour those who helped our community."
+    },
+    {
+      "en": "in honour of",
+      "zh": "为向…表示敬意",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "They held a concert in honour of their teacher."
+    },
+    {
+      "en": "generation",
+      "zh": "一代人,代,一代,产生",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "My grandparents belong to a different generation."
+    },
+    {
+      "en": "source",
+      "zh": "来源,起源,源头",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The river is our main source of water."
+    },
+    {
+      "en": "identity",
+      "zh": "特性,身份",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Language is part of our cultural identity."
+    },
+    {
+      "en": "previous",
+      "zh": "先前的,以往的,稍前的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "We met at the previous festival."
+    },
+    {
+      "en": "duty",
+      "zh": "责任,义务,上班,值班,职责,税",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "It is our duty to protect these buildings."
+    },
+    {
+      "en": "precious",
+      "zh": "宝贵的,珍贵的,珍奇的,珍稀的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Time with family is precious."
+    },
+    {
+      "en": "eve",
+      "zh": "前夜,前夕",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "We gathered on the eve of the festival."
+    },
+    {
+      "en": "china",
+      "zh": "瓷,瓷器",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Grandma keeps her best china in a cupboard."
+    },
+    {
+      "en": "plate",
+      "zh": "盘子,碟子,板块,车牌",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "She put a slice of cake on my plate."
+    },
+    {
+      "en": "sort",
+      "zh": "种类,类别,整理,分类,妥善处理",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "What sort of music do you like?"
+    },
+    {
+      "en": "pork",
+      "zh": "猪肉",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "These dumplings are filled with pork."
+    },
+    {
+      "en": "bite",
+      "zh": "（咬下的）一口,咬,咬伤,咬,叮",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "He took a bite of the apple."
+    },
+    {
+      "en": "select",
+      "zh": "选择,挑选",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Please select a date for your visit."
+    },
+    {
+      "en": "settle",
+      "zh": "定居,结束,解决,决定,使处于舒适的位置",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "They decided to settle near the coast."
+    },
+    {
+      "en": "convenient",
+      "zh": "方便的,省事的,便利的,实用的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Is Friday convenient for you?"
+    },
+    {
+      "en": "neat",
+      "zh": "整洁的,整齐的,有条理的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "She keeps her room neat and tidy."
+    },
+    {
+      "en": "couplet",
+      "zh": "对联,对句",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "He wrote a couplet on red paper."
+    },
+    {
+      "en": "represent",
+      "zh": "代表,为…代言,体现",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The colours represent peace and hope."
+    },
+    {
+      "en": "midnight",
+      "zh": "午夜,子夜",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The bells rang at midnight."
+    },
+    {
+      "en": "snack",
+      "zh": "点心,小吃",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "We stopped for a quick snack."
+    },
+    {
+      "en": "set off",
+      "zh": "使爆炸",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "The festival organisers set off fireworks by the river."
+    },
+    {
+      "en": "firecracker",
+      "zh": "鞭炮,爆竹",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "A firecracker went off in the distance."
+    },
+    {
+      "en": "firework",
+      "zh": "烟火,烟花",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "A bright firework lit up the sky."
+    },
+    {
+      "en": "fortune",
+      "zh": "机会,运气,巨款,命运",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Red is a symbol of good fortune."
+    },
+    {
+      "en": "lantern",
+      "zh": "灯笼,提灯",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "A paper lantern hung above the door."
+    },
+    {
+      "en": "riddle",
+      "zh": "谜,谜语",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "Can you solve this lantern riddle?"
+    },
+    {
+      "en": "willow",
+      "zh": "柳,柳树",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "A willow grows beside the pond."
+    },
+    {
+      "en": "creep",
+      "zh": "渐渐出现",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "I felt a little doubt creep in."
+    },
+    {
+      "en": "tear",
+      "zh": "眼泪,泪珠,撕裂,撕碎",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "A tear rolled down her cheek."
+    },
+    {
+      "en": "sleeve",
+      "zh": "袖子",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 7,
+      "contextSentence": "There was ink on my sleeve."
+    },
+    {
+      "en": "devote oneself to",
+      "zh": "致力,专心,献身",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "She decided to devote herself to writing."
+    },
+    {
+      "en": "earnest",
+      "zh": "非常认真的,诚实的,真诚的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "He made an earnest attempt to help."
+    },
+    {
+      "en": "butterfly",
+      "zh": "蝴蝶",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "A butterfly landed on the page."
+    },
+    {
+      "en": "literature",
+      "zh": "文学,文学作品",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "We study English literature on Fridays."
+    },
+    {
+      "en": "shell",
+      "zh": "贝壳,壳",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "She found a beautiful shell on the beach."
+    },
+    {
+      "en": "in store (for sb)",
+      "zh": "即将发生（在某人身上）,等待着（某人）",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "What does the future have in store for us?"
+    },
+    {
+      "en": "appeal",
+      "zh": "有吸引力,申诉,呼吁,吸引力,申诉,呼吁",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Adventure stories appeal to many young readers."
+    },
+    {
+      "en": "determine",
+      "zh": "确定,支配,决心,决心",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The judges will determine the winner."
+    },
+    {
+      "en": "significant",
+      "zh": "有重要意义的,显著的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "This discovery was a significant step forward."
+    },
+    {
+      "en": "description",
+      "zh": "描述,形容,说明",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The book opens with a description of the sea."
+    },
+    {
+      "en": "sensitive",
+      "zh": "感觉敏锐的,体贴的,敏感的,灵敏的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Her ears are sensitive to sound."
+    },
+    {
+      "en": "soul",
+      "zh": "灵魂,心性,内心",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Music can touch the soul."
+    },
+    {
+      "en": "reflect",
+      "zh": "反映,显示,映出（影像）,反射（声、光、热等）,沉思",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The stories reflect life in a small town."
+    },
+    {
+      "en": "capable",
+      "zh": "有能力,有才能,能力强的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "You are capable of doing great things."
+    },
+    {
+      "en": "awaken",
+      "zh": "唤起,被唤起,（使）醒来",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "A good story can awaken our imagination."
+    },
+    {
+      "en": "launch",
+      "zh": "使（船）下水,开始从事,发动",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "We plan to launch a reading club."
+    },
+    {
+      "en": "permanence",
+      "zh": "永久,持久性",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The stone walls give the house a sense of permanence."
+    },
+    {
+      "en": "contain",
+      "zh": "包含,含有,容纳",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "These letters contain important information."
+    },
+    {
+      "en": "element",
+      "zh": "要素,基本部分",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Surprise is a key element of the story."
+    },
+    {
+      "en": "universal",
+      "zh": "普遍的,共同的,普遍存在的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The desire for friendship is universal."
+    },
+    {
+      "en": "summary",
+      "zh": "总结,概括,概要",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Write a short summary of the story."
+    },
+    {
+      "en": "in summary",
+      "zh": "总的来说",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "In summary, the play was a great success."
+    },
+    {
+      "en": "feature",
+      "zh": "特色,特征,以…为特色,是…的特征",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The garden is the main feature of the house."
+    },
+    {
+      "en": "author",
+      "zh": "作者,作家",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The author visited our school last week."
+    },
+    {
+      "en": "therefore",
+      "zh": "因此,所以",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "We missed the bus and therefore arrived late."
+    },
+    {
+      "en": "issue",
+      "zh": "重要议题,争论的问题,问题,担忧,（报刊）一期,宣布,公布",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The story raises an important issue."
+    },
+    {
+      "en": "novel",
+      "zh": "（长篇）小说",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "She finished her first novel at twenty."
+    },
+    {
+      "en": "draw on",
+      "zh": "凭借,利用",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Writers often draw on their own experiences."
+    },
+    {
+      "en": "upper",
+      "zh": "上部的,上面的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The library is on the upper floor."
+    },
+    {
+      "en": "gap",
+      "zh": "差距,间隙",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "There is a gap between the two buildings."
+    },
+    {
+      "en": "context",
+      "zh": "（事情发生的）背景,环境,来龙去脉,上下文,语境",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Read the whole paragraph to understand the context."
+    },
+    {
+      "en": "specific",
+      "zh": "特定的,明确的,具体的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Can you give a specific example?"
+    },
+    {
+      "en": "ought to",
+      "zh": "应该,应当",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "We ought to return these books today."
+    },
+    {
+      "en": "particular",
+      "zh": "特别的,格外的,特指的,挑剔的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "I have no particular plan for Sunday."
+    },
+    {
+      "en": "in particular",
+      "zh": "尤其,特别",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "One poem in particular caught my attention."
+    },
+    {
+      "en": "topic",
+      "zh": "话题,题目,标题",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "We chose friendship as our topic."
+    },
+    {
+      "en": "collection",
+      "zh": "（同类）收藏品,作品集,募捐",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "She owns a collection of short stories."
+    },
+    {
+      "en": "section",
+      "zh": "部分,部门,部件,散件",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Look in the history section of the library."
+    },
+    {
+      "en": "mean",
+      "zh": "吝啬的,小气的,不善良的,刻薄的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "It was mean of him to laugh at her."
+    },
+    {
+      "en": "transport",
+      "zh": "运输,运送,交通运输系统,交通车辆,运输",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Most students use public transport."
+    },
+    {
+      "en": "turkey",
+      "zh": "火鸡,火鸡肉",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "We had roast turkey for dinner."
+    },
+    {
+      "en": "generosity",
+      "zh": "慷慨,大方,宽宏大量",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Thank you for your kindness and generosity."
+    },
+    {
+      "en": "chapter",
+      "zh": "章节,篇章",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The final chapter surprised me."
+    },
+    {
+      "en": "poetry",
+      "zh": "诗集,诗歌",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "She loves reading poetry aloud."
+    },
+    {
+      "en": "stage",
+      "zh": "舞台,阶段,步骤,上演,举办",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The actors walked onto the stage."
+    },
+    {
+      "en": "autobiography",
+      "zh": "自传",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The singer wrote an autobiography."
+    },
+    {
+      "en": "biography",
+      "zh": "传记,传记作品",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "I borrowed a biography of a famous writer."
+    },
+    {
+      "en": "extremely",
+      "zh": "极其,非常,极端",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The ending was extremely moving."
+    },
+    {
+      "en": "destroy",
+      "zh": "摧毁,毁灭,破坏",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "A storm could destroy the little boat."
+    },
+    {
+      "en": "defeat",
+      "zh": "击败,战胜,失败,战败,击败",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Our team managed to defeat the champions."
+    },
+    {
+      "en": "attempt",
+      "zh": "努力,尝试,试图",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "His first attempt ended in failure."
+    },
+    {
+      "en": "straighten",
+      "zh": "挺直,（使）变直,变正",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "He stopped to straighten his back."
+    },
+    {
+      "en": "strain",
+      "zh": "用劲,使力,压力,拉力,重负",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Reading small print can strain your eyes."
+    },
+    {
+      "en": "alongside",
+      "zh": "在…旁边,与…一起",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "A narrow path runs alongside the river."
+    },
+    {
+      "en": "accomplish",
+      "zh": "完成",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "We can accomplish more together."
+    },
+    {
+      "en": "noble",
+      "zh": "贵族的,高贵的,崇高的,宏伟的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Helping others is a noble aim."
+    },
+    {
+      "en": "confused",
+      "zh": "糊涂的,迷惑的,不清楚的,混乱的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "I was confused by the ending."
+    },
+    {
+      "en": "clear up",
+      "zh": "（头脑）清醒,使整洁,清理",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "Let's clear up the room before we leave."
+    },
+    {
+      "en": "be on the point of doing sth",
+      "zh": "正要做某事",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "I was on the point of leaving when the phone rang."
+    },
+    {
+      "en": "weave",
+      "zh": "迂回行进,穿行,编",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "We watched the boats weave through the harbour."
+    },
+    {
+      "en": "mushy",
+      "zh": "糊状的,软而稠的",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "The apples became soft and mushy."
+    },
+    {
+      "en": "flash",
+      "zh": "闪光,闪现,（使）闪光,（使）闪现",
+      "pos": "",
+      "notes": "",
+      "frequency": 0,
+      "book": 2,
+      "unit": 8,
+      "contextSentence": "A flash of lightning lit up the sky."
     }
   ]
 };

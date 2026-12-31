@@ -31,6 +31,30 @@
     return Boolean(record?.seen > 0 && Number(record.nextReviewAt || 0) > 0 && Number(record.nextReviewAt) <= now);
   }
 
+  function getRetrievability(record, now = Date.now()) {
+    if (!record || Number(record.seen || 0) <= 0) return 0;
+    if (adaptiveScheduler && FsrsLib && record.fsrsCard) {
+      try {
+        const card = hydrateFsrsCard(record.fsrsCard, now);
+        return clamp(Number(adaptiveScheduler.get_retrievability(card, new Date(now), false)), 0, 1);
+      } catch {
+        // Older records can contain incomplete cards. The fallback below keeps them schedulable.
+      }
+    }
+    const last = Number(record.lastReviewedAt || record.lastSeenAt || 0);
+    if (!last && Number.isFinite(Number(record.retrievability)) && Number(record.retrievability) > 0) {
+      return clamp(Number(record.retrievability), 0, 1);
+    }
+    const stabilityDays = Math.max(1, Number(record.fsrsCard?.stability || REVIEW_INTERVAL_DAYS[record.reviewStep] || 1));
+    if (!last) return 0;
+    const elapsedDays = Math.max(0, (now - last) / DAY_MS);
+    return clamp(Math.exp(-elapsedDays / (stabilityDays * 1.25)), 0, 1);
+  }
+
+  function getForgettingRisk(record, now = Date.now()) {
+    return Number(record?.seen || 0) > 0 ? clamp(1 - getRetrievability(record, now), 0, 1) : 0;
+  }
+
   function isSevenDayEligible(record, now = Date.now()) {
     return Boolean(
       Number(record?.firstLearnedAt || 0) > 0
@@ -68,7 +92,8 @@
     const sevenDayBoost = isSevenDayEligible(record, now) ? 1_000_000_000 : 0;
     const overdue = Math.max(0, now - Number(record.nextReviewAt || now));
     const weakBoost = (Number(record.wrong || 0) * 10 + Number(record.slow || 0) * 5) * HOUR_MS;
-    return sevenDayBoost + overdue + weakBoost + stableHash(`${seed}:${word.id}`) % HOUR_MS;
+    const riskBoost = getForgettingRisk(record, now) * 14 * DAY_MS;
+    return sevenDayBoost + riskBoost + overdue + weakBoost + stableHash(`${seed}:${word.id}`) % HOUR_MS;
   }
 
   function sortedDueWords(words, records, now) {
@@ -76,7 +101,7 @@
     return uniqueWords(words)
       .filter((word) => {
         const record = recordFor(records, word.id);
-        return isDueRecord(record, now) || isSevenDayEligible(record, now);
+        return isDueRecord(record, now) || getForgettingRisk(record, now) >= 0.7 || isSevenDayEligible(record, now);
       })
       .sort((left, right) => duePriority(right, records, now, seed) - duePriority(left, records, now, seed));
   }
@@ -94,9 +119,12 @@
     const dueWords = sortedDueWords(words, records, now);
     const selectedDue = dueWords.slice(0, limit);
     const newWords = sortedNewWords(words, records, now);
+    if (options.ordered) newWords.sort((a, b) => a.order - b.order);
     const selectedNew = newWords.slice(0, Math.max(0, limit - selectedDue.length));
+    const selected = [...selectedDue, ...selectedNew];
+    if (options.ordered) selected.sort((a, b) => a.order - b.order);
     return {
-      wordIds: [...selectedDue, ...selectedNew].map((word) => word.id),
+      wordIds: selected.map((word) => word.id),
       dueWordIds: selectedDue.map((word) => word.id),
       newWordIds: selectedNew.map((word) => word.id),
       dueCount: selectedDue.length,
@@ -270,12 +298,43 @@
       schedule = applyLegacyLearningResult(previous, result, now);
     }
 
-    return {
+    const nextRecord = {
       firstLearnedAt,
       ...schedule,
       sevenDayTestedAt: sevenDayDue ? now : Number(previous.sevenDayTestedAt || 0),
       sevenDayCorrect: sevenDayDue ? correct : Boolean(previous.sevenDayCorrect),
       sevenDayTestMode: sevenDayDue ? String(result.mode || "") : String(previous.sevenDayTestMode || "")
+    };
+    nextRecord.retrievability = correct
+      ? getRetrievability({ ...previous, ...nextRecord, lastReviewedAt: now, seen: Number(previous.seen || 0) + 1 }, now)
+      : 0.15;
+    nextRecord.forgettingRisk = clamp(1 - nextRecord.retrievability, 0, 1);
+    nextRecord.memoryState = nextRecord.forgettingRisk >= 0.7 ? "at-risk" : nextRecord.forgettingRisk >= 0.4 ? "review" : "stable";
+    return nextRecord;
+  }
+
+  function getLearningMetrics(words, records, now = Date.now()) {
+    const rows = uniqueWords(words).map((word) => ({ word, record: recordFor(records, word.id) })).filter(({ record }) => record);
+    const seenWords = rows.filter(({ record }) => Number(record.seen || 0) > 0);
+    const mastered = seenWords.filter(({ record }) => Number(record.mastery || 0) >= 80 && getForgettingRisk(record, now) < 0.4).length;
+    const risks = seenWords.map(({ record }) => getForgettingRisk(record, now));
+    const today = dateKey(now);
+    const currentWrong = seenWords.reduce((sum, { record }) => sum + (record.daily?.date === today ? Number(record.daily.wrong || 0) : 0), 0);
+    const weekStart = now - 7 * DAY_MS;
+    const previousStart = now - 14 * DAY_MS;
+    const countWrongSince = (from, to) => seenWords.reduce((sum, { record }) => sum + (record.history || []).filter((item) => item.at >= from && item.at < to && !item.correct).length, 0);
+    const previousWrong = countWrongSince(previousStart, weekStart);
+    const recentWrong = countWrongSince(weekStart, now + 1);
+    const wrongTrend = previousWrong ? Math.round(((recentWrong - previousWrong) / previousWrong) * 100) : (recentWrong ? 100 : 0);
+    return {
+      seenWords: seenWords.length,
+      mastered,
+      masteryRate: seenWords.length ? Math.round((mastered / seenWords.length) * 100) : 0,
+      forgettingRate: risks.length ? Math.round((risks.reduce((sum, value) => sum + value, 0) / risks.length) * 100) : 0,
+      currentWrong,
+      previousWrong,
+      recentWrong,
+      wrongTrend
     };
   }
 
@@ -326,12 +385,15 @@
     ratingForResult,
     dateKey,
     isDueRecord,
+    getRetrievability,
+    getForgettingRisk,
     isSevenDayEligible,
     planDailyTask,
     resizeDailyTask,
     getDueReviewWordIds,
     creditDailyTask,
     applyLearningResult,
+    getLearningMetrics,
     getSevenDayRetentionStats,
     getTodayStageCompletion
   };

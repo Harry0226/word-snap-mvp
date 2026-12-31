@@ -53,6 +53,99 @@
     els.importStatus.hidden = !text;
   }
 
+  const MAX_IMPORT_ROWS = 20000;
+  const MAX_IMPORT_BYTES = 25 * 1024 * 1024;
+
+  function importText(value, fallback = "", maxLength = 4000) {
+    const text = typeof value === "string" ? value : String(value ?? fallback);
+    return text.trim().slice(0, maxLength);
+  }
+
+  function importInteger(value, fallback = 0, min = 0, max = Number.MAX_SAFE_INTEGER) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return fallback;
+    return Math.min(max, Math.max(min, Math.round(number)));
+  }
+
+  function sanitizeImportedWord(value) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    const id = importText(value.id, "", 180);
+    const en = importText(value.en, "", 120);
+    if (!id || !en) return null;
+    const grade = importText(value.grade, "自定义词库", 120) || "自定义词库";
+    const goals = Array.isArray(value.goals)
+      ? value.goals.map((goal) => importText(goal, "", 120)).filter(Boolean).slice(0, 20)
+      : [];
+    return {
+      ...value,
+      id,
+      en,
+      zh: importText(value.zh, "待补充中文", 2000) || "待补充中文",
+      pos: importText(value.pos, "", 120),
+      notes: importText(value.notes, "", 4000),
+      grade,
+      goals: goals.length ? goals : [grade],
+      source: importText(value.source, "自定义词库", 160) || "自定义词库",
+      sourceType: value.sourceType === "builtin" ? "builtin" : "custom",
+      frequency: importInteger(value.frequency, 0, 0, 1000000000),
+      createdAt: importInteger(value.createdAt, 0),
+      order: importInteger(value.order, 0, 0, 1000000000),
+      fixedMode: importText(value.fixedMode, "", 80),
+      promptText: importText(value.promptText, "", 500),
+      promptLabel: importText(value.promptLabel, "", 120),
+      answerText: importText(value.answerText, "", 500),
+      answerFeedback: importText(value.answerFeedback, "", 2000),
+      contextSentence: importText(value.contextSentence, "", 2000)
+    };
+  }
+
+  function sanitizeImportedRecord(value) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    const wordId = importText(value.wordId, "", 180);
+    if (!wordId) return null;
+    return {
+      ...value,
+      wordId,
+      seen: importInteger(value.seen, 0, 0, 1000000000),
+      correct: importInteger(value.correct, 0, 0, 1000000000),
+      wrong: importInteger(value.wrong, 0, 0, 1000000000),
+      fast: importInteger(value.fast, 0, 0, 1000000000),
+      slow: importInteger(value.slow, 0, 0, 1000000000),
+      mastery: importInteger(value.mastery, 0, 0, 100),
+      lastSeenAt: importInteger(value.lastSeenAt, 0),
+      nextReviewAt: importInteger(value.nextReviewAt, 0),
+      firstLearnedAt: importInteger(value.firstLearnedAt, 0),
+      reviewStep: importInteger(value.reviewStep, -1, -1, 1000),
+      fsrsCard: value.fsrsCard && typeof value.fsrsCard === "object" && !Array.isArray(value.fsrsCard)
+        ? value.fsrsCard
+        : null,
+      sevenDayTestedAt: importInteger(value.sevenDayTestedAt, 0),
+      sevenDayCorrect: Boolean(value.sevenDayCorrect),
+      sevenDayTestMode: importText(value.sevenDayTestMode, "", 80)
+    };
+  }
+
+  function sanitizeImportPayload(data) {
+    const payload = data && typeof data === "object" && !Array.isArray(data) ? data : {};
+    const rawWords = Array.isArray(payload.words) ? payload.words : [];
+    const rawRecords = Array.isArray(payload.records) ? payload.records : [];
+    const words = [];
+    const wordIds = new Set();
+    rawWords.slice(0, MAX_IMPORT_ROWS).forEach((value) => {
+      const word = sanitizeImportedWord(value);
+      if (!word || wordIds.has(word.id)) return;
+      wordIds.add(word.id);
+      words.push(word);
+    });
+    const records = rawRecords.slice(0, MAX_IMPORT_ROWS).map(sanitizeImportedRecord).filter(Boolean);
+    return {
+      words,
+      records,
+      droppedWords: rawWords.length - words.length,
+      droppedRecords: rawRecords.length - records.length
+    };
+  }
+
   function renderReviewRows(state, els) {
     els.reviewBody.innerHTML = "";
     state.reviewRows.forEach((row, index) => {
@@ -107,8 +200,9 @@
     await loadState();
   }
 
-  async function exportData(state) {
-    const payload = { version: 2, exportedAt: new Date().toISOString(), words: state.words, records: [...state.records.values()] };
+  async function exportData(state, storage) {
+    const payload = { version: 2, exportedAt: new Date().toISOString(), words: await storage.getAll(state.db, "words"), records: [...state.records.values()] };
+    if (window.WordSnapAndroid) return window.WordSnapAndroid.saveJson(JSON.stringify(payload), false);
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -119,22 +213,42 @@
   }
 
   async function importData(file, ctx) {
-    const { state, els, putBatch, loadState } = ctx;
-    const data = JSON.parse(await file.text());
-    const words = Array.isArray(data.words) ? data.words : [];
-    const records = Array.isArray(data.records) ? data.records : [];
-    const existingIds = new Set(state.words.map((w) => w.id));
-    const conflictCount = words.filter((w) => existingIds.has(w.id)).length;
-    if (conflictCount > 0 && !confirm(`导入的词库中有 ${conflictCount} 个词与已有词库 ID 重复，将被覆盖。确定继续？`)) return;
-    await putBatch("words", words);
-    await putBatch("records", records);
+    const { state, els, putBatch, loadState, ensureStageLoaded, STAGES, storage, archiveWord, mergeBackupRecord } = ctx;
+    if (file.size > MAX_IMPORT_BYTES) {
+      setImportStatus(els, "导入文件超过 25 MB，已拒绝处理。");
+      return;
+    }
+    let data;
+    try {
+      data = JSON.parse(await file.text());
+    } catch {
+      setImportStatus(els, "导入文件不是有效的 JSON。");
+      return;
+    }
+    const { words, records, droppedWords, droppedRecords } = sanitizeImportPayload(data);
+    const getAll = (store) => storage.getAll(state.db, store);
+    // 导入旧备份时沿用新版词义与分组，只恢复缺少的历史词。旧快照不能覆盖更新的答题记录。
+    const stages = new Set(words.filter((word) => word.sourceType === "builtin" && STAGES.includes(word.grade))
+      .map((word) => word.grade));
+    await Promise.all([...stages].map(ensureStageLoaded));
+    const existing = new Map((await getAll("words")).map((word) => [word.id, word]));
+    const conflictCount = words.filter((word) => word.sourceType === "custom" && existing.get(word.id)?.sourceType === "custom").length;
+    if (conflictCount && !confirm(`有 ${conflictCount} 个自定义词会被覆盖，确定继续？`)) return;
+    const imported = words.filter((word) => existing.get(word.id)?.sourceType !== "builtin")
+      .map((word) => word.sourceType === "builtin" ? archiveWord(word) : word);
+    await putBatch("words", imported);
+    const current = new Map((await getAll("records")).map((record) => [record.wordId, record]));
+    const restored = records.map((record) => mergeBackupRecord(current.get(record.wordId), record));
+    await putBatch("records", restored);
     await loadState();
-    setImportStatus(els, `已导入 ${words.length} 个词、${records.length} 条记录。${conflictCount > 0 ? `（覆盖 ${conflictCount} 条）` : ""}`);
+    const dropped = droppedWords + droppedRecords;
+    setImportStatus(els, `已导入 ${imported.length} 个词、合并 ${records.length} 条练习记录。${dropped ? `（忽略 ${dropped} 条无效数据）` : ""}`);
   }
 
-  function renderDecks(state, els) {
+  function renderDecks(state, els, stageLabel) {
     const groups = new Map();
     state.words.forEach((word) => {
+      if (word.archived) return;
       const key = `${word.sourceType}|${word.source}|${word.grade}`;
       if (!groups.has(key)) groups.set(key, { ...word, count: 0 });
       groups.get(key).count += 1;
@@ -147,7 +261,7 @@
       <div class="deck-card">
         <div class="deck-card-main">
           <strong>${escapeHtml(deck.source)}</strong>
-          <span class="meta">${escapeHtml(deck.grade)}</span>
+          <span class="meta">${escapeHtml(stageLabel(deck.grade))}</span>
         </div>
         <div class="deck-card-aside">
           <span class="deck-count">${deck.count} 词</span>
@@ -157,38 +271,10 @@
     `).join("");
   }
 
-  function renderWeakList(ctx) {
-    const { state, els, isWrongWord, isSlowWord, priorityScore, getRecord } = ctx;
-    els.weakFilterBtns.forEach((button) => {
-      button.classList.toggle("active", button.dataset.weakFilter === state.weakFilter);
-    });
-    const isTarget = state.weakFilter === "slow" ? isSlowWord : isWrongWord;
-    const label = state.weakFilter === "slow" ? "慢词" : "错词";
-    const words = state.words.filter(isTarget).sort((a, b) => priorityScore(b) - priorityScore(a)).slice(0, 120);
-    if (!words.length) {
-      els.weakList.innerHTML = `<p class='empty-state'>暂无${label}</p>`;
-      return;
-    }
-    els.weakList.innerHTML = words.map((word) => {
-      const record = getRecord(word.id);
-      const countText = state.weakFilter === "slow" ? `慢 ${record.slow}` : `错 ${record.wrong}`;
-      return `<div class="word-chip">
-        <div class="word-chip-head">
-          <strong>${escapeHtml(word.en)}</strong>
-          <span class="word-chip-badge">${countText}</span>
-        </div>
-        <span class="word-chip-zh">${escapeHtml(word.zh)}</span>
-        <span class="word-chip-meta">${escapeHtml(word.grade)} · 掌握 ${record.mastery}%</span>
-      </div>`;
-    }).join("");
-  }
-
   function renderReport(ctx) {
-    const { state, els, STAGES, stageMatches, priorityScore, percent } = ctx;
+    const { state, els, STAGES, stageMatches, priorityScore, percent, getDailyDateKey, stageLabel } = ctx;
     const now = Date.now();
-    const todayStart = new Date();
-    todayStart.setHours(0, 0, 0, 0);
-    const todayTs = todayStart.getTime();
+    const today = getDailyDateKey();
     const stageStats = new Map();
     STAGES.forEach((stage) => stageStats.set(stage, { stage, total: 0, practiced: 0, mastered: 0 }));
     let due = 0;
@@ -210,9 +296,9 @@
         if (record.nextReviewAt <= now) due += 1;
         seenWords.push(word);
       }
-      if (record.lastSeenAt >= todayTs) {
-        todaySeen += record.seen;
-        todayCorrect += record.correct;
+      if (record.daily?.date === today) {
+        todaySeen += record.daily.seen;
+        todayCorrect += record.daily.correct;
       }
     }
     const byStage = [...stageStats.values()].filter((item) => item.total > 0);
@@ -235,7 +321,7 @@
           const pct = item.total ? Math.round((item.practiced / item.total) * 100) : 0;
           return `<div class="report-stage-row">
             <div class="report-stage-info">
-              <strong>${escapeHtml(item.stage)}</strong>
+              <strong>${escapeHtml(stageLabel(item.stage))}</strong>
               <span>${item.practiced}/${item.total} 已练 · ${item.mastered} 已掌握</span>
             </div>
             <div class="report-stage-bar"><div style="width:${pct}%"></div></div>
@@ -249,7 +335,7 @@
   }
 
   function bindDecksEvents(ctx) {
-    const { state, els, storage, loadState, switchView, startSession, resetStreak, renderWeakListFn } = ctx;
+    const { state, els, storage, loadState, resetStreak } = ctx;
     els.parseTextBtn.addEventListener("click", () => {
       state.reviewRows = parseWordsFromText(els.textImport.value);
       if (!state.reviewRows.length) state.reviewRows = [{ en: "", zh: "", pos: "", notes: "" }];
@@ -281,23 +367,12 @@
       await resetStreak("train", els.stageSelect.value);
       await loadState();
     });
-    els.exportBtn.addEventListener("click", () => exportData(state));
+    els.exportBtn.addEventListener("click", () => exportData(state, storage));
     els.importJson.addEventListener("change", () => {
       const file = els.importJson.files?.[0];
-      if (file) importData(file, ctx);
+      if (file) importData(file, ctx).catch(() => setImportStatus(els, "导入失败，请检查备份文件。"));
     });
-    els.weakFilterBtns.forEach((button) => {
-      button.addEventListener("click", () => {
-        state.weakFilter = button.dataset.weakFilter;
-        renderWeakListFn();
-      });
-    });
-    els.trainWeakBtn.addEventListener("click", () => {
-      switchView("train");
-      els.trainingScope.value = state.weakFilter === "slow" ? "slow" : "wrong";
-      els.sessionSize.value = "all";
-      startSession();
-    });
+
   }
 
   return {
@@ -310,8 +385,8 @@
     saveReviewDeck,
     exportData,
     importData,
+    sanitizeImportPayload,
     renderDecks,
-    renderWeakList,
     renderReport,
     bindDecksEvents
   };

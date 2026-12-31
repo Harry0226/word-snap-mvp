@@ -93,4 +93,17 @@ const grade9Tail = prepareRotationBatch(grade9.state, grade9Pool, 200, { random:
 assert.strictEqual(grade9Tail.batch.length, 200, "a 261-word bank must not produce a short second 200-word session");
 assert.strictEqual(new Set(grade9Tail.batch).size, 200, "the filled second session must contain 200 different words");
 
+// “全部词”必须忽略此前已预留的批次，始终覆盖当前完整词池。
+const fullAfterPartial = prepareRotationBatch(grade9.state, grade9Pool, "all", { random: seededRandom(903) });
+assert.strictEqual(fullAfterPartial.batch.length, grade9Pool.length, "all words should cover the complete pool after a partial batch");
+assert.strictEqual(new Set(fullAfterPartial.batch).size, grade9Pool.length, "all words should not contain duplicates");
+
+let interruptedAll = prepareRotationBatch(null, grade9Pool, 100, { random: seededRandom(904) });
+const fullAfterInterrupted = prepareRotationBatch(interruptedAll.state, grade9Pool, "all", { random: seededRandom(905) });
+assert.strictEqual(fullAfterInterrupted.batch.length, grade9Pool.length, "all words should recover the complete pool after an interrupted session");
+
+const orderedPartial = prepareRotationBatch(null, grade9Pool, 100, { ordered: true, random: seededRandom(906) });
+const orderedAll = prepareRotationBatch(orderedPartial.state, grade9Pool, "all", { ordered: true, random: seededRandom(907) });
+assert.strictEqual(orderedAll.batch.length, grade9Pool.length, "ordered all words should cover the complete pool after a partial batch");
+
 console.log("persistent rotation checks passed");

@@ -1,0 +1,3 @@
+# Keep the documented sub-path entry point on the same deployed asset set as the root.
+/word-snap-mvp /word-snap-mvp/ 308
+/word-snap-mvp/* /:splat 200

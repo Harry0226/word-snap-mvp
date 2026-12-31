@@ -41,6 +41,7 @@ assert(app.includes('els.startBtn.addEventListener("click", startSession)'), "fr
 assert(app.includes('const FULL_STAGE_CELEBRATION_META_PREFIX = "fullStageCelebration:v1:"'), "full-stage celebration persistence must be versioned");
 assert(app.includes("getTodayStageCompletion(getBuiltinStageWords(stage), state.records)"), "full-stage completion must use today's distinct built-in words");
 assert(app.includes("await maybeCelebrateFullStage(session.grade)"), "every recorded training answer should check the full-stage milestone");
+assert(app.includes('if (session.kind === "weak") await maybeCelebrateFullStage(word.grade)'), "mixed review should check the answered word's actual stage");
 assert(app.includes("太棒了，一天完成所有单词！"), "the short full-stage celebration copy is missing");
 assert(app.includes('variant: "achievement"'), "the celebration should use the achievement toast");
 assert(app.includes("duration: 1800"), "the celebration toast should disappear quickly");

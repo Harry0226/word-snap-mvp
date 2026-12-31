@@ -7,6 +7,8 @@ const {
   resizeDailyTask,
   creditDailyTask,
   applyLearningResult,
+  getForgettingRisk,
+  getLearningMetrics,
   getSevenDayRetentionStats,
   getTodayStageCompletion
 } = require("../daily-learning.js");
@@ -126,6 +128,18 @@ const wrong = applyLearningResult({
   reviewStep: 1
 }, { isCorrect: false }, secondCorrectAt);
 assert.strictEqual(wrong.nextReviewAt, secondCorrectAt + 4 * HOUR_MS);
+assert.ok(wrong.forgettingRisk >= 0.7, "wrong answer should persist a high forgetting risk");
+assert.strictEqual(wrong.memoryState, "at-risk", "wrong answer should be marked at risk");
+const metrics = getLearningMetrics(
+  [{ id: "metric-1" }, { id: "metric-2" }],
+  new Map([
+    ["metric-1", { seen: 3, mastery: 90, retrievability: 0.8, history: [{ at: now, correct: true }] }],
+    ["metric-2", { seen: 2, mastery: 40, retrievability: 0.2, history: [{ at: now, correct: false }] }]
+  ]),
+  now
+);
+assert.strictEqual(metrics.masteryRate, 50, "metrics should report mastered-word rate");
+assert.strictEqual(metrics.forgettingRate, 50, "metrics should report average forgetting risk");
 
 const sevenDayAt = now + 7 * DAY_MS;
 const sevenDayResult = applyLearningResult({
